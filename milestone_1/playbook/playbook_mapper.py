@@ -1,0 +1,227 @@
+"""
+playbook_mapper.py
+------------------
+Deterministic rule engine that translates a raw NLI prediction into a
+standardised contract-review decision, following playbook.yaml exactly.
+
+No model calls happen here. Given a (hypothesis_id, NLILabel), this
+module produces a fully-resolved PlaybookDecision with severity, action,
+criticality, and a filled rationale string.
+
+Public API
+----------
+PlaybookMapper.from_yaml(path: str) -> PlaybookMapper
+PlaybookMapper.apply(prediction: NLIPrediction) -> PlaybookDecision
+PlaybookMapper.apply_batch(predictions: list[NLIPrediction]) -> list[PlaybookDecision]
+"""
+
+from __future__ import annotations
+from pathlib import Path
+from typing import Any
+
+from .types import (
+    NLIPrediction, PlaybookDecision,
+    NLILabel, RiskSeverity, ReviewAction, Criticality,
+)
+
+
+class PlaybookMapper:
+    """
+    Applies the deterministic playbook rules to NLI predictions.
+
+    Attributes
+    ----------
+    playbook_id : str
+    version     : str
+    ruleset_hash : str
+        SHA-256 of the raw YAML bytes — stored in RunTrace for auditability.
+    _checks : dict[str, dict]
+        Keyed by hypothesis_id ("H01"…"H17").
+        Each value is the parsed YAML block for that check:
+          { hypothesis_id, title, hypothesis_text, criticality,
+            overrides (optional), rationale_templates }
+    _global_defaults : dict
+        label_to_status, label_to_default_decision from playbook.yaml.
+
+    Notes
+    -----
+    - Resolution order for (hypothesis_id, label):
+        1. checks[hypothesis_id].overrides[label]  — most specific
+        2. global_defaults.label_to_default_decision[label]  — fallback
+    - status is always from global_defaults.label_to_status[label].
+    """
+
+    def __init__(
+        self,
+        playbook_id:   str,
+        version:       str,
+        ruleset_hash:  str,
+        checks:        dict[str, dict[str, Any]],
+        global_defaults: dict[str, Any],
+    ):
+        self.playbook_id      = playbook_id
+        self.version          = version
+        self.ruleset_hash     = ruleset_hash
+        self._checks          = checks
+        self._global_defaults = global_defaults
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # Construction
+    # ──────────────────────────────────────────────────────────────────────────
+
+    @classmethod
+    def from_yaml(cls, path: str | Path) -> "PlaybookMapper":
+        """
+        Parse playbook.yaml and build a PlaybookMapper instance.
+
+        Input
+        -----
+        path : str | Path
+            Path to playbook.yaml.
+
+        Output
+        ------
+        PlaybookMapper
+            Fully initialised mapper ready to call apply().
+
+        Notes
+        -----
+        - Reads the file as bytes first; compute SHA-256 of those bytes
+          for ruleset_hash before parsing YAML.
+        - Indexes the "checks" list by hypothesis_id for O(1) lookup.
+        - Raises FileNotFoundError if path does not exist.
+        - Raises ValueError if a required top-level key is missing.
+        """
+        raise NotImplementedError
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # Application
+    # ──────────────────────────────────────────────────────────────────────────
+
+    def apply(self, prediction: NLIPrediction) -> PlaybookDecision:
+        """
+        Resolve a single NLI prediction to a PlaybookDecision.
+
+        Input
+        -----
+        prediction : NLIPrediction
+            Must have hypothesis_id and predicted_label populated.
+
+        Output
+        ------
+        PlaybookDecision
+            Fields populated:
+              - hypothesis_id      : copied from prediction
+              - status             : global_defaults.label_to_status[label]
+                                     ("satisfied" | "conflict" | "missing")
+              - severity           : from overrides if present, else global default
+              - recommended_action : from overrides if present, else global default
+              - criticality        : from checks[hypothesis_id].criticality
+              - rationale          : template filled with {HYPOTHESIS_TITLE},
+                                     {SEVERITY}, {ACTION} (required slots)
+              - playbook_rule_ids  : [hypothesis_id, "global_defaults"] — or just
+                                     [hypothesis_id] when override is at check level
+              - negotiation_notes  : None (reserved for future milestones)
+              - suggested_redline  : None (reserved for future milestones)
+
+        Notes
+        -----
+        Resolution:
+          label_str = prediction.predicted_label.value   # "ENTAILED" etc.
+          status    = global_defaults["label_to_status"][label_str]
+          check     = _checks[prediction.hypothesis_id]
+          override  = check.get("overrides", {}).get(label_str)
+          if override:
+              severity = RiskSeverity(override["severity"])
+              action   = ReviewAction(override["action"])
+              rule_ids = [hypothesis_id]        # override is at check level
+          else:
+              default  = global_defaults["label_to_default_decision"][label_str]
+              severity = RiskSeverity(default["severity"])
+              action   = ReviewAction(default["action"])
+              rule_ids = [hypothesis_id, "global_defaults"]
+
+        Template filling (rationale_templates[status]):
+          Replace {HYPOTHESIS_TITLE} → check["title"]
+          Replace {SEVERITY}         → severity.value
+          Replace {ACTION}           → action.value
+          Optional slots {EVIDENCE_SUMMARY}, {TOP_CITATION}, {CONFIDENCE}
+          are left as-is (empty string) when not resolvable at this layer.
+
+        Raises KeyError if hypothesis_id is not in _checks.
+        """
+        raise NotImplementedError
+
+    def apply_batch(
+        self,
+        predictions: list[NLIPrediction],
+    ) -> list[PlaybookDecision]:
+        """
+        Apply the playbook to a list of predictions in order.
+
+        Input
+        -----
+        predictions : list[NLIPrediction]
+            Any length; typically 17 (one per hypothesis per contract).
+
+        Output
+        ------
+        list[PlaybookDecision]
+            Same length and order as predictions.
+            Equivalent to [self.apply(p) for p in predictions].
+        """
+        raise NotImplementedError
+
+    # ──────────────────────────────────────────────────────────────────────────
+    # Private helpers
+    # ──────────────────────────────────────────────────────────────────────────
+
+    def _fill_rationale(
+        self,
+        template: str,
+        title: str,
+        severity: RiskSeverity,
+        action: ReviewAction,
+    ) -> str:
+        """
+        Substitute required template slots in a rationale string.
+
+        Input
+        -----
+        template : str
+            Raw template from playbook.yaml rationale_templates[status],
+            e.g. "{HYPOTHESIS_TITLE}: ... Severity {SEVERITY}; action {ACTION}."
+        title    : str   — check["title"] value
+        severity : RiskSeverity
+        action   : ReviewAction
+
+        Output
+        ------
+        str : template with {HYPOTHESIS_TITLE}, {SEVERITY}, {ACTION} replaced.
+              Optional slots ({EVIDENCE_SUMMARY}, {TOP_CITATION}, {CONFIDENCE})
+              are removed (replaced with empty string).
+        """
+        raise NotImplementedError
+
+    def _resolve_severity_action(
+        self,
+        hypothesis_id: str,
+        label: NLILabel,
+    ) -> tuple[RiskSeverity, ReviewAction, list[str]]:
+        """
+        Determine severity and action by applying override → global default chain.
+
+        Input
+        -----
+        hypothesis_id : str  — "H01" … "H17"
+        label         : NLILabel
+
+        Output
+        ------
+        (RiskSeverity, ReviewAction, list[str])
+            Tuple of (resolved severity, resolved action, rule_ids_used).
+            rule_ids_used is ["hypothesis_id"] when an override was applied,
+            or ["hypothesis_id", "global_defaults"] when the global default
+            was used.
+        """
+        raise NotImplementedError

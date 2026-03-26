@@ -1,0 +1,2678 @@
+{
+  "schema_version": "1.0-ms1",
+  "run": {
+    "run_id": "dummy_run_0001",
+    "started_at": "2026-03-26T06:13:07.070336+00:00",
+    "ended_at": "2026-03-26T06:13:07.070678+00:00",
+    "framework": "single_model_pipeline",
+    "deterministic": true,
+    "parameters": {
+      "base_model": "dummy-model",
+      "quantization": "4bit",
+      "adapter_method": "qlora",
+      "seed": 42,
+      "temperature": 0.0
+    }
+  },
+  "contract": {
+    "contract_id": "dummy_contract_001",
+    "source_type": "txt",
+    "source_name": "dummy_contract.txt",
+    "language": "en",
+    "hash_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "chunks": [
+      {
+        "chunk_id": "chunk_001",
+        "text": "This NDA contains confidentiality and return obligations. Recipient shall not disclose confidential information.",
+        "span": {
+          "char_start": 0,
+          "char_end": 112
+        },
+        "section_path": "Section 1"
+      }
+    ]
+  },
+  "playbook": {
+    "playbook_id": "contractnli_nda_minimal",
+    "version": "1.1",
+    "ruleset_hash": "522434a49314eebf038a96bdf24de823eb9f62ab090c1265528bb71cde3af51f"
+  },
+  "hypothesis_traces": [
+    {
+      "hypothesis_id": "H01",
+      "dataset_hypothesis_key": "H01",
+      "hypothesis_text": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "gold_label": "CONTRADICTED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": false,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H01_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.070697+00:00",
+          "ended_at": "2026-03-26T06:13:07.080697+00:00",
+          "inputs": {
+            "hypothesis_id": "H01"
+          },
+          "outputs": {
+            "chunk_count": 0,
+            "hypothesis_text": "All Confidential Information shall be expressly identified by the Disclosing Party."
+          }
+        },
+        {
+          "step_id": "H01_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.080697+00:00",
+          "ended_at": "2026-03-26T06:13:07.090697+00:00",
+          "inputs": {
+            "hypothesis_text": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+            "chunk_count": 0
+          },
+          "outputs": {
+            "predicted_label": "NOT_MENTIONED",
+            "confidence": 0.65
+          }
+        },
+        {
+          "step_id": "H01_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.090697+00:00",
+          "ended_at": "2026-03-26T06:13:07.100697+00:00",
+          "inputs": {
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "supporting_count": 0,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H01_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.100697+00:00",
+          "ended_at": "2026-03-26T06:13:07.110697+00:00",
+          "inputs": {
+            "hypothesis_id": "H01",
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "status": "missing",
+            "severity": "LOW",
+            "action": "ACCEPT",
+            "rationale": "Explicit identification: The NDA does not clearly impose an express identification/marking requirement. Severity LOW; action ACCEPT."
+          }
+        },
+        {
+          "step_id": "H01_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.110697+00:00",
+          "ended_at": "2026-03-26T06:13:07.120697+00:00",
+          "inputs": {
+            "decision_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "NOT_MENTIONED",
+        "confidence": 0.65,
+        "evidence": {
+          "supporting": [],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H01 is NOT_MENTIONED.",
+          "inference": "Explicit identification: The NDA does not clearly impose an express identification/marking requirement. Severity LOW; action ACCEPT.",
+          "limitations": "No supporting evidence extracted."
+        },
+        "risk": {
+          "severity": "LOW",
+          "criticality": "P2",
+          "playbook_rule_ids": [
+            "H01"
+          ],
+          "recommended_action": "ACCEPT"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H01",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H01",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H01"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H01"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H02",
+      "dataset_hypothesis_key": "H02",
+      "hypothesis_text": "Confidential Information shall only include technical information.",
+      "gold_label": "NOT_MENTIONED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H02_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071078+00:00",
+          "ended_at": "2026-03-26T06:13:07.081078+00:00",
+          "inputs": {
+            "hypothesis_id": "H02"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Confidential Information shall only include technical information."
+          }
+        },
+        {
+          "step_id": "H02_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081078+00:00",
+          "ended_at": "2026-03-26T06:13:07.091078+00:00",
+          "inputs": {
+            "hypothesis_text": "Confidential Information shall only include technical information.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "ENTAILED",
+            "confidence": 0.85
+          }
+        },
+        {
+          "step_id": "H02_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091078+00:00",
+          "ended_at": "2026-03-26T06:13:07.101078+00:00",
+          "inputs": {
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H02_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101078+00:00",
+          "ended_at": "2026-03-26T06:13:07.111078+00:00",
+          "inputs": {
+            "hypothesis_id": "H02",
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "status": "satisfied",
+            "severity": "MEDIUM",
+            "action": "NEGOTIATE",
+            "rationale": "Technical-only scope: The NDA limits Confidential Information to technical information only. Severity MEDIUM; action NEGOTIATE."
+          }
+        },
+        {
+          "step_id": "H02_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111078+00:00",
+          "ended_at": "2026-03-26T06:13:07.121078+00:00",
+          "inputs": {
+            "decision_label": "ENTAILED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "ENTAILED",
+        "confidence": 0.85,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H02 is ENTAILED.",
+          "inference": "Technical-only scope: The NDA limits Confidential Information to technical information only. Severity MEDIUM; action NEGOTIATE.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "MEDIUM",
+          "criticality": "P2",
+          "playbook_rule_ids": [
+            "H02"
+          ],
+          "recommended_action": "NEGOTIATE"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H02",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H02",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H02"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H02"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H03",
+      "dataset_hypothesis_key": "H03",
+      "hypothesis_text": "Confidential Information may include verbally conveyed information.",
+      "gold_label": "ENTAILED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H03_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071116+00:00",
+          "ended_at": "2026-03-26T06:13:07.081116+00:00",
+          "inputs": {
+            "hypothesis_id": "H03"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Confidential Information may include verbally conveyed information."
+          }
+        },
+        {
+          "step_id": "H03_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081116+00:00",
+          "ended_at": "2026-03-26T06:13:07.091116+00:00",
+          "inputs": {
+            "hypothesis_text": "Confidential Information may include verbally conveyed information.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "CONTRADICTED",
+            "confidence": 0.65
+          }
+        },
+        {
+          "step_id": "H03_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091116+00:00",
+          "ended_at": "2026-03-26T06:13:07.101116+00:00",
+          "inputs": {
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H03_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101116+00:00",
+          "ended_at": "2026-03-26T06:13:07.111116+00:00",
+          "inputs": {
+            "hypothesis_id": "H03",
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "status": "conflict",
+            "severity": "HIGH",
+            "action": "ESCALATE",
+            "rationale": "Verbal information included: The NDA appears to exclude orally conveyed information from the Confidential Information definition. Severity HIGH; action ESCALATE."
+          }
+        },
+        {
+          "step_id": "H03_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111116+00:00",
+          "ended_at": "2026-03-26T06:13:07.121116+00:00",
+          "inputs": {
+            "decision_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "CONTRADICTED",
+        "confidence": 0.65,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H03 is CONTRADICTED.",
+          "inference": "Verbal information included: The NDA appears to exclude orally conveyed information from the Confidential Information definition. Severity HIGH; action ESCALATE.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "HIGH",
+          "criticality": "P2",
+          "playbook_rule_ids": [
+            "H03",
+            "global_defaults"
+          ],
+          "recommended_action": "ESCALATE"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H03",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H03",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H03"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H03"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H04",
+      "dataset_hypothesis_key": "H04",
+      "hypothesis_text": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+      "gold_label": "CONTRADICTED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": false,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H04_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071151+00:00",
+          "ended_at": "2026-03-26T06:13:07.081151+00:00",
+          "inputs": {
+            "hypothesis_id": "H04"
+          },
+          "outputs": {
+            "chunk_count": 0,
+            "hypothesis_text": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement."
+          }
+        },
+        {
+          "step_id": "H04_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081151+00:00",
+          "ended_at": "2026-03-26T06:13:07.091151+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+            "chunk_count": 0
+          },
+          "outputs": {
+            "predicted_label": "NOT_MENTIONED",
+            "confidence": 0.85
+          }
+        },
+        {
+          "step_id": "H04_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091151+00:00",
+          "ended_at": "2026-03-26T06:13:07.101151+00:00",
+          "inputs": {
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "supporting_count": 0,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H04_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101151+00:00",
+          "ended_at": "2026-03-26T06:13:07.111151+00:00",
+          "inputs": {
+            "hypothesis_id": "H04",
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "status": "missing",
+            "severity": "HIGH",
+            "action": "CLARIFY",
+            "rationale": "Purpose limitation: The NDA does not clearly restrict use of Confidential Information to the stated purpose(s). Severity HIGH; action CLARIFY."
+          }
+        },
+        {
+          "step_id": "H04_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111151+00:00",
+          "ended_at": "2026-03-26T06:13:07.121151+00:00",
+          "inputs": {
+            "decision_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "NOT_MENTIONED",
+        "confidence": 0.85,
+        "evidence": {
+          "supporting": [],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H04 is NOT_MENTIONED.",
+          "inference": "Purpose limitation: The NDA does not clearly restrict use of Confidential Information to the stated purpose(s). Severity HIGH; action CLARIFY.",
+          "limitations": "No supporting evidence extracted."
+        },
+        "risk": {
+          "severity": "HIGH",
+          "criticality": "P0",
+          "playbook_rule_ids": [
+            "H04"
+          ],
+          "recommended_action": "CLARIFY"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H04",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H04",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H04"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H04"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H05",
+      "dataset_hypothesis_key": "H05",
+      "hypothesis_text": "Receiving Party may share some Confidential Information with some of Receiving Party’s employees.",
+      "gold_label": "NOT_MENTIONED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H05_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071182+00:00",
+          "ended_at": "2026-03-26T06:13:07.081182+00:00",
+          "inputs": {
+            "hypothesis_id": "H05"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Receiving Party may share some Confidential Information with some of Receiving Party’s employees."
+          }
+        },
+        {
+          "step_id": "H05_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081182+00:00",
+          "ended_at": "2026-03-26T06:13:07.091182+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party may share some Confidential Information with some of Receiving Party’s employees.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "ENTAILED",
+            "confidence": 0.65
+          }
+        },
+        {
+          "step_id": "H05_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091182+00:00",
+          "ended_at": "2026-03-26T06:13:07.101182+00:00",
+          "inputs": {
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H05_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101182+00:00",
+          "ended_at": "2026-03-26T06:13:07.111182+00:00",
+          "inputs": {
+            "hypothesis_id": "H05",
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "status": "satisfied",
+            "severity": "LOW",
+            "action": "ACCEPT",
+            "rationale": "Disclosure to employees: The NDA permits sharing Confidential Information with employees (typically on a need-to-know basis). Severity LOW; action ACCEPT."
+          }
+        },
+        {
+          "step_id": "H05_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111182+00:00",
+          "ended_at": "2026-03-26T06:13:07.121182+00:00",
+          "inputs": {
+            "decision_label": "ENTAILED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "ENTAILED",
+        "confidence": 0.65,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H05 is ENTAILED.",
+          "inference": "Disclosure to employees: The NDA permits sharing Confidential Information with employees (typically on a need-to-know basis). Severity LOW; action ACCEPT.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "LOW",
+          "criticality": "P1",
+          "playbook_rule_ids": [
+            "H05",
+            "global_defaults"
+          ],
+          "recommended_action": "ACCEPT"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H05",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H05",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H05"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H05"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H06",
+      "dataset_hypothesis_key": "H06",
+      "hypothesis_text": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+      "gold_label": "ENTAILED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H06_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071211+00:00",
+          "ended_at": "2026-03-26T06:13:07.081211+00:00",
+          "inputs": {
+            "hypothesis_id": "H06"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors)."
+          }
+        },
+        {
+          "step_id": "H06_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081211+00:00",
+          "ended_at": "2026-03-26T06:13:07.091211+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "CONTRADICTED",
+            "confidence": 0.85
+          }
+        },
+        {
+          "step_id": "H06_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091211+00:00",
+          "ended_at": "2026-03-26T06:13:07.101211+00:00",
+          "inputs": {
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H06_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101211+00:00",
+          "ended_at": "2026-03-26T06:13:07.111211+00:00",
+          "inputs": {
+            "hypothesis_id": "H06",
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "status": "conflict",
+            "severity": "HIGH",
+            "action": "NEGOTIATE",
+            "rationale": "Disclosure to third parties / representatives: The NDA appears to prohibit disclosure to third parties/representatives, which is typically addressed via a controlled 'representatives' carve-out. Severity HIGH; action NEGOTIATE."
+          }
+        },
+        {
+          "step_id": "H06_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111211+00:00",
+          "ended_at": "2026-03-26T06:13:07.121211+00:00",
+          "inputs": {
+            "decision_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "CONTRADICTED",
+        "confidence": 0.85,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H06 is CONTRADICTED.",
+          "inference": "Disclosure to third parties / representatives: The NDA appears to prohibit disclosure to third parties/representatives, which is typically addressed via a controlled 'representatives' carve-out. Severity HIGH; action NEGOTIATE.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "HIGH",
+          "criticality": "P0",
+          "playbook_rule_ids": [
+            "H06"
+          ],
+          "recommended_action": "NEGOTIATE"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H06",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H06",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H06"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H06"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H07",
+      "dataset_hypothesis_key": "H07",
+      "hypothesis_text": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+      "gold_label": "CONTRADICTED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": false,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H07_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071240+00:00",
+          "ended_at": "2026-03-26T06:13:07.081240+00:00",
+          "inputs": {
+            "hypothesis_id": "H07"
+          },
+          "outputs": {
+            "chunk_count": 0,
+            "hypothesis_text": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information."
+          }
+        },
+        {
+          "step_id": "H07_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081240+00:00",
+          "ended_at": "2026-03-26T06:13:07.091240+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+            "chunk_count": 0
+          },
+          "outputs": {
+            "predicted_label": "NOT_MENTIONED",
+            "confidence": 0.65
+          }
+        },
+        {
+          "step_id": "H07_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091240+00:00",
+          "ended_at": "2026-03-26T06:13:07.101240+00:00",
+          "inputs": {
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "supporting_count": 0,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H07_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101240+00:00",
+          "ended_at": "2026-03-26T06:13:07.111240+00:00",
+          "inputs": {
+            "hypothesis_id": "H07",
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "status": "missing",
+            "severity": "MEDIUM",
+            "action": "CLARIFY",
+            "rationale": "Notice for compelled disclosure: The NDA does not clearly require notice in the event of compelled disclosure. Severity MEDIUM; action CLARIFY."
+          }
+        },
+        {
+          "step_id": "H07_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111240+00:00",
+          "ended_at": "2026-03-26T06:13:07.121240+00:00",
+          "inputs": {
+            "decision_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "NOT_MENTIONED",
+        "confidence": 0.65,
+        "evidence": {
+          "supporting": [],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H07 is NOT_MENTIONED.",
+          "inference": "Notice for compelled disclosure: The NDA does not clearly require notice in the event of compelled disclosure. Severity MEDIUM; action CLARIFY.",
+          "limitations": "No supporting evidence extracted."
+        },
+        "risk": {
+          "severity": "MEDIUM",
+          "criticality": "P1",
+          "playbook_rule_ids": [
+            "H07"
+          ],
+          "recommended_action": "CLARIFY"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H07",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H07",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H07"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H07"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H08",
+      "dataset_hypothesis_key": "H08",
+      "hypothesis_text": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+      "gold_label": "NOT_MENTIONED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H08_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071267+00:00",
+          "ended_at": "2026-03-26T06:13:07.081267+00:00",
+          "inputs": {
+            "hypothesis_id": "H08"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated."
+          }
+        },
+        {
+          "step_id": "H08_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081267+00:00",
+          "ended_at": "2026-03-26T06:13:07.091267+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "ENTAILED",
+            "confidence": 0.85
+          }
+        },
+        {
+          "step_id": "H08_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091267+00:00",
+          "ended_at": "2026-03-26T06:13:07.101267+00:00",
+          "inputs": {
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H08_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101267+00:00",
+          "ended_at": "2026-03-26T06:13:07.111267+00:00",
+          "inputs": {
+            "hypothesis_id": "H08",
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "status": "satisfied",
+            "severity": "LOW",
+            "action": "ACCEPT",
+            "rationale": "Confidentiality of the agreement/existence: The NDA treats the existence/negotiation of the agreement as confidential. Severity LOW; action ACCEPT."
+          }
+        },
+        {
+          "step_id": "H08_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111267+00:00",
+          "ended_at": "2026-03-26T06:13:07.121267+00:00",
+          "inputs": {
+            "decision_label": "ENTAILED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "ENTAILED",
+        "confidence": 0.85,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H08 is ENTAILED.",
+          "inference": "Confidentiality of the agreement/existence: The NDA treats the existence/negotiation of the agreement as confidential. Severity LOW; action ACCEPT.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "LOW",
+          "criticality": "P2",
+          "playbook_rule_ids": [
+            "H08",
+            "global_defaults"
+          ],
+          "recommended_action": "ACCEPT"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H08",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H08",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H08"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H08"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H09",
+      "dataset_hypothesis_key": "H09",
+      "hypothesis_text": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party’s Confidential Information.",
+      "gold_label": "ENTAILED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H09_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071295+00:00",
+          "ended_at": "2026-03-26T06:13:07.081295+00:00",
+          "inputs": {
+            "hypothesis_id": "H09"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party’s Confidential Information."
+          }
+        },
+        {
+          "step_id": "H09_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081295+00:00",
+          "ended_at": "2026-03-26T06:13:07.091295+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party’s Confidential Information.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "CONTRADICTED",
+            "confidence": 0.65
+          }
+        },
+        {
+          "step_id": "H09_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091295+00:00",
+          "ended_at": "2026-03-26T06:13:07.101295+00:00",
+          "inputs": {
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H09_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101295+00:00",
+          "ended_at": "2026-03-26T06:13:07.111295+00:00",
+          "inputs": {
+            "hypothesis_id": "H09",
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "status": "conflict",
+            "severity": "HIGH",
+            "action": "ESCALATE",
+            "rationale": "No reverse engineering: The NDA appears not to prohibit reverse engineering (or permits it), which may require a tighter restriction depending on context. Severity HIGH; action ESCALATE."
+          }
+        },
+        {
+          "step_id": "H09_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111295+00:00",
+          "ended_at": "2026-03-26T06:13:07.121295+00:00",
+          "inputs": {
+            "decision_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "CONTRADICTED",
+        "confidence": 0.65,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H09 is CONTRADICTED.",
+          "inference": "No reverse engineering: The NDA appears not to prohibit reverse engineering (or permits it), which may require a tighter restriction depending on context. Severity HIGH; action ESCALATE.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "HIGH",
+          "criticality": "P2",
+          "playbook_rule_ids": [
+            "H09",
+            "global_defaults"
+          ],
+          "recommended_action": "ESCALATE"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H09",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H09",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H09"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H09"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H10",
+      "dataset_hypothesis_key": "H10",
+      "hypothesis_text": "Receiving Party may independently develop information similar to Confidential Information.",
+      "gold_label": "CONTRADICTED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": false,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H10_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071325+00:00",
+          "ended_at": "2026-03-26T06:13:07.081325+00:00",
+          "inputs": {
+            "hypothesis_id": "H10"
+          },
+          "outputs": {
+            "chunk_count": 0,
+            "hypothesis_text": "Receiving Party may independently develop information similar to Confidential Information."
+          }
+        },
+        {
+          "step_id": "H10_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081325+00:00",
+          "ended_at": "2026-03-26T06:13:07.091325+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party may independently develop information similar to Confidential Information.",
+            "chunk_count": 0
+          },
+          "outputs": {
+            "predicted_label": "NOT_MENTIONED",
+            "confidence": 0.85
+          }
+        },
+        {
+          "step_id": "H10_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091325+00:00",
+          "ended_at": "2026-03-26T06:13:07.101325+00:00",
+          "inputs": {
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "supporting_count": 0,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H10_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101325+00:00",
+          "ended_at": "2026-03-26T06:13:07.111325+00:00",
+          "inputs": {
+            "hypothesis_id": "H10",
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "status": "missing",
+            "severity": "MEDIUM",
+            "action": "CLARIFY",
+            "rationale": "Independent development permitted: The NDA does not clearly address independent development of similar information. Severity MEDIUM; action CLARIFY."
+          }
+        },
+        {
+          "step_id": "H10_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111325+00:00",
+          "ended_at": "2026-03-26T06:13:07.121325+00:00",
+          "inputs": {
+            "decision_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "NOT_MENTIONED",
+        "confidence": 0.85,
+        "evidence": {
+          "supporting": [],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H10 is NOT_MENTIONED.",
+          "inference": "Independent development permitted: The NDA does not clearly address independent development of similar information. Severity MEDIUM; action CLARIFY.",
+          "limitations": "No supporting evidence extracted."
+        },
+        "risk": {
+          "severity": "MEDIUM",
+          "criticality": "P1",
+          "playbook_rule_ids": [
+            "H10",
+            "global_defaults"
+          ],
+          "recommended_action": "CLARIFY"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H10",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H10",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H10"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H10"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H11",
+      "dataset_hypothesis_key": "H11",
+      "hypothesis_text": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+      "gold_label": "NOT_MENTIONED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H11_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071356+00:00",
+          "ended_at": "2026-03-26T06:13:07.081356+00:00",
+          "inputs": {
+            "hypothesis_id": "H11"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Receiving Party may acquire information similar to Confidential Information from a third party."
+          }
+        },
+        {
+          "step_id": "H11_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081356+00:00",
+          "ended_at": "2026-03-26T06:13:07.091356+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "ENTAILED",
+            "confidence": 0.65
+          }
+        },
+        {
+          "step_id": "H11_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091356+00:00",
+          "ended_at": "2026-03-26T06:13:07.101356+00:00",
+          "inputs": {
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H11_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101356+00:00",
+          "ended_at": "2026-03-26T06:13:07.111356+00:00",
+          "inputs": {
+            "hypothesis_id": "H11",
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "status": "satisfied",
+            "severity": "LOW",
+            "action": "ACCEPT",
+            "rationale": "Third-party acquisition permitted: The NDA permits acquiring similar information from third parties (subject to not breaching confidentiality obligations). Severity LOW; action ACCEPT."
+          }
+        },
+        {
+          "step_id": "H11_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111356+00:00",
+          "ended_at": "2026-03-26T06:13:07.121356+00:00",
+          "inputs": {
+            "decision_label": "ENTAILED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "ENTAILED",
+        "confidence": 0.65,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H11 is ENTAILED.",
+          "inference": "Third-party acquisition permitted: The NDA permits acquiring similar information from third parties (subject to not breaching confidentiality obligations). Severity LOW; action ACCEPT.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "LOW",
+          "criticality": "P1",
+          "playbook_rule_ids": [
+            "H11",
+            "global_defaults"
+          ],
+          "recommended_action": "ACCEPT"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H11",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H11",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H11"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H11"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H12",
+      "dataset_hypothesis_key": "H12",
+      "hypothesis_text": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+      "gold_label": "ENTAILED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H12_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071386+00:00",
+          "ended_at": "2026-03-26T06:13:07.081386+00:00",
+          "inputs": {
+            "hypothesis_id": "H12"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Agreement shall not grant Receiving Party any right to Confidential Information."
+          }
+        },
+        {
+          "step_id": "H12_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081386+00:00",
+          "ended_at": "2026-03-26T06:13:07.091386+00:00",
+          "inputs": {
+            "hypothesis_text": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "CONTRADICTED",
+            "confidence": 0.85
+          }
+        },
+        {
+          "step_id": "H12_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091386+00:00",
+          "ended_at": "2026-03-26T06:13:07.101386+00:00",
+          "inputs": {
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H12_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101386+00:00",
+          "ended_at": "2026-03-26T06:13:07.111386+00:00",
+          "inputs": {
+            "hypothesis_id": "H12",
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "status": "conflict",
+            "severity": "HIGH",
+            "action": "ESCALATE",
+            "rationale": "No rights / no license: The NDA appears to grant rights or license-like permissions regarding Confidential Information, which may be a policy conflict. Severity HIGH; action ESCALATE."
+          }
+        },
+        {
+          "step_id": "H12_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111386+00:00",
+          "ended_at": "2026-03-26T06:13:07.121386+00:00",
+          "inputs": {
+            "decision_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "CONTRADICTED",
+        "confidence": 0.85,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H12 is CONTRADICTED.",
+          "inference": "No rights / no license: The NDA appears to grant rights or license-like permissions regarding Confidential Information, which may be a policy conflict. Severity HIGH; action ESCALATE.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "HIGH",
+          "criticality": "P0",
+          "playbook_rule_ids": [
+            "H12",
+            "global_defaults"
+          ],
+          "recommended_action": "ESCALATE"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H12",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H12",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H12"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H12"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H13",
+      "dataset_hypothesis_key": "H13",
+      "hypothesis_text": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+      "gold_label": "CONTRADICTED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": false,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H13_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071421+00:00",
+          "ended_at": "2026-03-26T06:13:07.081421+00:00",
+          "inputs": {
+            "hypothesis_id": "H13"
+          },
+          "outputs": {
+            "chunk_count": 0,
+            "hypothesis_text": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement."
+          }
+        },
+        {
+          "step_id": "H13_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081421+00:00",
+          "ended_at": "2026-03-26T06:13:07.091421+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+            "chunk_count": 0
+          },
+          "outputs": {
+            "predicted_label": "NOT_MENTIONED",
+            "confidence": 0.65
+          }
+        },
+        {
+          "step_id": "H13_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091421+00:00",
+          "ended_at": "2026-03-26T06:13:07.101421+00:00",
+          "inputs": {
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "supporting_count": 0,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H13_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101421+00:00",
+          "ended_at": "2026-03-26T06:13:07.111421+00:00",
+          "inputs": {
+            "hypothesis_id": "H13",
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "status": "missing",
+            "severity": "HIGH",
+            "action": "CLARIFY",
+            "rationale": "Return or destruction on termination: The NDA does not clearly require return or destruction of Confidential Information upon termination. Severity HIGH; action CLARIFY."
+          }
+        },
+        {
+          "step_id": "H13_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111421+00:00",
+          "ended_at": "2026-03-26T06:13:07.121421+00:00",
+          "inputs": {
+            "decision_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "NOT_MENTIONED",
+        "confidence": 0.65,
+        "evidence": {
+          "supporting": [],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H13 is NOT_MENTIONED.",
+          "inference": "Return or destruction on termination: The NDA does not clearly require return or destruction of Confidential Information upon termination. Severity HIGH; action CLARIFY.",
+          "limitations": "No supporting evidence extracted."
+        },
+        "risk": {
+          "severity": "HIGH",
+          "criticality": "P0",
+          "playbook_rule_ids": [
+            "H13"
+          ],
+          "recommended_action": "CLARIFY"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H13",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H13",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H13"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H13"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H14",
+      "dataset_hypothesis_key": "H14",
+      "hypothesis_text": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+      "gold_label": "NOT_MENTIONED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H14_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071450+00:00",
+          "ended_at": "2026-03-26T06:13:07.081450+00:00",
+          "inputs": {
+            "hypothesis_id": "H14"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Receiving Party may create a copy of some Confidential Information in some circumstances."
+          }
+        },
+        {
+          "step_id": "H14_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081450+00:00",
+          "ended_at": "2026-03-26T06:13:07.091450+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "ENTAILED",
+            "confidence": 0.85
+          }
+        },
+        {
+          "step_id": "H14_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091450+00:00",
+          "ended_at": "2026-03-26T06:13:07.101450+00:00",
+          "inputs": {
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H14_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101450+00:00",
+          "ended_at": "2026-03-26T06:13:07.111450+00:00",
+          "inputs": {
+            "hypothesis_id": "H14",
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "status": "satisfied",
+            "severity": "LOW",
+            "action": "ACCEPT",
+            "rationale": "Copying permitted in some circumstances: The NDA permits copying Confidential Information in certain circumstances (typically with controls). Severity LOW; action ACCEPT."
+          }
+        },
+        {
+          "step_id": "H14_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111450+00:00",
+          "ended_at": "2026-03-26T06:13:07.121450+00:00",
+          "inputs": {
+            "decision_label": "ENTAILED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "ENTAILED",
+        "confidence": 0.85,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H14 is ENTAILED.",
+          "inference": "Copying permitted in some circumstances: The NDA permits copying Confidential Information in certain circumstances (typically with controls). Severity LOW; action ACCEPT.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "LOW",
+          "criticality": "P1",
+          "playbook_rule_ids": [
+            "H14",
+            "global_defaults"
+          ],
+          "recommended_action": "ACCEPT"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H14",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H14",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H14"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H14"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H15",
+      "dataset_hypothesis_key": "H15",
+      "hypothesis_text": "Receiving Party shall not solicit some of Disclosing Party’s representatives.",
+      "gold_label": "ENTAILED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H15_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071497+00:00",
+          "ended_at": "2026-03-26T06:13:07.081497+00:00",
+          "inputs": {
+            "hypothesis_id": "H15"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Receiving Party shall not solicit some of Disclosing Party’s representatives."
+          }
+        },
+        {
+          "step_id": "H15_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081497+00:00",
+          "ended_at": "2026-03-26T06:13:07.091497+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party shall not solicit some of Disclosing Party’s representatives.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "CONTRADICTED",
+            "confidence": 0.65
+          }
+        },
+        {
+          "step_id": "H15_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091497+00:00",
+          "ended_at": "2026-03-26T06:13:07.101497+00:00",
+          "inputs": {
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H15_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101497+00:00",
+          "ended_at": "2026-03-26T06:13:07.111497+00:00",
+          "inputs": {
+            "hypothesis_id": "H15",
+            "predicted_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "status": "conflict",
+            "severity": "HIGH",
+            "action": "ESCALATE",
+            "rationale": "Non-solicitation: The NDA appears not to impose non-solicitation restrictions; this is often optional and context-dependent. Severity HIGH; action ESCALATE."
+          }
+        },
+        {
+          "step_id": "H15_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111497+00:00",
+          "ended_at": "2026-03-26T06:13:07.121497+00:00",
+          "inputs": {
+            "decision_label": "CONTRADICTED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "CONTRADICTED",
+        "confidence": 0.65,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H15 is CONTRADICTED.",
+          "inference": "Non-solicitation: The NDA appears not to impose non-solicitation restrictions; this is often optional and context-dependent. Severity HIGH; action ESCALATE.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "HIGH",
+          "criticality": "P2",
+          "playbook_rule_ids": [
+            "H15",
+            "global_defaults"
+          ],
+          "recommended_action": "ESCALATE"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H15",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H15",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H15"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H15"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H16",
+      "dataset_hypothesis_key": "H16",
+      "hypothesis_text": "Some obligations of Agreement may survive termination of Agreement.",
+      "gold_label": "CONTRADICTED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": false,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H16_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071546+00:00",
+          "ended_at": "2026-03-26T06:13:07.081546+00:00",
+          "inputs": {
+            "hypothesis_id": "H16"
+          },
+          "outputs": {
+            "chunk_count": 0,
+            "hypothesis_text": "Some obligations of Agreement may survive termination of Agreement."
+          }
+        },
+        {
+          "step_id": "H16_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081546+00:00",
+          "ended_at": "2026-03-26T06:13:07.091546+00:00",
+          "inputs": {
+            "hypothesis_text": "Some obligations of Agreement may survive termination of Agreement.",
+            "chunk_count": 0
+          },
+          "outputs": {
+            "predicted_label": "NOT_MENTIONED",
+            "confidence": 0.85
+          }
+        },
+        {
+          "step_id": "H16_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091546+00:00",
+          "ended_at": "2026-03-26T06:13:07.101546+00:00",
+          "inputs": {
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "supporting_count": 0,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H16_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101546+00:00",
+          "ended_at": "2026-03-26T06:13:07.111546+00:00",
+          "inputs": {
+            "hypothesis_id": "H16",
+            "predicted_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "status": "missing",
+            "severity": "HIGH",
+            "action": "CLARIFY",
+            "rationale": "Survival of obligations: The NDA does not clearly state that confidentiality or related obligations survive termination. Severity HIGH; action CLARIFY."
+          }
+        },
+        {
+          "step_id": "H16_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111546+00:00",
+          "ended_at": "2026-03-26T06:13:07.121546+00:00",
+          "inputs": {
+            "decision_label": "NOT_MENTIONED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "NOT_MENTIONED",
+        "confidence": 0.85,
+        "evidence": {
+          "supporting": [],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H16 is NOT_MENTIONED.",
+          "inference": "Survival of obligations: The NDA does not clearly state that confidentiality or related obligations survive termination. Severity HIGH; action CLARIFY.",
+          "limitations": "No supporting evidence extracted."
+        },
+        "risk": {
+          "severity": "HIGH",
+          "criticality": "P1",
+          "playbook_rule_ids": [
+            "H16"
+          ],
+          "recommended_action": "CLARIFY"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H16",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H16",
+          "related_chunk_ids": []
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H16"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H16"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H17",
+      "dataset_hypothesis_key": "H17",
+      "hypothesis_text": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+      "gold_label": "NOT_MENTIONED",
+      "latency_ms": 50.0,
+      "compliant_evidence_required": true,
+      "quote_integrity_pass": true,
+      "steps": [
+        {
+          "step_id": "H17_step_01",
+          "step_type": "load_inputs",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.071622+00:00",
+          "ended_at": "2026-03-26T06:13:07.081622+00:00",
+          "inputs": {
+            "hypothesis_id": "H17"
+          },
+          "outputs": {
+            "chunk_count": 1,
+            "hypothesis_text": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information."
+          }
+        },
+        {
+          "step_id": "H17_step_02",
+          "step_type": "nli_infer",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.081622+00:00",
+          "ended_at": "2026-03-26T06:13:07.091622+00:00",
+          "inputs": {
+            "hypothesis_text": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+            "chunk_count": 1
+          },
+          "outputs": {
+            "predicted_label": "ENTAILED",
+            "confidence": 0.65
+          }
+        },
+        {
+          "step_id": "H17_step_03",
+          "step_type": "evidence_map",
+          "producer": {
+            "component": "model"
+          },
+          "started_at": "2026-03-26T06:13:07.091622+00:00",
+          "ended_at": "2026-03-26T06:13:07.101622+00:00",
+          "inputs": {
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "supporting_count": 1,
+            "counter_count": 0
+          }
+        },
+        {
+          "step_id": "H17_step_04",
+          "step_type": "playbook_map",
+          "producer": {
+            "component": "playbook"
+          },
+          "started_at": "2026-03-26T06:13:07.101622+00:00",
+          "ended_at": "2026-03-26T06:13:07.111622+00:00",
+          "inputs": {
+            "hypothesis_id": "H17",
+            "predicted_label": "ENTAILED"
+          },
+          "outputs": {
+            "status": "satisfied",
+            "severity": "MEDIUM",
+            "action": "NEGOTIATE",
+            "rationale": "Retention after return/destruction: The NDA permits retention of some Confidential Information after return/destruction, which typically requires narrow exceptions and safeguards. Severity MEDIUM; action NEGOTIATE."
+          }
+        },
+        {
+          "step_id": "H17_step_05",
+          "step_type": "format_response",
+          "producer": {
+            "component": "pipeline"
+          },
+          "started_at": "2026-03-26T06:13:07.111622+00:00",
+          "ended_at": "2026-03-26T06:13:07.121622+00:00",
+          "inputs": {
+            "decision_label": "ENTAILED"
+          },
+          "outputs": {
+            "trace_ready": true
+          }
+        }
+      ],
+      "decision": {
+        "label": "ENTAILED",
+        "confidence": 0.65,
+        "evidence": {
+          "supporting": [
+            {
+              "chunk_id": "chunk_001",
+              "quote": "Recipient shall not disclose confidential information.",
+              "relevance_score": 0.9,
+              "span": {
+                "char_start": 63,
+                "char_end": 118
+              }
+            }
+          ],
+          "counter": []
+        },
+        "justification": {
+          "claim": "H17 is ENTAILED.",
+          "inference": "Retention after return/destruction: The NDA permits retention of some Confidential Information after return/destruction, which typically requires narrow exceptions and safeguards. Severity MEDIUM; action NEGOTIATE.",
+          "limitations": "Evidence may not cover the full contract context."
+        },
+        "risk": {
+          "severity": "MEDIUM",
+          "criticality": "P1",
+          "playbook_rule_ids": [
+            "H17"
+          ],
+          "recommended_action": "NEGOTIATE"
+        }
+      },
+      "validations": [
+        {
+          "validator_id": "evidence_present_when_required",
+          "status": "PASS",
+          "message": "Evidence compliance check passed.",
+          "related_hypothesis_id": "H17",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "quote_integrity",
+          "status": "PASS",
+          "message": "Quote integrity passed.",
+          "related_hypothesis_id": "H17",
+          "related_chunk_ids": [
+            "chunk_001"
+          ]
+        },
+        {
+          "validator_id": "label_schema",
+          "status": "PASS",
+          "message": "Label is valid.",
+          "related_hypothesis_id": "H17"
+        },
+        {
+          "validator_id": "confidence_range",
+          "status": "PASS",
+          "message": "Confidence is within expected range.",
+          "related_hypothesis_id": "H17"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "hypothesis_count": 17,
+    "correct_count": 0,
+    "compliant_count": 17,
+    "quote_integrity_count": 17,
+    "contract_accuracy": 0.0,
+    "groundedness_rate": 1.0,
+    "quote_integrity_rate": 1.0,
+    "contract_latency_ms": 920.0,
+    "label_counts": {
+      "ENTAILED": 6,
+      "CONTRADICTED": 5,
+      "NOT_MENTIONED": 6
+    },
+    "confusion_counts": {
+      "CONTRADICTED->NOT_MENTIONED": 6,
+      "NOT_MENTIONED->ENTAILED": 6,
+      "ENTAILED->CONTRADICTED": 5
+    }
+  },
+  "run_validations": [
+    {
+      "validator_id": "hypothesis_count_check",
+      "status": "PASS",
+      "message": "Hypothesis trace count is 17."
+    },
+    {
+      "validator_id": "all_hypotheses_covered",
+      "status": "PASS",
+      "message": "All hypothesis IDs H01-H17 are present."
+    },
+    {
+      "validator_id": "metrics_consistent",
+      "status": "PASS",
+      "message": "Metrics are consistent with hypothesis results."
+    },
+    {
+      "validator_id": "schema_version_check",
+      "status": "PASS",
+      "message": "Schema version is valid."
+    }
+  ]
+}

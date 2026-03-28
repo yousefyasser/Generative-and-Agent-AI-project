@@ -19,10 +19,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .types import (
-    NLIPrediction, PlaybookDecision,
-    NLILabel, RiskSeverity, ReviewAction, Criticality,
-)
+from statsmodels.tsa.vector_ar.output import hypothesis_test_table
+
+from milestone_1.pipeline.types import PlaybookDecision, NLIPrediction, RiskSeverity, ReviewAction, NLILabel
+import yaml
 
 
 class PlaybookMapper:
@@ -92,11 +92,44 @@ class PlaybookMapper:
         - Raises FileNotFoundError if path does not exist.
         - Raises ValueError if a required top-level key is missing.
         """
-        raise NotImplementedError
+        try:
+            with open(path, 'r', encoding='utf8') as file:
+                configuration_data = yaml.safe_load(file)
+        except FileNotFoundError:
+            print(f"Error: The file '{path}' was not found.")
+        except yaml.YAMLError as exc:
+            print(f"Error parsing YAML file: {exc}")
+
+        check = dict()
+        for hypothesis_id in configuration_data["checks"]:
+            check[hypothesis_id["hypothesis_id"]] = hypothesis_id
+        default = dict()
+        for defaults in configuration_data["global_defaults"]:
+            default[defaults] = configuration_data["global_defaults"][defaults]
+
+        cls.__init__(configuration_data["playbook_id"], configuration_data["version"],
+                     "No ruleset Hash", check,default)
 
     # ──────────────────────────────────────────────────────────────────────────
     # Application
     # ──────────────────────────────────────────────────────────────────────────
+
+    def decisionHelper(self, label, hypothesis):
+        """
+        Return Severity and Action
+        If the label is overriden in the hypothesis then it is returned
+        Else the global defaults are set
+        """
+
+        if "overrides" in hypothesis:
+            if label in hypothesis:
+                severity = hypothesis["overrides"]["severity"]
+                action = hypothesis["overrides"]["action"]
+                return severity,action
+        severity = self._global_defaults["label_to_default_decision"][label]["severity"]
+        action = self._global_defaults["label_to_default_decision"][label]["action"]
+        return severity,action
+
 
     def apply(self, prediction: NLIPrediction) -> PlaybookDecision:
         """
@@ -150,7 +183,16 @@ class PlaybookMapper:
 
         Raises KeyError if hypothesis_id is not in _checks.
         """
-        raise NotImplementedError
+        hypothesis = self._checks[prediction.hypothesis_id];
+        status = self._global_defaults["label_to_status"][prediction.predicted_label]
+        severity,action = self.decisionHelper(prediction.predicted_label, hypothesis)
+        title = hypothesis["title"]
+        rationale_template = hypothesis['rationale_templates'][status]
+        rationale_template.replace("{HYPOTHESIS_TITLE}", title)
+        rationale_template.replace("{SEVERITY}", severity)
+        rationale_template.replace("{ACTION}", action)
+
+        return PlaybookDecision(prediction.hypothesis_id, status, severity,action,hypothesis["criticality"], rationale_template, ["NULL"])
 
     def apply_batch(
         self,

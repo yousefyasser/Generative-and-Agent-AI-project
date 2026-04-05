@@ -212,7 +212,13 @@ class PlaybookMapper:
             Same length and order as predictions.
             Equivalent to [self.apply(p) for p in predictions].
         """
-        raise NotImplementedError
+        result = []
+        for p in predictions:
+            playbook = self.apply(p)
+            result.append(playbook)
+
+        return result
+
 
     # ──────────────────────────────────────────────────────────────────────────
     # Private helpers

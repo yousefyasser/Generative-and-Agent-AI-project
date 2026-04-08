@@ -18,6 +18,7 @@ PlaybookMapper.apply_batch(predictions: list[NLIPrediction]) -> list[PlaybookDec
 from __future__ import annotations
 from pathlib import Path
 from typing import Any
+import json
 
 from statsmodels.tsa.vector_ar.output import hypothesis_test_table
 
@@ -107,8 +108,9 @@ class PlaybookMapper:
         for defaults in configuration_data["global_defaults"]:
             default[defaults] = configuration_data["global_defaults"][defaults]
 
-        cls.__init__(configuration_data["playbook_id"], configuration_data["version"],
-                     "No ruleset Hash", check,default)
+        cls.__init__(playbook_id = configuration_data["playbook_id"], version=configuration_data["version"],
+                     ruleset_hash="No ruleset Hash", checks=check, global_defaults=default)
+
 
     # ──────────────────────────────────────────────────────────────────────────
     # Application
@@ -129,6 +131,23 @@ class PlaybookMapper:
         severity = self._global_defaults["label_to_default_decision"][label]["severity"]
         action = self._global_defaults["label_to_default_decision"][label]["action"]
         return severity,action
+
+    def formatOutputToPrediction(self, output):
+        predictionArray = []
+        with open(output, 'r',encoding='utf-8') as file:
+            data = json.load(file)
+
+        for i in range(0, len(list(data["annotations"].items()))):
+            if (i < 9):
+                hypothesis = f"H0{i + 1}"
+            else:
+                hypothesis = f"H{i + 1}"
+            label = list(data["annotations"].items())[0][1]["choice"]
+            evidence = list(data["annotations"].items())[0][1]["spans"]
+            prediction = NLIPrediction(hypothesis_id=hypothesis, predicted_label=label, supporting_evidence=evidence)
+            predictionArray.append(prediction)
+        return predictionArray
+
 
 
     def apply(self, prediction: NLIPrediction) -> PlaybookDecision:
@@ -218,6 +237,9 @@ class PlaybookMapper:
             result.append(playbook)
 
         return result
+
+    def outputPlaybook(self):
+        raise NotImplementedError
 
 
     # ──────────────────────────────────────────────────────────────────────────

@@ -1,0 +1,999 @@
+[
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      }
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          25
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          27
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          29
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          31
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          33
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          35
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          37
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          39
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          41
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          43
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          45
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          47
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          49
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          51
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          53
+        ]
+      }
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          27
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-5": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          13
+        ]
+      },
+      "nda-10": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          25
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          26
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          27
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          28
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          29
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          30
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          31
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          32
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          33
+        ]
+      }
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          115
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          116
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          117
+        ]
+      },
+      "nda-5": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          118
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-10": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          120
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          121
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          122
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          123
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          124
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          125
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          126
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          127
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          128
+        ]
+      }
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          9,
+          21
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          22,
+          24
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          25,
+          27
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          30,
+          32
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          33,
+          35
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          36,
+          38
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          39,
+          41
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          42,
+          44
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          45,
+          47
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          48,
+          50
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          51,
+          53
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          54,
+          56
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          57,
+          59
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          60,
+          62
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          63,
+          65
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          66,
+          68
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          69,
+          71
+        ]
+      }
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    }
+  }
+]

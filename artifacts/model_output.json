@@ -1,0 +1,109 @@
+{
+  "annotations": {
+    "H01": {
+      "choice": "CONTRADICTED",
+      "spans": [
+        24
+      ]
+    },
+    "H02": {
+      "choice": "CONTRADICTED",
+      "spans": [
+        25,
+        32
+      ]
+    },
+    "H03": {
+      "choice": "NOT_MENTIONED",
+      "spans": []
+    },
+    "H04": {
+      "choice": "ENTAILED",
+      "spans": [
+        44,
+        49,
+        50,
+        53
+      ]
+    },
+    "H05": {
+      "choice": "ENTAILED",
+      "spans": [
+        37,
+        38,
+        55
+      ]
+    },
+    "H06": {
+      "choice": "ENTAILED",
+      "spans": [
+        37,
+        38
+      ]
+    },
+    "H07": {
+      "choice": "ENTAILED",
+      "spans": [
+        71
+      ]
+    },
+    "H08": {
+      "choice": "NOT_MENTIONED",
+      "spans": []
+    },
+    "H09": {
+      "choice": "NOT_MENTIONED",
+      "spans": []
+    },
+    "H10": {
+      "choice": "ENTAILED",
+      "spans": [
+        63,
+        67
+      ]
+    },
+    "H11": {
+      "choice": "ENTAILED",
+      "spans": [
+        63,
+        66
+      ]
+    },
+    "H12": {
+      "choice": "ENTAILED",
+      "spans": [
+        45
+      ]
+    },
+    "H13": {
+      "choice": "ENTAILED",
+      "spans": [
+        84,
+        85,
+        86
+      ]
+    },
+    "H14": {
+      "choice": "ENTAILED",
+      "spans": [
+        60
+      ]
+    },
+    "H15": {
+      "choice": "NOT_MENTIONED",
+      "spans": []
+    },
+    "H16": {
+      "choice": "ENTAILED",
+      "spans": [
+        76
+      ]
+    },
+    "H17": {
+      "choice": "ENTAILED",
+      "spans": [
+        60
+      ]
+    }
+  }
+}

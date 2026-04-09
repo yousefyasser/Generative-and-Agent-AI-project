@@ -1,0 +1,11246 @@
+[
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9866",
+      "geometric_mean": "0.9814",
+      "minimum_confidence": "0.1462"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          20
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          21
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          23
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          25
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          26
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          27
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          28
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          29
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          30
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          31
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          32
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          33
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9623",
+      "geometric_mean": "0.9416",
+      "minimum_confidence": "0.1177"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9974",
+      "geometric_mean": "0.9971",
+      "minimum_confidence": "0.6818"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9941",
+      "geometric_mean": "0.9930",
+      "minimum_confidence": "0.3964"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9933",
+      "geometric_mean": "0.9923",
+      "minimum_confidence": "0.4882"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-5": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          17
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          20
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          26
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          28
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          30
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          32
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          34
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          36
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          38
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          40
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          42
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9634",
+      "geometric_mean": "0.9450",
+      "minimum_confidence": "0.1310"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          9
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          13
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          15
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          16
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          17
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          18
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          19
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          20
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          21
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          23
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          25
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9832",
+      "geometric_mean": "0.9780",
+      "minimum_confidence": "0.1601"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          19
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          30
+        ]
+      },
+      "nda-5": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          41
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          45
+        ]
+      },
+      "nda-10": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          52
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          53
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          54
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          55
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          57
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          58
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          60
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          61
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          62
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9515",
+      "geometric_mean": "0.9282",
+      "minimum_confidence": "0.1209"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          9,
+          24
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          20,
+          21
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          31,
+          32
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          50,
+          51
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          60,
+          61
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          70,
+          71
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          80,
+          81
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          90,
+          91
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          100,
+          101
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          110,
+          111
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          120,
+          121
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          130,
+          131
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          140,
+          141
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          150,
+          151
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          160,
+          161
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          170,
+          171
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9671",
+      "geometric_mean": "0.9492",
+      "minimum_confidence": "0.1176"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9939",
+      "geometric_mean": "0.9922",
+      "minimum_confidence": "0.3845"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          119
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9876",
+      "geometric_mean": "0.9822",
+      "minimum_confidence": "0.1679"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9927",
+      "geometric_mean": "0.9911",
+      "minimum_confidence": "0.4005"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          19
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          21
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          25
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          26
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          27
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          28
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          29
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          30
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          31
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          32
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          33
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          34
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          35
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          36
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          37
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          38
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9708",
+      "geometric_mean": "0.9569",
+      "minimum_confidence": "0.1120"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          4
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          28
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-5": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          50
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          54
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          62
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          64
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          66
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          68
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          70
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          72
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          74
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          76
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          78
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9558",
+      "geometric_mean": "0.9272",
+      "minimum_confidence": "0.1424"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9841",
+      "geometric_mean": "0.9801",
+      "minimum_confidence": "0.2969"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9981",
+      "geometric_mean": "0.9980",
+      "minimum_confidence": "0.7979"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9846",
+      "geometric_mean": "0.9787",
+      "minimum_confidence": "0.1400"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9860",
+      "geometric_mean": "0.9815",
+      "minimum_confidence": "0.1306"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-5": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          16
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          15
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          9
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          8
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          6
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          5
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          4
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          3
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9668",
+      "geometric_mean": "0.9506",
+      "minimum_confidence": "0.1480"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9873",
+      "geometric_mean": "0.9848",
+      "minimum_confidence": "0.4384"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9852",
+      "geometric_mean": "0.9804",
+      "minimum_confidence": "0.2617"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9859",
+      "geometric_mean": "0.9822",
+      "minimum_confidence": "0.2844"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9926",
+      "geometric_mean": "0.9911",
+      "minimum_confidence": "0.3696"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9923",
+      "geometric_mean": "0.9910",
+      "minimum_confidence": "0.5479"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          3
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9765",
+      "geometric_mean": "0.9682",
+      "minimum_confidence": "0.2731"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9866",
+      "geometric_mean": "0.9829",
+      "minimum_confidence": "0.2865"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9936",
+      "geometric_mean": "0.9921",
+      "minimum_confidence": "0.4136"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9960",
+      "geometric_mean": "0.9954",
+      "minimum_confidence": "0.5722"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9861",
+      "geometric_mean": "0.9818",
+      "minimum_confidence": "0.2772"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9855",
+      "geometric_mean": "0.9806",
+      "minimum_confidence": "0.2596"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9747",
+      "geometric_mean": "0.9655",
+      "minimum_confidence": "0.1176"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9962",
+      "geometric_mean": "0.9955",
+      "minimum_confidence": "0.5652"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9924",
+      "geometric_mean": "0.9914",
+      "minimum_confidence": "0.6093"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          5
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          6
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          8
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          9
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          13
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          15
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          16
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          17
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          18
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          19
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9821",
+      "geometric_mean": "0.9749",
+      "minimum_confidence": "0.1644"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9925",
+      "geometric_mean": "0.9911",
+      "minimum_confidence": "0.4113"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          129
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9756",
+      "geometric_mean": "0.9650",
+      "minimum_confidence": "0.1879"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-5": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          31
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          41
+        ]
+      },
+      "nda-10": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          100
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          101
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          102
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          103
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          104
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          105
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          106
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          107
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          108
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9578",
+      "geometric_mean": "0.9288",
+      "minimum_confidence": "0.1144"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9858",
+      "geometric_mean": "0.9796",
+      "minimum_confidence": "0.1179"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9846",
+      "geometric_mean": "0.9808",
+      "minimum_confidence": "0.3108"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9841",
+      "geometric_mean": "0.9776",
+      "minimum_confidence": "0.1213"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          3
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          4
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          5
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          6
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          8
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          9
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          13
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          15
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          16
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          17
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9799",
+      "geometric_mean": "0.9713",
+      "minimum_confidence": "0.1751"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          4
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          5
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          16
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          20
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          26
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          30
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          32
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          34
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          36
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          38
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          40
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9725",
+      "geometric_mean": "0.9590",
+      "minimum_confidence": "0.1256"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9940",
+      "geometric_mean": "0.9930",
+      "minimum_confidence": "0.5371"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9948",
+      "geometric_mean": "0.9943",
+      "minimum_confidence": "0.6460"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9866",
+      "geometric_mean": "0.9813",
+      "minimum_confidence": "0.1503"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9858",
+      "geometric_mean": "0.9807",
+      "minimum_confidence": "0.2121"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          31
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          38
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          41
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          44
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          47
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          50
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          53
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          56
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          59
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          62
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          65
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          68
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          71
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          74
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9692",
+      "geometric_mean": "0.9544",
+      "minimum_confidence": "0.1601"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9948",
+      "geometric_mean": "0.9944",
+      "minimum_confidence": "0.7048"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9944",
+      "geometric_mean": "0.9938",
+      "minimum_confidence": "0.6031"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9861",
+      "geometric_mean": "0.9818",
+      "minimum_confidence": "0.2772"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          25
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          26
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          27
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          28
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          29
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          30
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          31
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          32
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          33
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          34
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          35
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          36
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          37
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          38
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9754",
+      "geometric_mean": "0.9632",
+      "minimum_confidence": "0.1578"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9836",
+      "geometric_mean": "0.9773",
+      "minimum_confidence": "0.1776"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9966",
+      "geometric_mean": "0.9963",
+      "minimum_confidence": "0.6825"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9866",
+      "geometric_mean": "0.9833",
+      "minimum_confidence": "0.3385"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9968",
+      "geometric_mean": "0.9965",
+      "minimum_confidence": "0.7569"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9924",
+      "geometric_mean": "0.9904",
+      "minimum_confidence": "0.3038"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9932",
+      "geometric_mean": "0.9915",
+      "minimum_confidence": "0.3946"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9932",
+      "geometric_mean": "0.9922",
+      "minimum_confidence": "0.5179"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9870",
+      "geometric_mean": "0.9827",
+      "minimum_confidence": "0.2500"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9929",
+      "geometric_mean": "0.9921",
+      "minimum_confidence": "0.5966"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9831",
+      "geometric_mean": "0.9742",
+      "minimum_confidence": "0.1161"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9931",
+      "geometric_mean": "0.9922",
+      "minimum_confidence": "0.5178"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9946",
+      "geometric_mean": "0.9942",
+      "minimum_confidence": "0.6771"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9834",
+      "geometric_mean": "0.9774",
+      "minimum_confidence": "0.1405"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          25
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          31
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          36
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          41
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          42
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          45
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          46
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          47
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          48
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          51
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          52
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          53
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          54
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          55
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          56
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9604",
+      "geometric_mean": "0.9373",
+      "minimum_confidence": "0.1154"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9849",
+      "geometric_mean": "0.9786",
+      "minimum_confidence": "0.2037"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9958",
+      "geometric_mean": "0.9955",
+      "minimum_confidence": "0.7568"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9933",
+      "geometric_mean": "0.9918",
+      "minimum_confidence": "0.3578"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9932",
+      "geometric_mean": "0.9918",
+      "minimum_confidence": "0.3459"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9907",
+      "geometric_mean": "0.9885",
+      "minimum_confidence": "0.2920"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9922",
+      "geometric_mean": "0.9896",
+      "minimum_confidence": "0.2974"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9942",
+      "geometric_mean": "0.9934",
+      "minimum_confidence": "0.5091"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9943",
+      "geometric_mean": "0.9933",
+      "minimum_confidence": "0.4655"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          8
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          27
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          37
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          47
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          55
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          65
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          73
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          79
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          85
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          91
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          97
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          103
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          109
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          115
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          121
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9653",
+      "geometric_mean": "0.9475",
+      "minimum_confidence": "0.1459"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          4
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          9
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          19
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          29
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          34
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          39
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          44
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          48
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          52
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          56
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          60
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          64
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          68
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9657",
+      "geometric_mean": "0.9509",
+      "minimum_confidence": "0.1267"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          9
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          11
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          13
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          15
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          16
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          17
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          18
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          19
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          20
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          21
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          23
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          25
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9851",
+      "geometric_mean": "0.9802",
+      "minimum_confidence": "0.1695"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          7
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9869",
+      "geometric_mean": "0.9838",
+      "minimum_confidence": "0.4451"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9937",
+      "geometric_mean": "0.9923",
+      "minimum_confidence": "0.4032"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9934",
+      "geometric_mean": "0.9925",
+      "minimum_confidence": "0.6362"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9839",
+      "geometric_mean": "0.9774",
+      "minimum_confidence": "0.1256"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          8
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9799",
+      "geometric_mean": "0.9708",
+      "minimum_confidence": "0.1330"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9846",
+      "geometric_mean": "0.9806",
+      "minimum_confidence": "0.3307"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9888",
+      "geometric_mean": "0.9845",
+      "minimum_confidence": "0.1251"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9881",
+      "geometric_mean": "0.9843",
+      "minimum_confidence": "0.1814"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9685",
+      "geometric_mean": "0.9512",
+      "minimum_confidence": "0.1451"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9932",
+      "geometric_mean": "0.9917",
+      "minimum_confidence": "0.3906"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": []
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9860",
+      "geometric_mean": "0.9806",
+      "minimum_confidence": "0.1213"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9930",
+      "geometric_mean": "0.9919",
+      "minimum_confidence": "0.4908"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9842",
+      "geometric_mean": "0.9783",
+      "minimum_confidence": "0.1208"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9953",
+      "geometric_mean": "0.9950",
+      "minimum_confidence": "0.7567"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9941",
+      "geometric_mean": "0.9931",
+      "minimum_confidence": "0.4634"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9952",
+      "geometric_mean": "0.9948",
+      "minimum_confidence": "0.5871"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9954",
+      "geometric_mean": "0.9950",
+      "minimum_confidence": "0.6984"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          45
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          47
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          49
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          51
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          53
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          55
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          57
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          59
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          61
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          63
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          65
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          67
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          69
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          71
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          73
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9735",
+      "geometric_mean": "0.9600",
+      "minimum_confidence": "0.1299"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          2
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9891",
+      "geometric_mean": "0.9862",
+      "minimum_confidence": "0.3518"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          4
+        ]
+      },
+      "nda-2": {
+        "choice": "NOT_MENTIONED",
+        "spans": []
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          8
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          16
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          18
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          20
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          26
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          28
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          30
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          32
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          34
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          36
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9758",
+      "geometric_mean": "0.9659",
+      "minimum_confidence": "0.1785"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9942",
+      "geometric_mean": "0.9935",
+      "minimum_confidence": "0.6057"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9854",
+      "geometric_mean": "0.9811",
+      "minimum_confidence": "0.2412"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9854",
+      "geometric_mean": "0.9803",
+      "minimum_confidence": "0.1823"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          0
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9933",
+      "geometric_mean": "0.9920",
+      "minimum_confidence": "0.3524"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9836",
+      "geometric_mean": "0.9779",
+      "minimum_confidence": "0.2671"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9857",
+      "geometric_mean": "0.9811",
+      "minimum_confidence": "0.2284"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          8
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          10
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          12
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          13
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          14
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          15
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          16
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          17
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          18
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          19
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": []
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          20
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          21
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          22
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          23
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          24
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9721",
+      "geometric_mean": "0.9612",
+      "minimum_confidence": "0.1282"
+    }
+  },
+  {
+    "annotations": {
+      "nda-1": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-2": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-3": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-4": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-5": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-7": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-8": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-10": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-11": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-12": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-13": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-15": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-16": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-17": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-18": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-19": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      },
+      "nda-20": {
+        "choice": "ENTAILED",
+        "spans": [
+          1
+        ]
+      }
+    },
+    "confidence_metadata": {
+      "mean_confidence": "0.9828",
+      "geometric_mean": "0.9791",
+      "minimum_confidence": "0.3392"
+    }
+  }
+]

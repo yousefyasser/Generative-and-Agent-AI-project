@@ -10,7 +10,7 @@ def load_finetuned_model(base_model_id: str = BASE_MODEL_ID, adapter_dir: str = 
 
     print(f"\nLoading LoRA Adapter from {adapter_dir}...")
     
-    tokenizer = AutoTokenizer.from_pretrained(adapter_dir)
+    tokenizer = AutoTokenizer.from_pretrained(base_model_id)
     
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token

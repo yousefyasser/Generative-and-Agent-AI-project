@@ -87,7 +87,7 @@ def apply(prediction):
     '''
     Converts hypothesis to playbook
     '''
-    start_time = datetime.now()
+    start_time = datetime.now().isoformat()
     hypothesis = check[prediction["hypothesis_id"]];
     status = default["label_to_status"][prediction["predicted_label"]]
     severity,action = decisionHelper(prediction["predicted_label"], hypothesis)
@@ -97,7 +97,7 @@ def apply(prediction):
     rationale_template = rationale_template.replace("{HYPOTHESIS_TITLE}:", title)
     rationale_template = rationale_template.replace("{SEVERITY};", severity + ";")
     rationale_template = rationale_template.replace("{ACTION}.", action+".")
-    end_time = datetime.now()
+    end_time = datetime.now().isoformat()
     playbook = {
     "hypothesis_id" : prediction["hypothesis_id"],
     "status" : status,
@@ -130,19 +130,6 @@ def finalOutput(objectArray):
 
 # Change path to the json that is holding the output.
 # OR make data = dictionary instead.
-
-try:
-    with open(r'./artifacts/outputExample.json', 'r',encoding='utf-8') as file:
-        data = json.load(file)
-    x = finalOutput(data)
-    print(x)
-except FileNotFoundError:
-    pass
-
-
-
-
-
 
 
 '''

@@ -120,7 +120,7 @@ class EvidenceSpan:
     A single piece of supporting (or counter) evidence extracted from the contract.
 
     Produced by: NLIModel.predict()
-    Consumed by: PlaybookMapper.apply(), RunTraceBuilder.build_trace()
+    Consumed by: the deterministic playbook stage and RunTraceBuilder.build_trace()
     """
     chunk_id:        str    # which chunk this quote came from
     quote:           str    # verbatim text from the contract
@@ -135,7 +135,7 @@ class NLIPrediction:
     The raw output of the NLI model for one (contract, hypothesis) pair.
 
     Produced by: NLIModel.predict()
-    Consumed by: PlaybookMapper.apply()
+    Consumed by: the deterministic playbook stage
     """
     hypothesis_id:    str
     hypothesis_text:  str
@@ -155,7 +155,7 @@ class PlaybookDecision:
     """
     Deterministic policy output derived from playbook.yaml for one prediction.
 
-    Produced by: PlaybookMapper.apply()
+    Produced by: the deterministic playbook stage
     Consumed by: HypothesisResult, RunTraceBuilder
     """
     hypothesis_id:      str

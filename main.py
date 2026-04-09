@@ -3,7 +3,8 @@ import torch
 import math
 from load_base import load_base_model
 from load_finetuned import load_finetuned_model
-from data_loader import get_test_prompts
+from data_loader import load_data, build_compiled_hypothesis, build_nda_annotation_prompt
+from datetime import datetime
 # from play_book import finalOutput
 
 def run_inference(model, tokenizer, system_prompt: str, user_prompt: str):
@@ -98,8 +99,6 @@ if __name__ == "__main__":
     print("Loading model and tokenizer...")
     model, tokenizer = load_finetuned_model()
     
-    from data_loader import load_data, build_compiled_hypothesis, build_nda_annotation_prompt
-    from datetime import datetime
     
     print("Loading Contract-NLI dataset...")
     dataset_documents, train_json = load_data()
@@ -174,9 +173,9 @@ if __name__ == "__main__":
     with open("llm_results2.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
     
-    # play_book_results = finalOutput(results)
+    play_book_results = finalOutput(results)
 
-    # with open("play_book_results.json", "w", encoding="utf-8") as f:
-    #     json.dump(play_book_results, f, indent=2, ensure_ascii=False)
+    with open("play_book_results.json", "w", encoding="utf-8") as f:
+        json.dump(play_book_results, f, indent=2, ensure_ascii=False)
 
     print("\nResults saved to llm_results.json")

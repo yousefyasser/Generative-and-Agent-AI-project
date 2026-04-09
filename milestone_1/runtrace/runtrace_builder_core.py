@@ -12,7 +12,6 @@ from pathlib import Path
 from typing import Any
 
 from pipeline.types import ContractNLIEntry, ContractResult, HypothesisResult, NLILabel
-from playbook.playbook_mapper import PlaybookMapper
 from runtrace.runtrace_artifact_helpers import RunTraceArtifactMixin
 from runtrace.runtrace_config import RunConfig
 from runtrace.runtrace_metrics import RunTraceMetricsMixin
@@ -31,10 +30,10 @@ class RunTraceBuilder(
     def __init__(
         self,
         run_config: RunConfig,
-        playbook_mapper: PlaybookMapper,
+        playbook: dict[str, Any],
     ):
         self.run_config = run_config
-        self.playbook_mapper = playbook_mapper
+        self.playbook = playbook
         self._started_at: str | None = None
 
     def build_trace(
@@ -189,9 +188,9 @@ class RunTraceBuilder(
 
     def _build_playbook_block(self) -> dict[str, Any]:
         return {
-            "playbook_id": self.playbook_mapper.playbook_id,
-            "version": self.playbook_mapper.version,
-            "ruleset_hash": self.playbook_mapper.ruleset_hash,
+            "playbook_id": self.playbook["playbook_id"],
+            "version": str(self.playbook["version"]),
+            "ruleset_hash": self.playbook["ruleset_hash"],
         }
 
     def _build_hypothesis_trace(

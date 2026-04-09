@@ -97,25 +97,81 @@ if __name__ == "__main__":
     results = []
     print("Loading model and tokenizer...")
     model, tokenizer = load_finetuned_model()
-    from data_loader import get_test_prompts
-    test_prompts = get_test_prompts()
     
-    for sample_idx in range(len(test_prompts)):
+    from data_loader import load_data, build_compiled_hypothesis, build_nda_annotation_prompt
+    from datetime import datetime
+    
+    print("Loading Contract-NLI dataset...")
+    dataset_documents, train_json = load_data()
+    compiled_hypotheses = build_compiled_hypothesis(train_json)
+    test_docs = dataset_documents["test"]
+    
+    for sample_idx in range(2):
         print(f"\nProcessing sample {sample_idx}...")
         
-        sample = test_prompts[sample_idx]
-        system_prompt = sample["system"]
-        user_prompt = sample["user"]
+        doc = test_docs[sample_idx]
+        text = doc["text"]
+        spans = doc["spans"]
         
-        result = run_inference(model, tokenizer, system_prompt, user_prompt)
-        if result is not None:
-            results.append(result)
+        doc_annotations = {}
+        doc_mean_confs = []
+        doc_geom_confs = []
+        doc_min_confs = []
+        
+        for clause_id, hyp_info in compiled_hypotheses.items():
+            print(f"  Evaluating clause: {clause_id}...")
+            single_hyp = {clause_id: hyp_info}
+            prompts = build_nda_annotation_prompt(text, spans, single_hyp)
+            
+            start_time = datetime.now()
+            result = run_inference(model, tokenizer, prompts["system"], prompts["user"])
+            end_time = datetime.now()
+            
+            start_time_str = start_time.isoformat()
+            end_time_str = end_time.isoformat()
+            
+            if result is not None and "annotations" in result and clause_id in result["annotations"]:
+                clause_result = result["annotations"][clause_id]
+                conf_meta = result.get("confidence_metadata", {})
+                
+                clause_result["start_time"] = start_time_str
+                clause_result["end_time"] = end_time_str
+                clause_result["relevance_score"] = conf_meta.get("mean_confidence", "0.0")
+                
+                doc_annotations[clause_id] = clause_result
+                
+                doc_mean_confs.append(float(conf_meta.get("mean_confidence", 0.0)))
+                doc_geom_confs.append(float(conf_meta.get("geometric_mean", 0.0)))
+                doc_min_confs.append(float(conf_meta.get("minimum_confidence", 0.0)))
+            else:
+                doc_annotations[clause_id] = {
+                    "choice": "NOT_MENTIONED",
+                    "spans": [],
+                    "start_time": start_time_str,
+                    "end_time": end_time_str,
+                    "relevance_score": "0.0"
+                }
+
+        overall_mean = sum(doc_mean_confs) / len(doc_mean_confs) if doc_mean_confs else 0.0
+        overall_geom = sum(doc_geom_confs) / len(doc_geom_confs) if doc_geom_confs else 0.0
+        overall_min = min(doc_min_confs) if doc_min_confs else 0.0
+
+        final_doc_result = {
+            "annotations": doc_annotations,
+            "confidence_metadata": {
+                "mean_confidence": f"{overall_mean:.4f}",
+                "geometric_mean": f"{overall_geom:.4f}",
+                "minimum_confidence": f"{overall_min:.4f}"
+            }
+        }
+        
+        results.append(final_doc_result)
             
     print("\n" + "="*60)
     print("Final Collected Results:")
     print("="*60)
 
-    with open("llm_results.json", "w", encoding="utf-8") as f:
+    with open("llm_results2.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
     
     # play_book_results = finalOutput(results)
@@ -123,4 +179,4 @@ if __name__ == "__main__":
     # with open("play_book_results.json", "w", encoding="utf-8") as f:
     #     json.dump(play_book_results, f, indent=2, ensure_ascii=False)
 
-    print("\nResults saved to results.json")
+    print("\nResults saved to llm_results.json")

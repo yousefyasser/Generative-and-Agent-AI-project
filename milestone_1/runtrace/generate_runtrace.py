@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 import sys
-import types
 from pathlib import Path
 from typing import Any
 
@@ -29,58 +28,6 @@ NDA_TO_HID = {
     "nda-19": "H16",
     "nda-20": "H17",
 }
-
-
-def _inject_playbook_stub() -> None:
-    playbook_pkg = types.ModuleType("playbook")
-    mapper_mod = types.ModuleType("playbook.playbook_mapper")
-
-    class PlaybookMapper:  # pragma: no cover - runtime stub for import compatibility
-        pass
-
-    mapper_mod.PlaybookMapper = PlaybookMapper
-    sys.modules.setdefault("playbook", playbook_pkg)
-    sys.modules["playbook.playbook_mapper"] = mapper_mod
-
-
-def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        description="Generate one runtrace from existing model/playbook outputs.",
-    )
-    parser.add_argument(
-        "--dataset",
-        default="contract-nli/contract-nli/test.json",
-        help="Path to ContractNLI split JSON.",
-    )
-    parser.add_argument(
-        "--playbook",
-        default="artifacts/playbook.yaml",
-        help="Path to playbook.yaml.",
-    )
-    parser.add_argument(
-        "--model-output",
-        default="artifacts/model_output.json",
-        help="Path to model output JSON.",
-    )
-    parser.add_argument(
-        "--playbook-output",
-        default="artifacts/playbook_output.json",
-        help="Path to playbook output JSON.",
-    )
-    parser.add_argument(
-        "--contract-index",
-        type=int,
-        default=0,
-        help="Zero-based index in dataset['documents'].",
-    )
-    parser.add_argument(
-        "--output",
-        default="artifacts/runtrace.json",
-        help="Output runtrace JSON path.",
-    )
-    return parser
-
-
 def _normalize_label(raw_label: str) -> str:
     token = str(raw_label).strip().upper().replace(" ", "_")
     mapping = {
@@ -98,18 +45,21 @@ def _normalize_label(raw_label: str) -> str:
     return mapping[token]
 
 
-def _load_json(path: Path) -> Any:
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def main() -> None:
-    args = _build_parser().parse_args()
-
-    repo_root = Path(__file__).resolve().parents[2]
+def _ensure_ms1_imports(repo_root: Path) -> None:
     ms1_root = repo_root / "milestone_1"
-    sys.path.insert(0, str(ms1_root))
-    _inject_playbook_stub()
+    if str(ms1_root) not in sys.path:
+        sys.path.insert(0, str(ms1_root))
+
+
+def _build_single_contract_trace(
+    repo_root: Path,
+    dataset_doc: dict[str, Any],
+    model_output: dict[str, Any],
+    playbook_rows_for_contract: list[dict[str, Any]],
+    playbook: dict[str, Any],
+    playbook_bytes: bytes,
+) -> dict[str, Any]:
+    _ensure_ms1_imports(repo_root)
 
     from pipeline.types import (  # pylint: disable=import-outside-toplevel
         ContractChunk,
@@ -130,56 +80,23 @@ def main() -> None:
         RunTraceBuilder,
     )
 
-    dataset_path = repo_root / args.dataset
-    playbook_path = repo_root / args.playbook
-    model_output_path = repo_root / args.model_output
-    playbook_output_path = repo_root / args.playbook_output
-    output_path = repo_root / args.output
-
-    playbook_bytes = playbook_path.read_bytes()
-    playbook = yaml.safe_load(playbook_bytes)
     checks_by_id: dict[str, dict[str, Any]] = {
         check["hypothesis_id"]: check for check in playbook["checks"]
     }
-
-    dataset = _load_json(dataset_path)
-    model_output = _load_json(model_output_path)
-    playbook_output = _load_json(playbook_output_path)
-
-    if "documents" not in dataset or not isinstance(dataset["documents"], list):
-        raise ValueError("Dataset JSON must contain a 'documents' list.")
-    if not (0 <= args.contract_index < len(dataset["documents"])):
-        raise ValueError(
-            f"contract-index {args.contract_index} is out of range for {len(dataset['documents'])} documents."
-        )
-    if "annotations" not in model_output or not isinstance(model_output["annotations"], dict):
-        raise ValueError("Model output must contain an 'annotations' object.")
-    if not isinstance(playbook_output, list):
-        raise ValueError("Playbook output must be a list of objects.")
+    label_to_status = playbook["global_defaults"]["label_to_status"]
+    defaults = playbook["global_defaults"]["label_to_default_decision"]
 
     playbook_by_hid = {
         str(item.get("hypothesis_id")): item
-        for item in playbook_output
+        for item in playbook_rows_for_contract
         if isinstance(item, dict) and item.get("hypothesis_id")
     }
 
-    model_output_for_builder = {
-        "annotations": {
-            hid: (
-                model_output["annotations"].get(nda_key)
-                or model_output["annotations"].get(hid)
-            )
-            for nda_key, hid in NDA_TO_HID.items()
-            if (nda_key in model_output["annotations"]) or (hid in model_output["annotations"])
-        }
-    }
-
-    doc = dataset["documents"][args.contract_index]
-    contract_id = f"contractnli_test_{doc['id']:03d}"
-    full_text = doc["text"]
+    contract_id = f"contractnli_test_{dataset_doc['id']:03d}"
+    full_text = dataset_doc["text"]
 
     chunks: list[ContractChunk] = []
-    for i, span in enumerate(doc["spans"]):
+    for i, span in enumerate(dataset_doc["spans"]):
         char_start, char_end = span
         chunks.append(
             ContractChunk(
@@ -191,24 +108,32 @@ def main() -> None:
             )
         )
 
+    raw_annos = dataset_doc["annotation_sets"][0]["annotations"]
     annotations: list[GoldAnnotation] = []
     hypothesis_results: list[HypothesisResult] = []
 
-    raw_annos = doc["annotation_sets"][0]["annotations"]
-    label_to_status = playbook["global_defaults"]["label_to_status"]
-    defaults = playbook["global_defaults"]["label_to_default_decision"]
+    # Builder expects hypothesis-keyed annotations when gold annotations are hypothesis-keyed.
+    model_output_for_builder = {
+        "annotations": {
+            hid: (
+                model_output["annotations"].get(nda_key)
+                or model_output["annotations"].get(hid)
+            )
+            for nda_key, hid in NDA_TO_HID.items()
+            if (nda_key in model_output["annotations"]) or (hid in model_output["annotations"])
+        }
+    }
 
     for nda_key, hid in NDA_TO_HID.items():
         check = checks_by_id[hid]
         raw_anno = raw_annos[nda_key]
 
         gold_label = NLILabel(_normalize_label(raw_anno["choice"]))
-        gold_spans = [str(span_id) for span_id in raw_anno["spans"]]
         annotations.append(
             GoldAnnotation(
                 hypothesis_id=hid,
                 gold_label=gold_label,
-                evidence_span_ids=gold_spans,
+                evidence_span_ids=[str(span_id) for span_id in raw_anno["spans"]],
             )
         )
 
@@ -224,7 +149,7 @@ def main() -> None:
         if predicted_label in {NLILabel.ENTAILED, NLILabel.CONTRADICTED}:
             target = supporting if predicted_label == NLILabel.ENTAILED else counter
             for span_idx in predicted_spans:
-                chunk = chunks[int(span_idx)]
+                chunk = chunks[int(span_idx) % len(chunks)]
                 target.append(
                     EvidenceSpan(
                         chunk_id=chunk.chunk_id,
@@ -235,12 +160,11 @@ def main() -> None:
                     )
                 )
 
-        confidence = float(model_row.get("confidence", 0.92))
         prediction = NLIPrediction(
             hypothesis_id=hid,
             hypothesis_text=check["hypothesis_text"],
             predicted_label=predicted_label,
-            confidence=confidence,
+            confidence=float(model_row.get("confidence", 0.92)),
             supporting_evidence=supporting,
             counter_evidence=counter,
             latency_ms=float(model_row.get("latency_ms", 120.0)),
@@ -248,7 +172,6 @@ def main() -> None:
 
         pred_key = predicted_label.value
         playbook_row = playbook_by_hid.get(hid)
-
         if playbook_row:
             status = str(playbook_row.get("status", label_to_status[pred_key]))
             severity_key = str(playbook_row.get("severity", defaults[pred_key]["severity"]))
@@ -304,12 +227,12 @@ def main() -> None:
 
     contract = ContractNLIEntry(
         contract_id=contract_id,
-        source_name=doc["file_name"],
+        source_name=dataset_doc["file_name"],
         full_text=full_text,
         hash_sha256=hashlib.sha256(full_text.encode("utf-8")).hexdigest(),
         chunks=chunks,
         annotations=annotations,
-        source_type="pdf" if str(doc["file_name"]).endswith(".pdf") else "txt",
+        source_type="pdf" if str(dataset_doc["file_name"]).endswith(".pdf") else "txt",
         language="en",
     )
 
@@ -319,31 +242,123 @@ def main() -> None:
         contract_latency_ms=2500.0,
     )
 
-    class FilePlaybookMapper:
-        playbook_id = playbook["playbook_id"]
-        version = str(playbook["version"])
-        ruleset_hash = hashlib.sha256(playbook_bytes).hexdigest()
-
     builder = RunTraceBuilder(
         run_config=RunConfig(
             run_id=f"run_{hashlib.md5(playbook_bytes).hexdigest()[:8]}",
             base_model="integrated-model",
         ),
-        playbook_mapper=FilePlaybookMapper(),
+        playbook={
+            "playbook_id": playbook["playbook_id"],
+            "version": str(playbook["version"]),
+            "ruleset_hash": hashlib.sha256(playbook_bytes).hexdigest(),
+        },
     )
 
-    trace = builder.build_trace(
+    return builder.build_trace(
         contract,
         result,
         model_output=model_output_for_builder,
-        playbook_output=playbook_output,
+        playbook_output=playbook_rows_for_contract,
     )
-    builder.write_trace(trace, output_path)
 
-    print(f"Dataset used: {dataset_path}")
-    print(f"Model output used: {model_output_path}")
-    print(f"Playbook output used: {playbook_output_path}")
-    print(f"Runtrace written to: {output_path}")
+
+def generate_runtraces_from_outputs(
+    model_outputs: list[dict[str, Any]],
+    playbook_results: list[list[dict[str, Any]]],
+    dataset_path: str = "contract-nli/contract-nli/test.json",
+    playbook_path: str = "artifacts/playbook.yaml",
+    output_dir: str = "artifacts/runtraces",
+) -> list[str]:
+    """
+    Build one runtrace per model output/playbook result pair and write JSON files.
+
+    Returns list of absolute output paths.
+    """
+    repo_root = Path(__file__).resolve().parents[2]
+    dataset_abs = repo_root / dataset_path
+    playbook_abs = repo_root / playbook_path
+    output_abs = repo_root / output_dir
+    output_abs.mkdir(parents=True, exist_ok=True)
+
+    if len(model_outputs) != len(playbook_results):
+        raise ValueError(
+            f"Length mismatch: model_outputs={len(model_outputs)} vs playbook_results={len(playbook_results)}"
+        )
+
+    with open(dataset_abs, "r", encoding="utf-8") as f:
+        dataset = json.load(f)
+    if "documents" not in dataset or not isinstance(dataset["documents"], list):
+        raise ValueError("Dataset JSON must contain a 'documents' list.")
+    if len(model_outputs) > len(dataset["documents"]):
+        raise ValueError("More model outputs provided than dataset documents available.")
+
+    playbook_bytes = playbook_abs.read_bytes()
+    playbook = yaml.safe_load(playbook_bytes)
+
+    written_paths: list[str] = []
+    for idx, model_out in enumerate(model_outputs):
+        if "annotations" not in model_out or not isinstance(model_out["annotations"], dict):
+            raise ValueError(f"model_outputs[{idx}] must contain an 'annotations' dict.")
+
+        trace = _build_single_contract_trace(
+            repo_root=repo_root,
+            dataset_doc=dataset["documents"][idx],
+            model_output=model_out,
+            playbook_rows_for_contract=playbook_results[idx],
+            playbook=playbook,
+            playbook_bytes=playbook_bytes,
+        )
+        out_path = output_abs / f"contract_{idx:03d}_runtrace.json"
+        out_path.write_text(json.dumps(trace, indent=2, ensure_ascii=False), encoding="utf-8")
+        written_paths.append(str(out_path))
+
+    return written_paths
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Generate runtrace files from JSON artifact files.")
+    parser.add_argument("--model-output", default="artifacts/model_output.json")
+    parser.add_argument("--playbook-output", default="artifacts/playbook_output.json")
+    parser.add_argument("--dataset", default="contract-nli/contract-nli/test.json")
+    parser.add_argument("--playbook", default="artifacts/playbook.yaml")
+    parser.add_argument("--output-dir", default="artifacts/runtraces")
+    return parser
+
+
+def main() -> None:
+    args = _build_parser().parse_args()
+    repo_root = Path(__file__).resolve().parents[2]
+
+    with open(repo_root / args.model_output, "r", encoding="utf-8") as f:
+        model_output_raw = json.load(f)
+    with open(repo_root / args.playbook_output, "r", encoding="utf-8") as f:
+        playbook_output_raw = json.load(f)
+
+    # Accept either single-contract payloads or list payloads.
+    if isinstance(model_output_raw, dict):
+        model_outputs = [model_output_raw]
+    elif isinstance(model_output_raw, list):
+        model_outputs = model_output_raw
+    else:
+        raise ValueError("Unsupported model output JSON format.")
+
+    if isinstance(playbook_output_raw, list) and playbook_output_raw and isinstance(playbook_output_raw[0], dict):
+        playbook_results = [playbook_output_raw]
+    elif isinstance(playbook_output_raw, list):
+        playbook_results = playbook_output_raw
+    else:
+        raise ValueError("Unsupported playbook output JSON format.")
+
+    written = generate_runtraces_from_outputs(
+        model_outputs=model_outputs,
+        playbook_results=playbook_results,
+        dataset_path=args.dataset,
+        playbook_path=args.playbook,
+        output_dir=args.output_dir,
+    )
+    print(f"Generated {len(written)} runtrace file(s)")
+    for p in written:
+        print(p)
 
 
 if __name__ == "__main__":

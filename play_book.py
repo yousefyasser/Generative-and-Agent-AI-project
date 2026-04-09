@@ -131,19 +131,6 @@ def finalOutput(objectArray):
 # Change path to the json that is holding the output.
 # OR make data = dictionary instead.
 
-try:
-    with open(r'./artifacts/model_output.json', 'r',encoding='utf-8') as file:
-        data = json.load(file)
-    x = finalOutput(data)
-    print(x)
-except FileNotFoundError:
-    pass
-
-
-
-
-
-
 
 '''
 check = dict()

@@ -5,7 +5,7 @@ from load_base import load_base_model
 from load_finetuned import load_finetuned_model
 from data_loader import load_data, build_compiled_hypothesis, build_nda_annotation_prompt
 from datetime import datetime
-# from play_book import finalOutput
+from play_book import finalOutput
 
 def run_inference(model, tokenizer, system_prompt: str, user_prompt: str):
     """Utility to test the generated model using chat completions format."""

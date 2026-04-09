@@ -132,7 +132,7 @@ def finalOutput(objectArray):
 # OR make data = dictionary instead.
 
 try:
-    with open(r'./artifacts/outputExample.json', 'r',encoding='utf-8') as file:
+    with open(r'./artifacts/model_output.json', 'r',encoding='utf-8') as file:
         data = json.load(file)
     x = finalOutput(data)
     print(x)

@@ -171,13 +171,10 @@ if __name__ == "__main__":
     print("Final Collected Results:")
     print("="*60)
 
-    with open("llm_results2.json", "w", encoding="utf-8") as f:
+    with open("llm_results.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
     
     play_book_results = finalOutput(results)
-
-    with open("play_book_results.json", "w", encoding="utf-8") as f:
-        json.dump(play_book_results, f, indent=2, ensure_ascii=False)
 
     print("\nResults saved to llm_results.json")
 

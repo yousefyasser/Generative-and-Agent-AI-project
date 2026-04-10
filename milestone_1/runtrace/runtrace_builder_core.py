@@ -7,7 +7,7 @@ Core RunTrace builder orchestration and schema block builders.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -211,7 +211,7 @@ class RunTraceBuilder(
                 in {NLILabel.ENTAILED, NLILabel.CONTRADICTED}
             ),
             "quote_integrity_pass": h_result.quote_integrity_pass,
-            "steps": self._build_steps(h_result),
+            "steps": self._build_steps(h_result, model_annotation=model_annotation),
             "decision": self._build_decision_block(
                 h_result,
                 model_annotation=model_annotation,
@@ -281,18 +281,20 @@ class RunTraceBuilder(
             "risk": risk,
         }
 
-    def _build_steps(self, h_result: HypothesisResult) -> list[dict[str, Any]]:
-        now = datetime.now(timezone.utc)
+    def _build_steps(
+        self,
+        h_result: HypothesisResult,
+        model_annotation: dict[str, Any] | None = None,
+    ) -> list[dict[str, Any]]:
         step_types = [
-            ("load_inputs", "pipeline"),
-            ("nli_infer", "model"),
-            ("evidence_map", "model"),
-            ("playbook_map", "playbook"),
-            ("format_response", "pipeline"),
+            ("model_inference", "model"),
+            ("playbook_mapping", "playbook"),
         ]
-        latency_sec = max(h_result.latency_ms, 0.0) / 1000.0
-        step_delta = latency_sec / len(step_types) if step_types else 0.0
-        start_base = now
+        started_at, ended_at = self._resolve_step_window(h_result, model_annotation)
+        total_window = ended_at - started_at
+        if total_window.total_seconds() < 0:
+            total_window = timedelta(0)
+        step_delta = total_window / len(step_types) if step_types else timedelta(0)
 
         chunk_ids = {
             s.chunk_id for s in (
@@ -304,19 +306,12 @@ class RunTraceBuilder(
 
         step_inputs_outputs = [
             (
-                {"hypothesis_id": h_result.hypothesis_id},
-                {"chunk_count": chunk_count, "hypothesis_text": h_result.prediction.hypothesis_text},
-            ),
-            (
-                {"hypothesis_text": h_result.prediction.hypothesis_text, "chunk_count": chunk_count},
-                {"predicted_label": label, "confidence": h_result.prediction.confidence},
-            ),
-            (
-                {"predicted_label": label},
                 {
-                    "supporting_count": len(h_result.prediction.supporting_evidence),
-                    "counter_count": len(h_result.prediction.counter_evidence),
+                    "hypothesis_id": h_result.hypothesis_id,
+                    "hypothesis_text": h_result.prediction.hypothesis_text,
+                    "chunk_count": chunk_count,
                 },
+                {"predicted_label": label, "confidence": h_result.prediction.confidence},
             ),
             (
                 {"hypothesis_id": h_result.hypothesis_id, "predicted_label": label},
@@ -327,28 +322,50 @@ class RunTraceBuilder(
                     "rationale": h_result.decision.rationale,
                 },
             ),
-            (
-                {"decision_label": label},
-                {"trace_ready": True},
-            ),
         ]
 
         steps: list[dict[str, Any]] = []
+        total_steps = len(step_types)
         for idx, ((step_type, producer), (inputs, outputs)) in enumerate(
             zip(step_types, step_inputs_outputs),
             start=1,
         ):
-            step_start = start_base.timestamp() + (idx - 1) * step_delta
-            step_end = start_base.timestamp() + idx * step_delta
+            step_start = started_at + (idx - 1) * step_delta
+            step_end = ended_at if idx == total_steps else (started_at + idx * step_delta)
             steps.append(
                 {
                     "step_id": f"{h_result.hypothesis_id}_step_{idx:02d}",
                     "step_type": step_type,
                     "producer": {"component": producer},
-                    "started_at": datetime.fromtimestamp(step_start, tz=timezone.utc).isoformat(),
-                    "ended_at": datetime.fromtimestamp(step_end, tz=timezone.utc).isoformat(),
+                    "started_at": step_start.isoformat(),
+                    "ended_at": step_end.isoformat(),
                     "inputs": inputs,
                     "outputs": outputs,
                 }
             )
         return steps
+
+    def _resolve_step_window(
+        self,
+        h_result: HypothesisResult,
+        model_annotation: dict[str, Any] | None,
+    ) -> tuple[datetime, datetime]:
+        fallback_start = datetime.now(timezone.utc)
+        fallback_end = fallback_start + timedelta(milliseconds=max(h_result.latency_ms, 0.0))
+        if not model_annotation:
+            return fallback_start, fallback_end
+
+        start_raw = model_annotation.get("start_time")
+        end_raw = model_annotation.get("end_time")
+        if start_raw is None or end_raw is None:
+            return fallback_start, fallback_end
+
+        try:
+            start_dt = datetime.fromisoformat(str(start_raw))
+            end_dt = datetime.fromisoformat(str(end_raw))
+        except ValueError:
+            return fallback_start, fallback_end
+
+        if end_dt < start_dt:
+            return start_dt, start_dt
+        return start_dt, end_dt

@@ -6,6 +6,7 @@ from load_finetuned import load_finetuned_model
 from data_loader import load_data, build_compiled_hypothesis, build_nda_annotation_prompt
 from datetime import datetime
 from play_book import finalOutput
+from milestone_1.runtrace.generate_runtrace import generate_runtraces_from_outputs
 
 def run_inference(model, tokenizer, system_prompt: str, user_prompt: str):
     """Utility to test the generated model using chat completions format."""
@@ -179,3 +180,21 @@ if __name__ == "__main__":
         json.dump(play_book_results, f, indent=2, ensure_ascii=False)
 
     print("\nResults saved to llm_results.json")
+
+
+    if isinstance(results, dict):
+        model_results = [results]
+    elif isinstance(results, list):
+        model_results = results
+
+    if isinstance(play_book_results, list) and play_book_results and isinstance(play_book_results[0], dict):
+        play_book_results = [play_book_results]
+
+    runtrace_paths = generate_runtraces_from_outputs(
+        model_outputs=model_results,
+        playbook_results=play_book_results,
+        dataset_path="contract-nli/contract-nli/test.json",
+        playbook_path="artifacts/playbook.yaml",
+        output_dir="artifacts/runtraces",
+    )
+    print(f"Generated {len(runtrace_paths)} runtrace file(s).")

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -92,6 +93,29 @@ def _build_single_contract_trace(
         if isinstance(item, dict) and item.get("hypothesis_id")
     }
 
+    model_annotations = model_output.get("annotations")
+    if not isinstance(model_annotations, dict) or not model_annotations:
+        raise ValueError("model_output must contain a non-empty annotations dict.")
+
+    model_start_values: list[datetime] = []
+    model_end_values: list[datetime] = []
+    for row in model_annotations.values():
+        if not isinstance(row, dict):
+            continue
+        start_raw = row.get("start_time")
+        end_raw = row.get("end_time")
+        if start_raw is None or end_raw is None:
+            continue
+        model_start_values.append(datetime.fromisoformat(str(start_raw)))
+        model_end_values.append(datetime.fromisoformat(str(end_raw)))
+
+    if not model_start_values or not model_end_values:
+        raise ValueError("Model annotations must include start_time and end_time for latency computation.")
+
+    contract_start_dt = min(model_start_values)
+    contract_end_dt = max(model_end_values)
+    contract_latency_ms = max(0.0, (contract_end_dt - contract_start_dt).total_seconds() * 1000.0)
+
     contract_id = f"contractnli_test_{dataset_doc['id']:03d}"
     full_text = dataset_doc["text"]
 
@@ -143,6 +167,7 @@ def _build_single_contract_trace(
 
         predicted_label = NLILabel(_normalize_label(model_row.get("choice")))
         predicted_spans = model_row.get("spans", [])
+        annotation_relevance = float(model_row.get("relevance_score", model_row.get("confidence", 0.92)))
 
         supporting: list[EvidenceSpan] = []
         counter: list[EvidenceSpan] = []
@@ -154,11 +179,19 @@ def _build_single_contract_trace(
                     EvidenceSpan(
                         chunk_id=chunk.chunk_id,
                         quote=chunk.text,
-                        relevance_score=0.95,
+                        relevance_score=annotation_relevance,
                         char_start=chunk.char_start,
                         char_end=chunk.char_end,
                     )
                 )
+
+        model_start_raw = model_row.get("start_time")
+        model_end_raw = model_row.get("end_time")
+        if model_start_raw is None or model_end_raw is None:
+            raise ValueError(f"Missing start/end timestamp for dataset key: {nda_key}")
+        model_start_dt = datetime.fromisoformat(str(model_start_raw))
+        model_end_dt = datetime.fromisoformat(str(model_end_raw))
+        hypothesis_latency_ms = max(0.0, (model_end_dt - model_start_dt).total_seconds() * 1000.0)
 
         prediction = NLIPrediction(
             hypothesis_id=hid,
@@ -167,7 +200,7 @@ def _build_single_contract_trace(
             confidence=float(model_row.get("confidence", 0.92)),
             supporting_evidence=supporting,
             counter_evidence=counter,
-            latency_ms=float(model_row.get("latency_ms", 120.0)),
+            latency_ms=hypothesis_latency_ms,
         )
 
         pred_key = predicted_label.value
@@ -221,7 +254,7 @@ def _build_single_contract_trace(
                 decision=decision,
                 compliant_evidence_required=predicted_label in {NLILabel.ENTAILED, NLILabel.CONTRADICTED},
                 quote_integrity_pass=True,
-                latency_ms=float(model_row.get("latency_ms", 150.0)),
+                latency_ms=hypothesis_latency_ms,
             )
         )
 
@@ -239,7 +272,7 @@ def _build_single_contract_trace(
     result = ContractResult(
         contract_id=contract.contract_id,
         hypothesis_results=hypothesis_results,
-        contract_latency_ms=2500.0,
+        contract_latency_ms=contract_latency_ms,
     )
 
     builder = RunTraceBuilder(

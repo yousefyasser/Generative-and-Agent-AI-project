@@ -22,18 +22,14 @@
 
 
 import json
-import os
-import glob
 import csv
 import datetime
 from pathlib import Path
 from typing import List, Dict, Any
 
 # ── Configuration ────────────────────────────────────────────────────────────
-# Point this at the directory that holds the RunTrace JSON files produced by
-# the rest of the pipeline.  Each file must be named  <contract_id>.json  (or
-# any *.json name) and be schema-valid against runtrace_ms1_schema.json.
-RUNTRACE_DIR            = "./artifacts/runtraces"   # ← change if your directory is elsewhere
+# Point this at a single JSON file containing an array of RunTrace objects.
+RUNTRACE_FILE           = "./artifacts/runtraces/all_contracts_runtraces.json"
 OUTPUT_CSV              = "evaluation_metrics.csv"
 HYPOTHESES_PER_CONTRACT = 17                        # fixed by ContractNLI spec
 
@@ -47,35 +43,32 @@ CSV_COLUMNS = [
 
 # ── Step 1: Load ─────────────────────────────────────────────────────────────
 
-def load_runtraces(directory: str) -> List[Dict[str, Any]]:
+def load_runtraces(file_path: str) -> List[Dict[str, Any]]:
     """
-    Reads every *.json file in `directory` and returns a list of parsed
-    RunTrace dicts.  Raises an informative error if the directory is empty
-    or if a file is missing the required `metrics` block.
+    Reads one JSON file containing an array of RunTrace dicts.
     """
-    pattern = os.path.join(directory, "*.json")
-    paths   = sorted(glob.glob(pattern))
-
-    if not paths:
+    if not Path(file_path).exists():
         raise FileNotFoundError(
-            f"No JSON files found in '{directory}'.\n"
-            "Make sure the RunTrace files from the pipeline are placed there,"
-            " or update RUNTRACE_DIR above."
+            f"RunTrace file not found: '{file_path}'.\n"
+            "Make sure the combined runtrace JSON file exists,"
+            " or update RUNTRACE_FILE above."
         )
 
-    traces = []
-    for p in paths:
-        with open(p, "r", encoding="utf-8") as fh:
-            data = json.load(fh)
+    with open(file_path, "r", encoding="utf-8") as fh:
+        data = json.load(fh)
 
-        if "metrics" not in data:
-            raise KeyError(f"File '{p}' is missing the top-level 'metrics' block.")
+    if not isinstance(data, list):
+        raise ValueError(
+            f"Expected an array of runtraces in '{file_path}', got {type(data).__name__}."
+        )
+    if not data:
+        raise ValueError(f"RunTrace array is empty in '{file_path}'.")
+    if not all(isinstance(item, dict) for item in data):
+        raise ValueError("RunTrace array must contain JSON objects only.")
 
-        traces.append(data)
-        print(f"  ✓ loaded  {Path(p).name}")
-
-    print(f"\nTotal RunTrace files loaded: {len(traces)}")
-    return traces
+    print(f"  ✓ loaded  {Path(file_path).name}")
+    print(f"\nTotal RunTrace objects loaded: {len(data)}")
+    return data
 
 
 # ── Step 2: Extract ──────────────────────────────────────────────────────────
@@ -169,14 +162,14 @@ def write_metrics_csv(agg: Dict[str, Any], output_path: str = OUTPUT_CSV) -> Non
 # ── Pipeline entry point ─────────────────────────────────────────────────────
 
 def final_metrics(
-    runtrace_dir: str = RUNTRACE_DIR,
+    runtrace_file: str = RUNTRACE_FILE,
     output_csv: str   = OUTPUT_CSV,
 ) -> Dict[str, Any]:
-    print(f"RunTrace directory : {runtrace_dir}")
+    print(f"RunTrace file      : {runtrace_file}")
     print(f"Output CSV         : {output_csv}")
 
     # Step 1 — load
-    runtraces = load_runtraces(runtrace_dir)
+    runtraces = load_runtraces(runtrace_file)
 
     # Step 2 — extract
     records = [extract_fields(t) for t in runtraces]

@@ -278,7 +278,7 @@ def _build_single_contract_trace(
     builder = RunTraceBuilder(
         run_config=RunConfig(
             run_id=f"run_{hashlib.md5(playbook_bytes).hexdigest()[:8]}",
-            base_model="integrated-model",
+            base_model="qwen2.5:3b",
         ),
         playbook={
             "playbook_id": playbook["playbook_id"],
@@ -303,9 +303,9 @@ def generate_runtraces_from_outputs(
     output_dir: str = "artifacts/runtraces",
 ) -> list[str]:
     """
-    Build one runtrace per model output/playbook result pair and write JSON files.
+    Build one runtrace per model output/playbook result pair and write a single JSON file.
 
-    Returns list of absolute output paths.
+    Returns list with one absolute output path.
     """
     repo_root = Path(__file__).resolve().parents[2]
     dataset_abs = repo_root / dataset_path
@@ -328,7 +328,7 @@ def generate_runtraces_from_outputs(
     playbook_bytes = playbook_abs.read_bytes()
     playbook = yaml.safe_load(playbook_bytes)
 
-    written_paths: list[str] = []
+    traces: list[dict[str, Any]] = []
     for idx, model_out in enumerate(model_outputs):
         if "annotations" not in model_out or not isinstance(model_out["annotations"], dict):
             raise ValueError(f"model_outputs[{idx}] must contain an 'annotations' dict.")
@@ -341,11 +341,11 @@ def generate_runtraces_from_outputs(
             playbook=playbook,
             playbook_bytes=playbook_bytes,
         )
-        out_path = output_abs / f"contract_{idx:03d}_runtrace.json"
-        out_path.write_text(json.dumps(trace, indent=2, ensure_ascii=False), encoding="utf-8")
-        written_paths.append(str(out_path))
+        traces.append(trace)
 
-    return written_paths
+    out_path = output_abs / "all_contracts_runtraces.json"
+    out_path.write_text(json.dumps(traces, indent=2, ensure_ascii=False), encoding="utf-8")
+    return [str(out_path)]
 
 
 def _build_parser() -> argparse.ArgumentParser:

@@ -2,9 +2,7 @@ import torch
 from transformers import BitsAndBytesConfig
 
 BASE_MODEL_ID = "Qwen/Qwen2.5-3B-Instruct"
-ADAPTER_DIR = r"C:\Users\rageh\Desktop\qwen25-3b-nda-finetune\final-model"
-# ADAPTER_DIR = r"C:/Users/rageh/Desktop/qwen25-3b-nda-finetune_6_epochs/final_model"
-
+ADAPTER_DIR = r"Qwen2.5-3B"
 
 def get_quantization_config():
     compute_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16

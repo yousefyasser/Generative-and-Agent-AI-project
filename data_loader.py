@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from datasets import Dataset, DatasetDict
 
-DATA_DIR = Path.cwd() / "contract-nli"
+DATA_DIR = Path.cwd() / "contract-nli/contract-nli"
 
 def load_data(data_dir=DATA_DIR):
     with open(data_dir / "train.json") as f:
@@ -29,6 +29,39 @@ def load_data(data_dir=DATA_DIR):
     })
     
     return dataset_documents, train_json
+
+
+def build_retrieval_chunks(dataset_documents, split_name: str = "train"):
+    split_docs = dataset_documents[split_name]
+    chunks = []
+    for doc in split_docs:
+        contract_id = f"{split_name}_{doc['id']}"
+        text = doc["text"]
+        labels = doc.get("annotation_sets", {})
+        
+        for idx, span in enumerate(doc["spans"]):
+            char_start, char_end = span
+            chunk_text = text[char_start:char_end].strip()
+            if not chunk_text:
+                continue
+            
+            # Step 1 Refinement: Only include labels where this specific span is evidence
+            relevant_labels = {}
+            for hyp_id, annotation in labels.items():
+                if idx in annotation.get("spans", []):
+                    relevant_labels[hyp_id] = annotation["choice"]
+
+            chunks.append(
+                {
+                    "contract_id": contract_id,
+                    "chunk_id": f"{contract_id}_chunk_{idx:03d}",
+                    "text": chunk_text,
+                    "char_start": int(char_start),
+                    "char_end": int(char_end),
+                    "labels": relevant_labels,
+                }
+            )
+    return chunks
 
 
 def build_compiled_hypothesis(train_json):

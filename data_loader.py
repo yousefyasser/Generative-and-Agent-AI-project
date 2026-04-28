@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from datasets import Dataset, DatasetDict
 
-DATA_DIR = Path.cwd() / "contract-nli/contract-nli"
+DATA_DIR = Path.cwd() / "contract-nli"
 
 def load_data(data_dir=DATA_DIR):
     with open(data_dir / "train.json") as f:

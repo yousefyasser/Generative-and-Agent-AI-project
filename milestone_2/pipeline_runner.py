@@ -83,7 +83,7 @@ class NDAPipelineRunner:
                 retrieval_context=retrieval_data.context_text,
             )
             print(f"    Augmented prompt:\n{augmented_user_prompt}\n")
-            break
+            return {"augmented_prompt": augmented_user_prompt, "clause_id": clause_id}
 
 #             start_time = datetime.now()
 #             result = run_inference(model, tokenizer, prompts["system"], augmented_user_prompt)

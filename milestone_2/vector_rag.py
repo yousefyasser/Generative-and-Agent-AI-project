@@ -5,6 +5,9 @@ import os
 import time
 from typing import Any
 from pinecone import Pinecone
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from milestone_2.retrieval_types import (
     RetrievalChunk,

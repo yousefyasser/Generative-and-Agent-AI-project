@@ -13,7 +13,9 @@ class Milestone2RuntimeConfig:
     evaluation_split: str = "test"
     retrieval_split: str = "train"
     top_k: int = 5
-
+    per_chunk_min_score: float = 0.5
+    per_chunk_high_score: float = 0.8
+    per_chunk_max_hits: int = 5
 
 def load_m2_runtime_config_from_env() -> Milestone2RuntimeConfig:
     mode = os.getenv("M2_RETRIEVAL_MODE", "vector").strip().lower()

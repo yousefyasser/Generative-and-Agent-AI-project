@@ -30,7 +30,6 @@ class VectorRetriever:
         self._batch_size = int("90")
         self._text_field = "chunk_text"
         self._integrated_model = "llama-text-embed-v2"
-        self._rerank_model = "bge-reranker-v2-m3"
         self._init_backend()
         if build_index:
             self._build(chunks)
@@ -110,46 +109,19 @@ class VectorRetriever:
         if not hits:
             return []
 
-        # Prepare for Step 3: Server-side reranking
-        documents_to_rerank = []
-        for idx, hit in enumerate(hits):
-            if isinstance(hit, dict):
-                metadata = hit.get("fields") or hit.get("metadata") or {}
-            else:
-                metadata = getattr(hit, "fields", None) or getattr(hit, "metadata", None) or {}
-            
-            chunk_text = metadata.get(self._text_field, "")
-            documents_to_rerank.append({"id": str(idx), "text": chunk_text})
-
-        try:
-            rerank_response = self._pc.inference.rerank(
-                model=self._rerank_model,
-                query=query.query_text,
-                documents=documents_to_rerank,
-                top_n=query.top_k,
-                return_documents=False
-            )
-            reranked_hits = getattr(rerank_response, "data", [])
-        except Exception as e:
-            print(f"Warning: Pinecone reranking failed: {e}. Falling back to vector search order.")
-            reranked_hits = [{"index": i, "score": 0.0} for i in range(min(len(hits), query.top_k))]
-
         scored: list[RetrievalResult] = []
-        for r_hit in reranked_hits:
-            # Use index to map back to original hits
-            hit_idx = r_hit.get("index") if isinstance(r_hit, dict) else getattr(r_hit, "index", None)
-            if hit_idx is None or hit_idx >= len(hits):
-                continue
-            
-            orig_hit = hits[hit_idx]
+        for orig_hit in hits[: query.top_k]:
             if isinstance(orig_hit, dict):
                 match_id = str(orig_hit.get("_id") or orig_hit.get("id") or "")
                 metadata = orig_hit.get("fields") or orig_hit.get("metadata") or {}
+                score = orig_hit.get("_score", 0.0)
             else:
                 match_id = str(getattr(orig_hit, "_id", "") or getattr(orig_hit, "id", ""))
                 metadata = getattr(orig_hit, "fields", None) or getattr(orig_hit, "metadata", None) or {}
+                score = getattr(orig_hit, "_score", 0.0)
 
-            score = r_hit.get("score") if isinstance(r_hit, dict) else getattr(r_hit, "score", 0.0)
+            if score is None:
+                score = 0.0
 
             labels_raw = metadata.get("labels", "{}")
             try:
@@ -166,7 +138,7 @@ class VectorRetriever:
                 labels=labels,
             )
 
-            scored.append(RetrievalResult(chunk=chunk, score=float(score), reason="pinecone_rerank"))
+            scored.append(RetrievalResult(chunk=chunk, score=float(score), reason="pinecone_search"))
 
         elapsed_ms = (time.perf_counter() - started) * 1000.0
 

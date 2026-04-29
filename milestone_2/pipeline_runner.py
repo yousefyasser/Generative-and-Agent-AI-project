@@ -6,6 +6,7 @@ from datetime import datetime
 from data_loader import (
     build_compiled_hypothesis,
     build_nda_annotation_prompt,
+    build_contract_chunks,
     build_retrieval_chunks,
     load_data,
 )
@@ -13,7 +14,7 @@ from milestone_1.runtrace.generate_runtrace import generate_runtraces_from_outpu
 from milestone_2.inference_engine import run_inference
 from milestone_2.prompt_builder import build_augmented_prompt
 from milestone_2.retrieval_service import RetrievalService
-from milestone_2.retrieval_types import RetrievalMode
+from milestone_2.retrieval_types import RetrievalChunk
 from milestone_2.runtime import RuntimeArgs
 from play_book import finalOutput
 # from load_finetuned import load_finetuned_model
@@ -45,6 +46,7 @@ class NDAPipelineRunner:
 
         if not eval_docs:
             print(f"Warning: Contract ID '{self.runtime.contract_id}' not found in {self.runtime.eval_split} split.")
+            return {"error": "contract_not_found", "contract_id": self.runtime.contract_id}
 
         retrieval_service = self._build_retrieval_service(dataset_documents)
 
@@ -63,24 +65,45 @@ class NDAPipelineRunner:
         doc_mean_confs = []
         doc_geom_confs = []
         doc_min_confs = []
-        turn_retrieval_context = []
+        contract_chunks_raw = build_contract_chunks(
+            dataset_documents,
+            split_name=self.runtime.eval_split,
+            contract_id=self.runtime.contract_id,
+        )
+        if not contract_chunks_raw:
+            print("Warning: No chunks found for selected contract. Retrieval context will be empty.")
+
+        contract_chunks = [
+            RetrievalChunk(
+                contract_id=chunk["contract_id"],
+                chunk_id=chunk["chunk_id"],
+                text=chunk["text"],
+                char_start=chunk["char_start"],
+                char_end=chunk["char_end"],
+                labels=chunk.get("labels", {}),
+            )
+            for chunk in contract_chunks_raw
+        ]
+
+        per_chunk_response = retrieval_service.retrieve_per_chunk(
+            contract_chunks,
+            min_score=self.runtime.per_chunk_min_score,
+            high_score=self.runtime.per_chunk_high_score,
+            max_hits=self.runtime.per_chunk_max_hits,
+        )
+
+        span_retrieval_context = per_chunk_response.context_text
+        turn_retrieval_context = list(per_chunk_response.serialized_context)
 
         for clause_id, hyp_info in compiled_hypotheses.items():
             print(f"  Evaluating clause: {clause_id}...")
             single_hyp = {clause_id: hyp_info}
             prompts = build_nda_annotation_prompt(text, spans, single_hyp)
 
-            retrieval_data = retrieval_service.retrieve_for_hypothesis(
-                user_prompt=self.runtime.user_prompt,
-                hypothesis_id=clause_id,
-                hypothesis_text=hyp_info["hypothesis"],
-            )
-            turn_retrieval_context.extend(retrieval_data.serialized_context)
-
             augmented_user_prompt = build_augmented_prompt(
                 base_prompt=prompts["user"],
                 user_prompt=self.runtime.user_prompt,
-                retrieval_context=retrieval_data.context_text,
+                span_retrieval_context=span_retrieval_context,
             )
             print(f"    Augmented prompt:\n{augmented_user_prompt}\n")
             return {"augmented_prompt": augmented_user_prompt, "clause_id": clause_id}

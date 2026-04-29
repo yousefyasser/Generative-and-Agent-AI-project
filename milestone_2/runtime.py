@@ -15,6 +15,9 @@ class RuntimeArgs:
     eval_split: str
     retrieval_split: str
     top_k: int
+    per_chunk_min_score: float
+    per_chunk_high_score: float
+    per_chunk_max_hits: int
     user_prompt: str
     test_memory: bool = False
 
@@ -41,6 +44,9 @@ def resolve_runtime_args(raw_args: argparse.Namespace) -> RuntimeArgs:
         eval_split=env_cfg.evaluation_split,
         retrieval_split=env_cfg.retrieval_split,
         top_k=int(raw_args.top_k) if raw_args.top_k else int(env_cfg.top_k),
+        per_chunk_min_score=env_cfg.per_chunk_min_score,
+        per_chunk_high_score=env_cfg.per_chunk_high_score,
+        per_chunk_max_hits=env_cfg.per_chunk_max_hits,
         user_prompt=raw_args.user_prompt,
         test_memory=raw_args.test_memory,
     )

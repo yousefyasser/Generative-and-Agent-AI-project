@@ -27,12 +27,26 @@ class RetrievalResult:
 
 
 @dataclass
+class PerChunkLabelSummary:
+    span_id: int
+    avg_score: float
+    label_counts: dict[str, dict[str, int]] = field(default_factory=dict)
+
+
+@dataclass
 class RetrievalDiagnostics:
     mode: RetrievalMode
     index_size: int
     query_count: int = 0
     avg_latency_ms: float = 0.0
     extra: dict[str, float | int | str] = field(default_factory=dict)
+
+
+@dataclass
+class PerChunkRetrievalResponse:
+    context_text: str
+    summaries: list[PerChunkLabelSummary]
+    serialized_context: list[dict[str, object]]
 
 
 @dataclass

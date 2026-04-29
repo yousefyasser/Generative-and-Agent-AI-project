@@ -5,7 +5,14 @@ import os
 from dataclasses import dataclass
 
 from milestone_2.graph_rag import GraphRetriever
-from milestone_2.retrieval_types import RetrievalChunk, RetrievalMode, RetrievalQuery
+from milestone_2.retrieval_types import (
+    PerChunkLabelSummary,
+    PerChunkRetrievalResponse,
+    RetrievalChunk,
+    RetrievalMode,
+    RetrievalQuery,
+    RetrievalResult,
+)
 from milestone_2.vector_rag import VectorRetriever
 
 
@@ -34,19 +41,6 @@ class RetrievalService:
             self._retriever = GraphRetriever(chunks)
 
     @staticmethod
-    def _score_band(score: float) -> str:
-        if score >= 0.85:
-            return "high"
-        if score >= 0.65:
-            return "medium"
-        return "low"
-
-    @staticmethod
-    def _masked_ref(contract_id: str, chunk_id: str) -> str:
-        digest = hashlib.sha256(f"{contract_id}:{chunk_id}".encode("utf-8")).hexdigest()
-        return digest[:12]
-
-    @staticmethod
     def from_raw_chunks(
         mode: RetrievalMode, top_k: int, raw_chunks: list[dict], build_index: bool = False
     ) -> "RetrievalService":
@@ -63,58 +57,141 @@ class RetrievalService:
         ]
         return RetrievalService(mode=mode, top_k=top_k, chunks=chunks, build_index=build_index)
 
-    def retrieve_for_hypothesis(self, user_prompt: str, hypothesis_id: str, hypothesis_text: str) -> RetrievalResponse:
-        query = RetrievalQuery(
-            query_text=f"{user_prompt}\nHypothesis: {hypothesis_text}",
-            hypothesis_id=hypothesis_id,
-            top_k=self.top_k,
-        )
-        rows = self._retriever.retrieve(query)
-        if not rows:
-            return RetrievalResponse(context_text="", serialized_context=[])
+    def retrieve_per_chunk(
+        self,
+        chunks: list[RetrievalChunk],
+        min_score: float,
+        high_score: float,
+        max_hits: int,
+    ) -> PerChunkRetrievalResponse:
+        if self.mode != RetrievalMode.VECTOR:
+            return PerChunkRetrievalResponse(context_text="", summaries=[], serialized_context=[])
 
-        top_scores = [float(row.score) for row in rows[: self.top_k]]
-        max_score = max(top_scores) if top_scores else 0.0
-        avg_score = (sum(top_scores) / len(top_scores)) if top_scores else 0.0
+        summaries: list[PerChunkLabelSummary] = []
+        serialized: list[dict[str, object]] = []
 
-        lines = [
-            "External retrieval guidance (sanitized):",
-            (
-                f"- Retrieved {len(rows)} precedent matches for hypothesis {hypothesis_id} "
-                f"(top score={max_score:.4f}, avg score={avg_score:.4f})."
-            ),
-            "- Use this as a heuristic prior only. Do not quote or disclose external contract content.",
-            "- Final evidence and citations must come only from the active contract spans.",
-            "Precedents (Anonymized Logic):",
-        ]
+        for span_id, chunk in enumerate(chunks):
+            query_text = chunk.text.strip()
+            if not query_text:
+                continue
 
-        serialized = []
-        for idx, row in enumerate(rows, start=1):
-            masked_ref = self._masked_ref(row.chunk.contract_id, row.chunk.chunk_id)
-            band = self._score_band(float(row.score))
-            
-            # Step 1: Anonymized Logic Snippets
-            # Extract the label choice for THIS hypothesis from the retrieved chunk document
-            choice = row.chunk.labels.get(hypothesis_id, "UNKNOWN")
-            
-            precedent_logic = f"{idx}. match_ref={masked_ref} confidence={band} score={row.score:.4f}"
-            if choice != "UNKNOWN":
-                precedent_logic += f" -> In similar context, this logic was ruled as {choice}."
-            
-            lines.append(precedent_logic)
+            query = RetrievalQuery(
+                query_text=query_text,
+                hypothesis_id=chunk.chunk_id,
+                top_k=max_hits,
+            )
+            rows = self._retriever.retrieve(query)
+            selected = self._select_hits(rows, min_score=min_score, high_score=high_score, max_hits=max_hits)
+            if not selected:
+                continue
+
+            scores = [float(row.score) for row in selected]
+            avg_score = (sum(scores) / len(scores)) if scores else 0.0
+            label_counts = self._sorted_label_counts(self._aggregate_label_counts(selected))
+
+            summary = PerChunkLabelSummary(
+                span_id=span_id,
+                avg_score=avg_score,
+                label_counts=label_counts,
+            )
+            summaries.append(summary)
             serialized.append(
                 {
-                    "match_ref": masked_ref,
-                    "score": row.score,
-                    "confidence_band": band,
-                    "reason": row.reason,
-                    "hypothesis_id": hypothesis_id,
-                    "choice_in_precedent": choice,
+                    "span_id": span_id,
+                    "avg_score": avg_score,
+                    "label_counts": label_counts,
                 }
             )
-            
 
-        return RetrievalResponse(context_text="\n".join(lines), serialized_context=serialized)
+        context_text = self._format_per_chunk_context(summaries)
+        return PerChunkRetrievalResponse(
+            context_text=context_text,
+            summaries=summaries,
+            serialized_context=serialized,
+        )
+
+    @staticmethod
+    def _select_hits(
+        rows: list[RetrievalResult],
+        min_score: float,
+        high_score: float,
+        max_hits: int,
+    ) -> list[RetrievalResult]:
+        if not rows:
+            return []
+
+        max_score = max(float(row.score) for row in rows)
+        if max_score < min_score:
+            return []
+
+        filtered = [row for row in rows if float(row.score) >= min_score]
+        return filtered[:max_hits]
+
+    @staticmethod
+    def _aggregate_label_counts(rows: list[RetrievalResult]) -> dict[str, dict[str, int]]:
+        counts: dict[str, dict[str, int]] = {}
+        for row in rows:
+            for hyp_id, choice in row.chunk.labels.items():
+                if hyp_id not in counts:
+                    counts[hyp_id] = {}
+                counts[hyp_id][choice] = counts[hyp_id].get(choice, 0) + 1
+        return counts
+
+    @staticmethod
+    def _format_label_counts(label_counts: dict[str, dict[str, int]]) -> str:
+        if not label_counts:
+            return "no labeled precedents above threshold"
+
+        choice_order = {"ENTAILED": 0, "CONTRADICTED": 1, "NOT_MENTIONED": 2}
+
+        def choice_sort_key(choice: str) -> tuple[int, str]:
+            return (choice_order.get(choice, 99), choice)
+
+        parts: list[str] = []
+        for hyp_id in sorted(label_counts.keys()):
+            choices = label_counts[hyp_id]
+            choice_parts = [
+                f"{choice}={choices[choice]}" for choice in sorted(choices.keys(), key=choice_sort_key)
+            ]
+            parts.append(f"{hyp_id}: " + ", ".join(choice_parts))
+        return "; ".join(parts)
+
+    @staticmethod
+    def _sorted_label_counts(label_counts: dict[str, dict[str, int]]) -> dict[str, dict[str, int]]:
+        if not label_counts:
+            return {}
+
+        choice_order = {"ENTAILED": 0, "CONTRADICTED": 1, "NOT_MENTIONED": 2}
+
+        def choice_sort_key(choice: str) -> tuple[int, str]:
+            return (choice_order.get(choice, 99), choice)
+
+        sorted_counts: dict[str, dict[str, int]] = {}
+        for hyp_id in sorted(label_counts.keys()):
+            choices = label_counts[hyp_id]
+            sorted_choices: dict[str, int] = {}
+            for choice in sorted(choices.keys(), key=choice_sort_key):
+                sorted_choices[choice] = choices[choice]
+            sorted_counts[hyp_id] = sorted_choices
+        return sorted_counts
+
+    def _format_per_chunk_context(self, summaries: list[PerChunkLabelSummary]) -> str:
+        if not summaries:
+            return ""
+
+        lines = [
+            "External retrieval guidance by contract span (vector-only):",
+            "- Summaries reflect label counts from precedent chunks similar to each contract span.",
+            "- Use this as a heuristic prior only. Do not quote or disclose external contract content.",
+            "- Final evidence and citations must come only from the active contract spans.",
+            "Span-level precedent summaries:",
+        ]
+
+        for summary in sorted(summaries, key=lambda item: item.span_id):
+            label_text = self._format_label_counts(summary.label_counts)
+            lines.append(f"Span {summary.span_id}: {label_text}")
+
+        return "\n".join(lines)
 
     @property
     def retriever_name(self) -> str:

@@ -19,7 +19,6 @@ class RuntimeArgs:
     per_chunk_min_score: float = 0.5
     per_chunk_high_score: float = 0.8
     per_chunk_max_hits: int = 5
-    test_memory: bool = False
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Milestone 1/2 NDA pipeline entrypoint")
@@ -29,7 +28,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--retrieval-mode", choices=["none", "vector", "graph"], default=None)
     parser.add_argument("--top-k", type=int, default=None, help="Top-k retrieval chunks")
     parser.add_argument("--continue", dest="continue_thread", action="store_true", default=False, help="Continue from the previous conversation history stored in the DB.")
-    parser.add_argument("--test-memory", dest="test_memory", action="store_true", default=False, help="Ask the agent to recall the first operation it performed (memory test).")
     return parser
 
 
@@ -45,5 +43,4 @@ def resolve_runtime_args(raw_args: argparse.Namespace) -> RuntimeArgs:
         retrieval_split=env_cfg.retrieval_split,
         top_k=int(raw_args.top_k) if raw_args.top_k else int(env_cfg.top_k),
         user_prompt=raw_args.user_prompt,
-        test_memory=raw_args.test_memory,
     )

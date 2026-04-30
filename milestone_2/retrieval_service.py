@@ -135,11 +135,20 @@ class RetrievalService:
         return counts
 
     @staticmethod
-    def _format_label_counts(label_counts: dict[str, dict[str, int]]) -> str:
+    def _format_label_counts(label_counts: dict[str, dict[str, int]], avg_score: float = 0.0) -> str:
         if not label_counts:
             return "no labeled precedents above threshold"
 
-        choice_order = {"ENTAILED": 0, "CONTRADICTED": 1, "NOT_MENTIONED": 2}
+        choice_order = {
+            "Entailment": 0,
+            "Contradiction": 1,
+            "Not Mentioned": 2,
+        }
+        choice_abbrev = {
+            "Entailment": "E",
+            "Contradiction": "C",
+            "Not Mentioned": "NM",
+        }
 
         def choice_sort_key(choice: str) -> tuple[int, str]:
             return (choice_order.get(choice, 99), choice)
@@ -148,7 +157,8 @@ class RetrievalService:
         for hyp_id in sorted(label_counts.keys()):
             choices = label_counts[hyp_id]
             choice_parts = [
-                f"{choice}={choices[choice]}" for choice in sorted(choices.keys(), key=choice_sort_key)
+                f"{choice_abbrev.get(choice, choice)}={choices[choice]} ({avg_score:.2f})"
+                for choice in sorted(choices.keys(), key=choice_sort_key)
             ]
             parts.append(f"{hyp_id}: " + ", ".join(choice_parts))
         return "; ".join(parts)
@@ -185,7 +195,7 @@ class RetrievalService:
         ]
 
         for summary in sorted(summaries, key=lambda item: item.span_id):
-            label_text = self._format_label_counts(summary.label_counts)
+            label_text = self._format_label_counts(summary.label_counts, summary.avg_score)
             lines.append(f"Span {summary.span_id}: {label_text}")
 
         return "\n".join(lines)

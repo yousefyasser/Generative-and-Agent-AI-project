@@ -135,16 +135,18 @@
           "enum": ["vector", "graph"]
         },
         "backend": {
-          "type": "string",
-          "description": "Concrete retrieval backend used. e.g. 'Pinecone (llama-text-embed-v2)' or 'Microsoft Graph RAG'."
-        },
-        "index_name": {
-          "type": "string",
-          "description": "e.g. contractnli-rag (Pinecone) or graph store name."
-        },
-        "namespace": {
-          "type": "string",
-          "description": "Pinecone namespace used (e.g. contractnli-train)."
+          "type": "object",
+          "description": "Concrete retrieval backend used. e.g. 'Pinecone (llama-text-embed-v2)' or 'Microsoft Graph RAG'.",
+          "properties": {
+            "index_name": {
+              "type": "string",
+              "description": "e.g. contractnli-rag (Pinecone) or graph store name."
+            },
+            "namespace": {
+              "type": "string",
+              "description": "Pinecone namespace used (e.g. contractnli-train)."
+            }
+          }
         },
         "retrieval_split": {
           "type": "string",

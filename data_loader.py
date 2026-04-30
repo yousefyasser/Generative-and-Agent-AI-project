@@ -116,10 +116,15 @@ def build_nda_annotation_prompt(text, spans, hypotheses):
 
     system_prompt = """You are a legal NDA analysis assistant. Your task is to analyze NDA (Non-Disclosure Agreement) documents and classify each predefined clause hypothesis as either "ENTAILED", "CONTRADICTED", or "NOT_MENTIONED", while identifying the specific paragraph/sentence spans that support each classification.
 
+Label Abbreviations:
+- E = Entailment
+- C = Contradiction
+- NM = Not Mentioned
+
 Definitions:
-- "ENTAILED": The NDA text contains a provision that entails or satisfies the clause hypothesis.
-- "NOT_MENTIONED": The NDA text does not contain any provision related to the clause hypothesis.
-- "CONTRADICTED": The NDA text contains a provision that directly contradicts or negates the clause hypothesis.
+- "Entailment" (E): The NDA text contains a provision that entails or satisfies the clause hypothesis.
+- "Not Mentioned" (NM): The NDA text does not contain any provision related to the clause hypothesis.
+- "Contradiction" (C): The NDA text contains a provision that directly contradicts or negates the clause hypothesis.
 
 Rules:
 - COMPLETENESS IS MANDATORY: Your output JSON must contain an entry for EVERY clause ID listed. Missing even one clause ID is a critical error.

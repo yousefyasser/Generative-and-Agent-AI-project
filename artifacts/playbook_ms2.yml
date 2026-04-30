@@ -4,44 +4,121 @@ source: "ContractNLI fixed hypothesis set (17 items)"
 architecture: "milestone_2_multi_agent"
 
 # ─────────────────────────────────────────────────────────────────────────────
-# MS2 Architecture notes
+# MS2 Architecture — Named Agent Overview
 # ─────────────────────────────────────────────────────────────────────────────
-# In Milestone 2 the pipeline is restructured as a Multi-Agent System (MAS)
-# orchestrated by a LangGraph agent.  Two retrieval branches are available:
-#   • vector   – Pinecone dense retrieval (llama-text-embed-v2)
-#   • graph    – lightweight token-graph retrieval (GraphRetriever)
+# The system is structured as a five-agent MAS orchestrated by Agent WALL-E.
 #
-# The retrieval branch selected for a given run is fixed at runtime via CLI
-# flag (--retrieval-mode vector|graph).  External retrieval context is used
-# only as a heuristic prior; all final evidence must be grounded in the
-# active contract's spans.
+# Agent WALL-E  (Orchestrator)
+#   Entry point. Receives user prompt + contract text from the CLI Endpoint.
+#   Reads and writes Chat History (SQLite) for multi-turn conversation.
+#   Dispatches work to sub-agents and returns the Final Response to the CLI.
 #
-# Conversation history is persisted in SQLite via LangGraph SqliteSaver
-# on a fixed thread_id, enabling multi-turn follow-up interaction.
+# Agent Polaris  (Metaprompter)
+#   Receives the user prompt from WALL-E.
+#   Refines and structures it into a well-formed NLI query using a fixed
+#   system prompt (a constant in the system).
+#   Passes the structured prompt to Agent Dumbledore.
+#
+# RAG Router & Clause Embedder
+#   Receives the raw contract text from WALL-E.
+#   Routes retrieval to exactly one branch per run:
+#     • Graph RAG  — via Microsoft Graph RAG
+#     • Vector RAG — via Pinecone (llama-text-embed-v2)
+#   Formats the retrieval output and passes Relevance Grounding Text
+#   to Agent Holmes.
+#
+# Agent Holmes  (Clause Relevance Identifier — MS1 fine-tuned model)
+#   Receives the formatted retrieval output from the RAG Router.
+#   Identifies which contract clauses are relevant to each hypothesis.
+#   Passes Relevance Grounding Text to Agent Dumbledore.
+#   Also receives retry feedback from Agent DREDD when validation fails.
+#   Operates under a fixed system prompt (a constant in the system).
+#
+# Agent Dumbledore  (Verdict Maker)
+#   Receives the structured prompt from Agent Polaris and the grounding
+#   text from Agent Holmes.
+#   Produces a Response Candidate (hypothesis-level NLI verdict + evidence).
+#   Sends the candidate to Agent DREDD for validation.
+#   If DREDD raises issues, Dumbledore retries with the issues supplied.
+#
+# Agent DREDD  (Evaluator)
+#   Validates Agent Dumbledore's Response Candidate (evidence grounding,
+#   quote integrity, schema compliance, playbook alignment).
+#   On pass  → forwards result to WALL-E for final response.
+#   On fail  → returns Retry & Issues to Dumbledore (and signals Holmes
+#              to re-identify relevance if needed).
 # ─────────────────────────────────────────────────────────────────────────────
 
-retrieval_modes:
-  vector:
-    description: "Pinecone dense vector retrieval with integrated server-side embeddings"
-    backend: "Pinecone (llama-text-embed-v2)"
-    index_name: "contractnli-rag"
-    namespace: "contractnli-train"
-    reranking: false
-  graph:
-    description: "Lightweight token-graph retrieval; BM25-style token-node to chunk-node links"
-    backend: "in-process GraphRetriever"
-    note: "Full implementation planned for Milestone 3"
+agents:
+  wall_e:
+    role: "Orchestrator"
+    description: "Top-level controller. Accepts user prompt and contract text from the CLI Endpoint, manages Chat History in SQLite, dispatches to sub-agents, and returns the Final Response."
+    reads_from:    ["cli_endpoint", "chat_history"]
+    writes_to:     ["chat_history", "cli_endpoint"]
+    dispatches_to: ["agent_polaris", "rag_router"]
+
+  polaris:
+    role: "Metaprompter"
+    description: "Refines the raw user prompt into a structured NLI query using a fixed system prompt constant."
+    system_prompt: "constant — Agent Polaris' System Prompt"
+    reads_from:  ["wall_e"]
+    writes_to:   ["agent_dumbledore"]
+
+  rag_router:
+    role: "RAG Router & Clause Embedder"
+    description: "Embeds contract clauses and routes retrieval to exactly one branch (Graph RAG or Vector RAG) per run. Formats output for Agent Holmes."
+    reads_from:  ["wall_e"]
+    writes_to:   ["agent_holmes"]
+    routing_modes:
+      graph:
+        backend: "Microsoft Graph RAG"
+      vector:
+        backend: "Pinecone (llama-text-embed-v2)"
+        index_name: "contractnli-rag"
+        namespace:  "contractnli-train"
+
+  holmes:
+    role: "Clause Relevance Identifier"
+    description: "MS1 fine-tuned QLoRA model. Identifies which contract clauses are relevant to each hypothesis and produces Relevance Grounding Text for Agent Dumbledore. Can be re-invoked by DREDD on retry."
+    system_prompt: "constant — Agent Holmes' System Prompt"
+    model: "MS1 fine-tuned Qwen2.5-3B QLoRA adapter"
+    reads_from:  ["rag_router", "agent_dredd"]
+    writes_to:   ["agent_dumbledore"]
+
+  dumbledore:
+    role: "Verdict Maker"
+    description: "Produces hypothesis-level NLI verdicts (ENTAILED / CONTRADICTED / NOT_MENTIONED) with supporting evidence drawn exclusively from the active contract. Retries when DREDD raises validation issues."
+    reads_from:  ["agent_polaris", "agent_holmes", "agent_dredd"]
+    writes_to:   ["agent_dredd"]
+
+  dredd:
+    role: "Evaluator"
+    description: "Validates Dumbledore's Response Candidate for evidence grounding, quote integrity, schema compliance, and playbook alignment. On failure, returns Retry & Issues to Dumbledore (and Holmes if relevance re-identification is needed). On pass, signals WALL-E."
+    reads_from:  ["agent_dumbledore"]
+    writes_to:   ["agent_dumbledore", "agent_holmes", "agent_wall_e"]
+    validation_checks:
+      - evidence_grounded_in_contract
+      - quote_integrity
+      - schema_compliance
+      - playbook_alignment
+
+constants:
+  agent_polaris_system_prompt:
+    description: "Fixed system prompt injected into Agent Polaris at every turn. Controls how the raw user prompt is refined into a structured NLI query."
+  agent_holmes_system_prompt:
+    description: "Fixed system prompt injected into Agent Holmes at every turn. Controls how the clause relevance identification and grounding text are produced."
 
 conversation:
-  history_backend: "SQLite via LangGraph SqliteSaver (agent_memory.db)"
+  history_backend: "SQLite Chat History managed by Agent WALL-E"
   thread_id_strategy: "fixed thread nda-agent-thread; --continue flag re-uses it"
-  memory_scope: "single session; cross-session persistence via SQLite checkpoint"
+  memory_scope: "cross-session persistence via SQLite checkpoint"
 
 global_defaults:
   evidence_required_for: ["ENTAILED", "CONTRADICTED"]
-  # Evidence must come from the active contract's spans, not from external
-  # retrieval corpus.
   evidence_source: "contract_spans_only"
+  evidence_gatekeeper: "agent_holmes"
+  verdict_producer: "agent_dumbledore"
+  verdict_validator: "agent_dredd"
   label_to_status:
     ENTAILED: satisfied
     CONTRADICTED: conflict
@@ -61,7 +138,7 @@ criticality_tiers:
 # Optional: {TOP_CITATION} (chunk_id), {CONFIDENCE}, {RETRIEVAL_MODE}
 template_slots:
   required: ["HYPOTHESIS_TITLE", "SEVERITY", "ACTION"]
-  optional: ["EVIDENCE_SUMMARY", "TOP_CITATION", "CONFIDENCE", "RETRIEVAL_MODE"]
+  optional: ["EVIDENCE_SUMMARY", "TOP_CITATION", "CONFIDENCE", "RETRIEVAL_MODE", "RETRY_COUNT"]
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Per-hypothesis checks  (identical hypothesis texts to MS1; updated defaults

@@ -39,12 +39,13 @@
         "ended_at":    { "type": "string", "format": "date-time" },
         "framework": {
           "type": "string",
-          "enum": ["multi_agent_pipeline"]
+          "enum": ["multi_agent_pipeline"],
+          "description": "MAS pipeline orchestrated by Agent WALL-E."
         },
         "retrieval_mode": {
           "type": "string",
           "enum": ["vector", "graph"],
-          "description": "Retrieval branch used for this run; set via --retrieval-mode CLI flag."
+          "description": "Retrieval branch selected by the RAG Router & Clause Embedder for this run. 'vector' uses Pinecone; 'graph' uses Microsoft Graph RAG."
         },
         "deterministic": { "type": "boolean" },
         "thread_id": {
@@ -127,15 +128,19 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["mode", "index_name", "retrieval_split", "span_summaries"],
-      "description": "External retrieval context generated before hypothesis reasoning. Evidence from this block must not be used as final citation — it is a heuristic prior only.",
+      "description": "External retrieval context produced by the RAG Router & Clause Embedder and passed to Agent Holmes. Evidence from this block is a heuristic prior only — final citation evidence must come from the active contract.",
       "properties": {
         "mode": {
           "type": "string",
           "enum": ["vector", "graph"]
         },
+        "backend": {
+          "type": "string",
+          "description": "Concrete retrieval backend used. e.g. 'Pinecone (llama-text-embed-v2)' or 'Microsoft Graph RAG'."
+        },
         "index_name": {
           "type": "string",
-          "description": "e.g. contractnli-rag (Pinecone) or in-process for graph."
+          "description": "e.g. contractnli-rag (Pinecone) or graph store name."
         },
         "namespace": {
           "type": "string",
@@ -182,19 +187,28 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["thread_id", "turn_index", "user_prompt", "agent_response"],
-      "description": "One turn of the LangGraph conversation agent. History is persisted in SQLite.",
+      "description": "One turn of the MAS conversation. Agent WALL-E manages history in SQLite; Agent Polaris refines the prompt; Agent Dumbledore produces the verdict; Agent DREDD validates it.",
       "properties": {
         "thread_id":   { "type": "string" },
         "turn_index":  { "type": "integer", "minimum": 0 },
-        "user_prompt": { "type": "string" },
+        "user_prompt": { "type": "string", "description": "Raw user prompt received by Agent WALL-E from the CLI Endpoint." },
+        "structured_prompt": {
+          "type": "string",
+          "description": "Refined prompt produced by Agent Polaris (Metaprompter) and passed to Agent Dumbledore."
+        },
         "agent_response": {
           "type": "object",
           "additionalProperties": false,
           "required": ["content", "tool_used"],
           "properties": {
-            "content":    { "type": "string" },
-            "tool_used":  { "type": "string", "enum": ["vector_rag", "graph_rag", "none"] },
-            "latency_ms": { "type": "number", "minimum": 0 }
+            "content":     { "type": "string" },
+            "tool_used":   { "type": "string", "enum": ["vector_rag", "graph_rag", "none"] },
+            "latency_ms":  { "type": "number", "minimum": 0 },
+            "retry_count": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of times Agent DREDD sent Retry & Issues back to Agent Dumbledore before a passing verdict was produced."
+            }
           }
         },
         "history_snapshot": {
@@ -245,9 +259,11 @@
         "quote_integrity_rate":{ "type": "number",  "minimum": 0, "maximum": 1 },
         "contract_latency_ms": { "type": "number",  "minimum": 0 },
         "retrieval_latency_ms":{ "type": "number",  "minimum": 0,
-          "description": "Total time spent in retrieval (vector or graph) for this contract run." },
+          "description": "Total time spent in the RAG Router & Clause Embedder (vector or graph branch) for this contract run." },
         "conversation_turns":  { "type": "integer", "minimum": 0,
-          "description": "Number of agent turns executed for this run." },
+          "description": "Number of WALL-E orchestration turns executed for this run." },
+        "dredd_retry_total":   { "type": "integer", "minimum": 0,
+          "description": "Total Retry & Issues cycles issued by Agent DREDD across all 17 hypotheses." },
         "label_counts": {
           "type": "object",
           "additionalProperties": false,
@@ -340,11 +356,20 @@
         "retrieval_mode": {
           "type": "string",
           "enum": ["vector", "graph"],
-          "description": "Retrieval branch active during this hypothesis evaluation."
+          "description": "Retrieval branch active when the RAG Router processed this hypothesis."
         },
         "augmented_prompt_used": {
           "type": "boolean",
-          "description": "Whether the retrieval context was injected into the prompt for this hypothesis."
+          "description": "Whether Agent Polaris' structured prompt included retrieval grounding text from Agent Holmes."
+        },
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of times Agent DREDD rejected Agent Dumbledore's verdict for this hypothesis and triggered a retry."
+        },
+        "holmes_re_invoked": {
+          "type": "boolean",
+          "description": "True if Agent DREDD signalled Agent Holmes to re-identify clause relevance during a retry loop."
         },
         "steps": {
           "type": "array",
@@ -371,7 +396,11 @@
             "load_inputs",
             "retrieve_context",
             "build_augmented_prompt",
-            "agent_invoke",
+            "agent_wall_e_orchestrate",
+            "agent_polaris_metaprompt",
+            "agent_holmes_relevance",
+            "agent_dumbledore_verdict",
+            "agent_dredd_evaluate",
             "nli_infer",
             "evidence_map",
             "playbook_map",
@@ -388,14 +417,16 @@
             "component": {
               "type": "string",
               "enum": [
-                "pipeline",
-                "model",
-                "playbook",
-                "validator",
+                "agent_wall_e",
+                "agent_polaris",
+                "agent_holmes",
+                "agent_dumbledore",
+                "agent_dredd",
+                "rag_router",
                 "retriever_vector",
                 "retriever_graph",
-                "langgraph_agent",
-                "conversation_layer"
+                "playbook",
+                "validator"
               ]
             },
             "component_id": { "type": "string" }

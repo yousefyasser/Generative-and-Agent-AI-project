@@ -15,6 +15,20 @@ load_dotenv()
 THREAD_ID = "nda-agent-thread"
 
 
+def _is_history_request(text: str) -> bool:
+    lowered = text.lower()
+    triggers = [
+        "conversation history",
+        "chat history",
+        "history",
+        "previous messages",
+        "what did i say",
+        "what was said",
+        "earlier messages",
+    ]
+    return any(trigger in lowered for trigger in triggers)
+
+
 def make_tools(runtime: RuntimeArgs, local_history: list):
 
     @tool(description="Retrieve the full conversation history between the user and the assistant. Call this whenever the user asks about previous messages, earlier responses, what was said before, or anything related to the conversation history.")
@@ -57,13 +71,37 @@ def make_tools(runtime: RuntimeArgs, local_history: list):
 def print_messages(messages: list, label: str = "") -> None:
     if label:
         print(f"\n=== {label} ===")
-    # Show the last human message (current turn), not the first
-    last_human = next((m for m in reversed(messages) if m.type == "human"), None)
-    if last_human:
-        print(f"\n[USER]: {last_human.content}")
-    last_ai = next((m for m in reversed(messages) if m.type == "ai" and m.content), None)
-    if last_ai:
-        print(f"\n[AI]: {last_ai.content}")
+    # Show only the current turn starting from the last human message.
+    last_human_idx = None
+    for idx in range(len(messages) - 1, -1, -1):
+        if getattr(messages[idx], "type", None) == "human":
+            last_human_idx = idx
+            break
+
+    if last_human_idx is None:
+        return
+
+    last_human = messages[last_human_idx]
+    print(f"\n[USER]: {last_human.content}")
+
+    for m in messages[last_human_idx + 1:]:
+        m_type = getattr(m, "type", None)
+
+        if m_type == "ai":
+            tool_calls = getattr(m, "tool_calls", None) or []
+            for tc in tool_calls:
+                tool_name = tc.get("name", "unknown_tool")
+                tool_args = tc.get("args", {})
+                print(f"\n[TOOL CALL]: {tool_name}")
+                print(f"[TOOL ARGS]: {json.dumps(tool_args, ensure_ascii=False)}")
+
+            if getattr(m, "content", None):
+                print(f"\n[AI]: {m.content}")
+
+        elif m_type == "tool":
+            tool_name = getattr(m, "name", None) or "tool"
+            print(f"\n[TOOL OUTPUT - {tool_name}]:")
+            print(str(getattr(m, "content", "")))
 
 
 def run_agent(runtime: RuntimeArgs, continue_thread: bool) -> None:
@@ -144,6 +182,17 @@ def run_agent(runtime: RuntimeArgs, continue_thread: bool) -> None:
             break
 
         if not user_input:
+            continue
+
+        # Handle history requests directly to avoid missing tool calls on smaller models.
+        if _is_history_request(user_input):
+            local_history.append(f"User: {user_input}")
+            history_text = "\n".join(local_history[:-1]) if len(local_history) > 1 else "No conversation history yet."
+            assistant_reply = f"Here is the conversation history so far:\n{history_text}"
+            local_history.append(f"Assistant: {assistant_reply}")
+            print("\n=== Agent Response ===")
+            print(f"\n[USER]: {user_input}")
+            print(f"\n[AI]: {assistant_reply}")
             continue
 
         result = agent.invoke(

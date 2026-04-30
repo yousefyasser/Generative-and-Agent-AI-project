@@ -95,18 +95,15 @@ class NDAPipelineRunner:
         span_retrieval_context = per_chunk_response.context_text
         turn_retrieval_context = list(per_chunk_response.serialized_context)
 
-        for clause_id, hyp_info in compiled_hypotheses.items():
-            print(f"  Evaluating clause: {clause_id}...")
-            single_hyp = {clause_id: hyp_info}
-            prompts = build_nda_annotation_prompt(text, spans, single_hyp)
+        prompts = build_nda_annotation_prompt(text, spans, compiled_hypotheses)
 
-            augmented_user_prompt = build_augmented_prompt(
-                base_prompt=prompts["user"],
-                user_prompt=self.runtime.user_prompt,
-                span_retrieval_context=span_retrieval_context,
-            )
-            print(f"    Augmented prompt:\n{augmented_user_prompt}\n")
-            return {"augmented_prompt": augmented_user_prompt, "clause_id": clause_id}
+        augmented_user_prompt = build_augmented_prompt(
+            base_prompt=prompts["user"],
+            user_prompt=self.runtime.user_prompt,
+            span_retrieval_context=span_retrieval_context,
+        )
+
+        return {"augmented_prompt": augmented_user_prompt, "all_clauses": list(compiled_hypotheses.keys())}
 
 #             start_time = datetime.now()
 #             result = run_inference(model, tokenizer, prompts["system"], augmented_user_prompt)

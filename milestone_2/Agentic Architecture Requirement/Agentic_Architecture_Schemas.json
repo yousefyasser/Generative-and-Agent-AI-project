@@ -64,7 +64,18 @@
         "output_schema": {
             "type": "object",
             "properties": {
-                "relevant_contract_spans": {"type": "array", "items": {"type": "string"}}
+                "relevant_contract_spans": {
+                    "type": "array", 
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "rule_id": {"type": "string"},
+                            "entailment_score": {"type": "number"},
+                            "contradiction_score": {"type": "number"},
+                            "not_mentioned_score": {"type": "number"}
+                        }
+                    }
+                }
             },
             "required": ["relevant_contract_spans"],
             "additionalProperties": false
@@ -116,7 +127,9 @@
                                 "properties": {
                                     "contract_span": {"type": "string"},
                                     "entailed_score": {"type": "number"},
-                                    "contradicted_score": {"type": "number"}
+                                    "contradicted_score": {"type": "number"},
+                                    "not_mentioned_score": {"type": "number"}
+
                                 }
                             },
                             "additionalProperties": false

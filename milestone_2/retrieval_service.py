@@ -64,9 +64,6 @@ class RetrievalService:
         high_score: float,
         max_hits: int,
     ) -> PerChunkRetrievalResponse:
-        if self.mode != RetrievalMode.VECTOR:
-            return PerChunkRetrievalResponse(context_text="", summaries=[], serialized_context=[])
-
         summaries: list[PerChunkLabelSummary] = []
         serialized: list[dict[str, object]] = []
 
@@ -180,7 +177,7 @@ class RetrievalService:
             return ""
 
         lines = [
-            "External retrieval guidance by contract span (vector-only):",
+            f"External retrieval guidance by contract span ({self.mode.value}):",
             "- Summaries reflect label counts from precedent chunks similar to each contract span.",
             "- Use this as a heuristic prior only. Do not quote or disclose external contract content.",
             "- Final evidence and citations must come only from the active contract spans.",

@@ -108,7 +108,7 @@ def write_ms3_contract_runtraces(  # noqa: C901
     Map existing per-contract traces (MS1 format) into MS3 runtraces.
     Does not regenerate Milestone 1 artifacts — reads source_traces_dir as input only.
     """
-    from milestone_3.runtrace.runtrace_builder_core import build_contract_runtrace
+    from runtrace_builder_core import build_contract_runtrace
 
     output_dir.mkdir(parents=True, exist_ok=True)
     written: list[str] = []

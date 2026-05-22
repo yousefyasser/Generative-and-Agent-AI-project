@@ -18,6 +18,15 @@
       "avg_latency_ms": 2.8
     }
   },
+  "rag_chunks": [
+    {
+      "chunk_id": "contractnli_test_001_chunk_000",
+      "labels": {
+        "H01": "ENTAILED",
+        "H02": "NOT_MENTIONED"
+      }
+    }
+  ],
   "agents_audit": {
     "agent_wall_e": {
       "tool_call_count": 1,

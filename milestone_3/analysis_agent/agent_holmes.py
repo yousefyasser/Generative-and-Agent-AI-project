@@ -1,17 +1,12 @@
-import sys
-import os
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-
 import json
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 
-
-from pipeline_runner import NDAPipelineRunner
-from retrieval_types import RetrievalMode
-from runtime import RuntimeArgs, build_parser, resolve_runtime_args
+from milestone_3.pipeline_runner import NDAPipelineRunner
+from milestone_3.retrieval_types import RetrievalMode
+from milestone_3.runtime import RuntimeArgs, build_parser, resolve_runtime_args
 
 load_dotenv()
 

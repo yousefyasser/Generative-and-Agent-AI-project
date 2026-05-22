@@ -19,8 +19,8 @@ from milestone_3.conversation_agents.rag_pipeline import (
     ContractAnalysisPipeline,
     RAGPipelineConfig,
 )
-from milestone_3.retrieval_types import RetrievalMode
 from milestone_3.conversation_agents.session_logger import ConversationSessionLogger
+from milestone_3.retrieval_types import RetrievalMode
 from milestone_3.runtrace.runtrace_artifact_helpers import (
     CONVERSATION_AGENT_IDS,
     empty_agents_audit,

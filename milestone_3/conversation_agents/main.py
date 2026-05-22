@@ -1,3 +1,12 @@
+import sys
+from pathlib import Path
+
+_repo_root = Path(__file__).resolve().parents[2]
+if str(_repo_root) not in sys.path:
+    sys.path.insert(0, str(_repo_root))
+
+import milestone_3  # noqa: F401 — configure imports via milestone_3.__init__
+
 import argparse
 import os
 from pathlib import Path
@@ -11,7 +20,6 @@ from milestone_3.conversation_agents.orchestrator import (
     run_orchestrator_cli,
 )
 from milestone_3.retrieval_types import RetrievalMode
-
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run Agent WALL-E conversation orchestrator.")

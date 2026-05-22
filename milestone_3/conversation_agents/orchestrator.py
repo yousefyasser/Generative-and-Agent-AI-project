@@ -145,13 +145,20 @@ def _is_contract_request(text: str) -> bool:
     """Detect whether the user is asking for contract analysis."""
     lowered = text.lower()
     triggers = [
-        "analyze", "analysis", "review", "contract",
+        "analyze", "analysis", "review contract", "contract analysis",
         "pipeline", "clause", "nda", "classify",
         "confidentiality", "liability", "risk",
-        "obligation", "term extraction", "summary",
-        "summarize", "examine", "inspect", "run",
+        "obligation", "term extraction",
+        "examine contract", "inspect contract",
     ]
     return any(trigger in lowered for trigger in triggers)
+
+
+def _is_trivial(text: str) -> bool:
+    """Messages that need no tool at all."""
+    lowered = text.strip().lower()
+    trivials = ["thanks", "thank you", "ok", "okay", "got it", "sure", "yes", "no", "bye"]
+    return lowered in trivials
 
 
 def run_orchestrator_cli(
@@ -180,11 +187,6 @@ def run_orchestrator_cli(
         _clear_thread(config.sqlite_path, config.thread_id)
 
     conn = sqlite3.connect(config.sqlite_path, check_same_thread=False)
-    checkpointer = SqliteSaver(conn)
-    thread_config = {"configurable": {"thread_id": config.thread_id}}
-
-    if config.continue_thread:
-        session.conversation_history = _history_from_checkpoint(checkpointer, thread_config)
 
     logger = ConversationSessionLogger(
         session_id=_new_session_id(),
@@ -202,13 +204,6 @@ def run_orchestrator_cli(
     )
     # Keep references to the raw tool callables for direct invocation.
     tool_by_name = {t.name: t for t in tools}
-
-    wall_e_agent = create_agent(
-        model=wall_e_model,
-        tools=tools,
-        system_prompt=WALL_E_SYSTEM_PROMPT,
-        checkpointer=checkpointer,
-    )
 
     print(f"[INFO] Agent WALL-E ready on thread: {config.thread_id}")
     print(f"[INFO] Mode: {config.retrieval_mode.value} | Contract ID: {config.contract_id}")
@@ -232,52 +227,33 @@ def run_orchestrator_cli(
             history_snapshot = list(session.conversation_history)
             started = time.perf_counter()
 
-            # ---- Intent-based routing ----
-            # If the user clearly wants contract analysis, call the RAG tool
-            # directly so we don't depend on the LLM making a tool call.
-            if _is_contract_request(user_input):
+            # ---- Deterministic intent routing ----
+            # We bypass the LLM's unreliable tool-calling entirely.
+            # Contract keywords → RAG pipeline, trivial → direct reply,
+            # everything else → metaprompter (Polaris → Dumbledore → DREDD).
+
+            if _is_trivial(user_input):
+                assistant_reply = "You're welcome! Let me know if you need anything else."
+                tool_used = "none"
+            elif _is_contract_request(user_input):
                 print("[INFO] Contract-analysis intent detected — invoking RAG pipeline directly.")
                 rag_tool = tool_by_name.get("run_rag_contract_analysis")
-                if rag_tool is not None:
-                    try:
-                        assistant_reply = rag_tool.invoke({"user_prompt": user_input})
-                    except Exception as exc:
-                        assistant_reply = f"[ERROR] RAG pipeline failed: {exc}"
-                else:
-                    assistant_reply = "[ERROR] run_rag_contract_analysis tool not found."
-                latency_ms = round((time.perf_counter() - started) * 1000, 2)
+                try:
+                    assistant_reply = rag_tool.invoke({"user_prompt": user_input})
+                except Exception as exc:
+                    assistant_reply = f"[ERROR] RAG pipeline failed: {exc}"
+                tool_used = "run_rag_contract_analysis"
+            else:
+                print("[INFO] Conversational intent detected — invoking metaprompter agent.")
+                meta_tool = tool_by_name.get("run_metaprompter_agent")
+                try:
+                    assistant_reply = meta_tool.invoke({"user_prompt": user_input})
+                except Exception as exc:
+                    assistant_reply = f"[ERROR] Metaprompter failed: {exc}"
+                tool_used = "run_metaprompter_agent"
 
-                session.conversation_history.append({"role": "user", "content": user_input})
-                if assistant_reply:
-                    session.conversation_history.append({"role": "assistant", "content": assistant_reply})
-
-                logger.record_turn(
-                    user_prompt=user_input,
-                    structured_prompt=session.last_structured_prompt,
-                    agent_response={
-                        "content": assistant_reply,
-                        "tool_used": session.last_tool_used or "run_rag_contract_analysis",
-                        "latency_ms": latency_ms,
-                        "retry_count": session.last_retry_count,
-                    },
-                    history_snapshot=history_snapshot,
-                    agents_audit=session.last_agents_audit,
-                )
-                session.last_session_log_path = logger.write()
-
-                print(f"\n=== Agent WALL-E Response ===")
-                print(f"\n[USER]: {user_input}")
-                print(f"\n[AI]: {assistant_reply}")
-                continue
-
-            # ---- Default: let WALL-E LLM decide ----
-            result = wall_e_agent.invoke(
-                {"messages": [{"role": "user", "content": user_input}]},
-                thread_config,
-            )
             latency_ms = round((time.perf_counter() - started) * 1000, 2)
 
-            assistant_reply = _latest_ai_content(result.get("messages", []))
             session.conversation_history.append({"role": "user", "content": user_input})
             if assistant_reply:
                 session.conversation_history.append({"role": "assistant", "content": assistant_reply})
@@ -287,7 +263,7 @@ def run_orchestrator_cli(
                 structured_prompt=session.last_structured_prompt,
                 agent_response={
                     "content": assistant_reply,
-                    "tool_used": session.last_tool_used,
+                    "tool_used": session.last_tool_used or tool_used,
                     "latency_ms": latency_ms,
                     "retry_count": session.last_retry_count,
                 },
@@ -296,10 +272,11 @@ def run_orchestrator_cli(
             )
             session.last_session_log_path = logger.write()
 
-            print_messages(result.get("messages", []), label="Agent WALL-E Response")
+            print(f"\n=== Agent WALL-E Response ===")
+            print(f"\n[USER]: {user_input}")
+            print(f"\n[AI]: {assistant_reply}")
     finally:
         conn.close()
-
 
 
 def _build_tools(

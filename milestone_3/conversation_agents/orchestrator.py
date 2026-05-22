@@ -329,6 +329,7 @@ def _build_tools(
 
     @tool(description="Analyze the contract using the RAG pipeline and return the analysis result.")
     def run_rag_contract_analysis(user_prompt: str) -> str:
+        # We need to run the generate runtrace here, so we get a proper contract runtrace
         print("Entered rag_contract_analysis tool")
         analysis = rag_pipeline.run(user_prompt)
         session.contract_info = analysis.contract_info
@@ -338,22 +339,7 @@ def _build_tools(
             "hash_sha256": analysis.contract_info.get("hash_sha256"),
         }
 
-        initial_state = {
-            "conversation_history": session.conversation_history,
-            "original_user_prompt": user_prompt,
-            "evaluator_retry_count": 0,
-            "metaprompter_directive": "",
-            "production_evaluation_loop": [],
-            "contract_info": analysis.contract_info,
-            "exit": False,
-            "last_produced_output": "",
-        }
-        final_state = run_conversation_graph(conversation_graph, initial_state)
-        final_output = final_state.get("last_produced_output", "")
 
-        session.last_structured_prompt = final_state.get("metaprompter_directive") or analysis.structured_prompt
-        session.last_tool_used = "run_rag_contract_analysis"
-        session.last_retry_count = int(final_state.get("evaluator_retry_count", 0))
         session.last_agents_audit = _combine_audits(
             _wall_e_tool_audit(
                 "run_rag_contract_analysis",
@@ -362,7 +348,8 @@ def _build_tools(
             ),
             analysis.agents_audit,
         )
-        return final_output
+
+        return analysis.holmes_response
 
     return [run_conversation_graph, run_rag_contract_analysis]
 

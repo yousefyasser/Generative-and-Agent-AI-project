@@ -1,0 +1,353 @@
+"""Agent WALL-E CLI orchestrator."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+import time
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from langchain.agents import create_agent
+from langchain_core.tools import tool
+from langgraph.checkpoint.sqlite import SqliteSaver
+
+from milestone_3.conversation_agents.agents import run_conversation_graph, run_polaris
+from milestone_3.conversation_agents.rag_pipeline import (
+    ContractAnalysisPipeline,
+    RAGPipelineConfig,
+)
+from milestone_3.retrieval_types import RetrievalMode
+from milestone_3.conversation_agents.session_logger import ConversationSessionLogger
+from milestone_3.runtrace.runtrace_artifact_helpers import (
+    CONVERSATION_AGENT_IDS,
+    empty_agents_audit,
+)
+
+
+THREAD_ID = "nda-agent-thread"
+
+WALL_E_SYSTEM_PROMPT = """You are Agent WALL-E, the top-level user agent for the NDA multi-agent system.
+
+You own the user conversation, preserve chat history through SQLite memory, choose exactly one tool when a tool is needed, and return the final response to the CLI.
+
+You have exactly two tools:
+1. run_metaprompter_agent: choose this for non-contract conversation, capability questions, clarification, prompt refinement, greetings, and questions that do not require reading or analyzing the loaded contract.
+2. run_rag_contract_analysis: choose this when the user asks about contract content, obligations, confidentiality duties, terms, liability, clause classification, legal risk, summaries grounded in the NDA, or anything that requires evidence from the loaded contract.
+
+Routing rules:
+- Never call both tools in the same turn.
+- Do not call run_rag_contract_analysis unless the user request requires contract analysis.
+- Do not invent contract facts yourself. If contract evidence is needed, call run_rag_contract_analysis and return its result as the final answer.
+- After run_metaprompter_agent returns, translate Polaris' directive into a clear user-facing reply. Do not expose internal agent names unless the user asks how the system works.
+- For trivial acknowledgements or questions already answerable from the visible conversation, you may respond directly without a tool.
+- If the user asks what happened earlier, answer from the conversation history available in memory.
+
+Keep responses concise, accurate, and grounded in the chosen tool output."""
+
+
+@dataclass
+class OrchestratorConfig:
+    contract_id: int = 1
+    contract_file: str | None = None
+    retrieval_mode: RetrievalMode = RetrievalMode.VECTOR
+    build_index: bool = False
+    eval_split: str = "test"
+    retrieval_split: str = "train"
+    top_k: int = 5
+    continue_thread: bool = False
+    thread_id: str = THREAD_ID
+    sqlite_path: Path = Path("milestone_3/conversation_agents/wall_e_memory.db")
+    session_logs_dir: Path = Path("artifacts/session_logs")
+
+
+@dataclass
+class OrchestratorSession:
+    conversation_history: list[dict[str, str]] = field(default_factory=list)
+    contract_info: dict[str, Any] | None = None
+    last_structured_prompt: str = ""
+    last_tool_used: str = "none"
+    last_retry_count: int = 0
+    last_agents_audit: dict[str, dict[str, Any]] = field(
+        default_factory=lambda: empty_agents_audit(CONVERSATION_AGENT_IDS)
+    )
+    last_session_log_path: Path | None = None
+
+    def reset_turn_state(self) -> None:
+        self.last_structured_prompt = ""
+        self.last_tool_used = "none"
+        self.last_retry_count = 0
+        self.last_agents_audit = empty_agents_audit(CONVERSATION_AGENT_IDS)
+
+
+def run_orchestrator_cli(
+    *,
+    config: OrchestratorConfig,
+    wall_e_model,
+    polaris_model,
+    conversation_graph,
+) -> None:
+    """Run WALL-E as an interactive CLI agent."""
+    session = OrchestratorSession()
+    rag_pipeline = ContractAnalysisPipeline(
+        RAGPipelineConfig(
+            contract_id=config.contract_id,
+            contract_file=config.contract_file,
+            retrieval_mode=config.retrieval_mode,
+            build_index=config.build_index,
+            eval_split=config.eval_split,
+            retrieval_split=config.retrieval_split,
+            top_k=config.top_k,
+        )
+    )
+
+    config.sqlite_path.parent.mkdir(parents=True, exist_ok=True)
+    if not config.continue_thread:
+        _clear_thread(config.sqlite_path, config.thread_id)
+
+    conn = sqlite3.connect(config.sqlite_path, check_same_thread=False)
+    checkpointer = SqliteSaver(conn)
+    thread_config = {"configurable": {"thread_id": config.thread_id}}
+
+    if config.continue_thread:
+        session.conversation_history = _history_from_checkpoint(checkpointer, thread_config)
+
+    logger = ConversationSessionLogger(
+        session_id=_new_session_id(),
+        thread_id=config.thread_id,
+        retrieval_mode=config.retrieval_mode.value,
+        output_dir=config.session_logs_dir,
+    )
+
+    wall_e_agent = create_agent(
+        model=wall_e_model,
+        tools=_build_tools(
+            session=session,
+            polaris_model=polaris_model,
+            conversation_graph=conversation_graph,
+            rag_pipeline=rag_pipeline,
+            logger=logger,
+        ),
+        system_prompt=WALL_E_SYSTEM_PROMPT,
+        checkpointer=checkpointer,
+    )
+
+    print(f"[INFO] Agent WALL-E ready on thread: {config.thread_id}")
+    print(f"[INFO] Mode: {config.retrieval_mode.value} | Contract ID: {config.contract_id}")
+    print("[INFO] Type your message and press Enter. Type 'quit' to exit.\n")
+
+    try:
+        while True:
+            try:
+                user_input = input("You: ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print("\n[INFO] Exiting.")
+                break
+
+            if user_input.lower() == "quit":
+                print("[INFO] Exiting.")
+                break
+            if not user_input:
+                continue
+
+            session.reset_turn_state()
+            history_snapshot = list(session.conversation_history)
+            started = time.perf_counter()
+            result = wall_e_agent.invoke(
+                {"messages": [{"role": "user", "content": user_input}]},
+                thread_config,
+            )
+            latency_ms = round((time.perf_counter() - started) * 1000, 2)
+
+            assistant_reply = _latest_ai_content(result.get("messages", []))
+            session.conversation_history.append({"role": "user", "content": user_input})
+            if assistant_reply:
+                session.conversation_history.append({"role": "assistant", "content": assistant_reply})
+
+            logger.record_turn(
+                user_prompt=user_input,
+                structured_prompt=session.last_structured_prompt,
+                agent_response={
+                    "content": assistant_reply,
+                    "tool_used": session.last_tool_used,
+                    "latency_ms": latency_ms,
+                    "retry_count": session.last_retry_count,
+                },
+                history_snapshot=history_snapshot,
+                agents_audit=session.last_agents_audit,
+            )
+            session.last_session_log_path = logger.write()
+
+            print_messages(result.get("messages", []), label="Agent WALL-E Response")
+    finally:
+        conn.close()
+
+
+def _build_tools(
+    *,
+    session: OrchestratorSession,
+    polaris_model,
+    conversation_graph,
+    rag_pipeline: ContractAnalysisPipeline,
+    logger: ConversationSessionLogger,
+):
+    @tool(description="Run Agent Polaris for non-contract conversation, prompt clarification, or prompt refinement.")
+    def run_metaprompter_agent(user_prompt: str) -> str:
+        directive = run_polaris(polaris_model, user_prompt)
+        session.last_structured_prompt = directive
+        session.last_tool_used = "run_metaprompter_agent"
+        session.last_agents_audit = _combine_audits(
+            _wall_e_tool_audit(
+                "run_metaprompter_agent",
+                {"user_prompt": user_prompt},
+                {"directive": directive},
+            )
+        )
+        return directive
+
+    @tool(description="Run the RAG contract-analysis flow, Holmes relevance analysis, and Dumbledore/DREDD response graph.")
+    def run_rag_contract_analysis(user_prompt: str) -> str:
+        analysis = rag_pipeline.run(user_prompt)
+        session.contract_info = analysis.contract_info
+        logger.contract = {
+            "contract_id": analysis.contract_info.get("contract_id"),
+            "source_type": analysis.contract_info.get("source_type"),
+            "hash_sha256": analysis.contract_info.get("hash_sha256"),
+        }
+
+        initial_state = {
+            "conversation_history": session.conversation_history,
+            "original_user_prompt": user_prompt,
+            "evaluator_retry_count": 0,
+            "metaprompter_directive": "",
+            "production_evaluation_loop": [],
+            "contract_info": analysis.contract_info,
+            "exit": False,
+            "last_produced_output": "",
+        }
+        final_state = run_conversation_graph(conversation_graph, initial_state)
+        final_output = final_state.get("last_produced_output", "")
+
+        session.last_structured_prompt = final_state.get("metaprompter_directive") or analysis.structured_prompt
+        session.last_tool_used = "run_rag_contract_analysis"
+        session.last_retry_count = int(final_state.get("evaluator_retry_count", 0))
+        session.last_agents_audit = _combine_audits(
+            _wall_e_tool_audit(
+                "run_rag_contract_analysis",
+                {"user_prompt": user_prompt},
+                {"status": "completed", "contract_id": analysis.contract_info.get("contract_id")},
+            ),
+            analysis.agents_audit,
+        )
+        return final_output
+
+    return [run_metaprompter_agent, run_rag_contract_analysis]
+
+
+def print_messages(messages: list, label: str = "") -> None:
+    if label:
+        print(f"\n=== {label} ===")
+
+    last_human_idx = None
+    for idx in range(len(messages) - 1, -1, -1):
+        if getattr(messages[idx], "type", None) == "human":
+            last_human_idx = idx
+            break
+    if last_human_idx is None:
+        return
+
+    print(f"\n[USER]: {_stringify_message_content(messages[last_human_idx].content)}")
+
+    for message in messages[last_human_idx + 1:]:
+        message_type = getattr(message, "type", None)
+        if message_type == "ai":
+            for tool_call in getattr(message, "tool_calls", None) or []:
+                print(f"\n[TOOL CALL]: {tool_call.get('name', 'unknown_tool')}")
+                print(f"[TOOL ARGS]: {json.dumps(tool_call.get('args', {}), ensure_ascii=False)}")
+            if getattr(message, "content", None):
+                print(f"\n[AI]: {_stringify_message_content(message.content)}")
+        elif message_type == "tool":
+            print(f"\n[TOOL OUTPUT - {getattr(message, 'name', None) or 'tool'}]:")
+            print(_stringify_message_content(getattr(message, "content", "")))
+
+
+def _clear_thread(sqlite_path: Path, thread_id: str) -> None:
+    conn = sqlite3.connect(sqlite_path, check_same_thread=False)
+    try:
+        conn.execute("DELETE FROM checkpoints WHERE thread_id = ?", (thread_id,))
+        conn.execute("DELETE FROM checkpoint_writes WHERE thread_id = ?", (thread_id,))
+        conn.commit()
+    except sqlite3.Error:
+        pass
+    finally:
+        conn.close()
+
+
+def _history_from_checkpoint(checkpointer: SqliteSaver, thread_config: dict[str, Any]) -> list[dict[str, str]]:
+    prior_state = checkpointer.get(thread_config)
+    history: list[dict[str, str]] = []
+    if not prior_state:
+        return history
+
+    for message in prior_state.get("channel_values", {}).get("messages", []):
+        message_type = getattr(message, "type", None)
+        content = _stringify_message_content(getattr(message, "content", ""))
+        if not content:
+            continue
+        if message_type == "human":
+            history.append({"role": "user", "content": content})
+        elif message_type == "ai":
+            history.append({"role": "assistant", "content": content})
+    return history
+
+
+def _latest_ai_content(messages: list) -> str:
+    for message in reversed(messages):
+        if getattr(message, "type", None) == "ai" and getattr(message, "content", None):
+            return _stringify_message_content(message.content).strip()
+    return ""
+
+
+def _stringify_message_content(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+    return json.dumps(content, ensure_ascii=False)
+
+
+def _new_session_id() -> str:
+    return "session_" + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+
+
+def _wall_e_tool_audit(tool_name: str, args: dict[str, Any], output: Any) -> dict[str, dict[str, Any]]:
+    return {
+        "agent_wall_e": {
+            "tool_call_count": 1,
+            "tool_calls": [
+                {
+                    "tool_name": tool_name,
+                    "args": args,
+                    "output": output,
+                }
+            ],
+        }
+    }
+
+
+def _combine_audits(*audits: dict[str, dict[str, Any]] | None) -> dict[str, dict[str, Any]]:
+    combined = empty_agents_audit(CONVERSATION_AGENT_IDS)
+    for audit in audits:
+        if not audit:
+            continue
+        for agent_id, payload in audit.items():
+            if agent_id not in combined:
+                continue
+            existing_calls = combined[agent_id].get("tool_calls") or []
+            new_calls = payload.get("tool_calls") or []
+            calls = existing_calls + new_calls
+            combined[agent_id] = {
+                "tool_call_count": len(calls),
+                "tool_calls": calls,
+            }
+    return combined

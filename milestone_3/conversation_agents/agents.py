@@ -1,12 +1,15 @@
-
 from langchain_openai import ChatOpenAI
-from langchain_core.messages import HumanMessage,SystemMessage, AIMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from typing import TypedDict
 from typing_extensions import Annotated
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
 # from IPython.display import Image, display
-import os
+
+
+POLARIS_SYSTEM_PROMPT = """You are Polaris, a highly competent metaprompter agent.
+Your task is to extract the user's underlying purpose and intent from their prompt and provide a clear directive to Dumbledore, the main output agent.
+Focus on understanding the user's needs and translating them into actionable instructions for Dumbledore."""
 
 class ConversationState(TypedDict):
     conversation_history: list # Conversation history itself is not managed or maintained here, thus Annotated was not used
@@ -22,7 +25,7 @@ def initialize_conversation_graph(models: dict, evaluator_max_retries: int = 3):
     # Define Tools
     tools = define_tools()
     # Define Agents
-    agents = define_agents(models)
+    agents = define_agents(models, evaluator_max_retries=evaluator_max_retries)
     # Bind Tools to Agents
     agents_with_tools = {}
     agents_with_tools["Polaris"] = bind_tools_to_agent(agents["Polaris"], [tool for tool in tools.values() if tool in []])
@@ -45,13 +48,13 @@ def define_conversation_flow(agents: dict) -> StateGraph:
     graph.set_entry_point("Polaris")
     graph.add_edge("Polaris", "Dumbledore")
     graph.add_edge("Dumbledore", "DREDD")
-    graph.add_conditional_edges("DREDD", {
-        "Dumbledore": lambda state: not state["exit"],
-        END: lambda state: state["exit"]
-    })
+    graph.add_conditional_edges(
+        "DREDD",
+        lambda state: END if state["exit"] else "Dumbledore",
+    )
     return graph.compile()
 
-def define_agents(models: dict) -> dict:
+def define_agents(models: dict, evaluator_max_retries: int = 3) -> dict:
     # Define agents with their capabilities and roles
     class PolarisAgent:
         """
@@ -60,9 +63,7 @@ def define_agents(models: dict) -> dict:
         def __init__(self, model: ChatOpenAI):
             self.name = "Polaris"
             self.model = model
-            self.system_prompt = SystemMessage(content="""You are Polaris, a highly competent metaprompter agent. 
-                                               Your task is to extract the user's underlying purpose and intent from their prompt and provide a clear directive to Dumbledore, the main output agent. 
-                                               Focus on understanding the user's needs and translating them into actionable instructions for Dumbledore.""")
+            self.system_prompt = SystemMessage(content=POLARIS_SYSTEM_PROMPT)
             
         def run(self, conversationState: ConversationState):
             directive = self.model.invoke([
@@ -134,10 +135,24 @@ def define_agents(models: dict) -> dict:
     return {
         "Polaris": PolarisAgent(models["Polaris"]),
         "Dumbledore": DumbledoreAgent(models["Dumbledore"]),
-        "DREDD": DreddAgent(models["DREDD"], evaluator_max_retries=3),
+        "DREDD": DreddAgent(models["DREDD"], evaluator_max_retries=evaluator_max_retries),
     }
 
 def bind_tools_to_agent(agent, tools: dict) -> dict:
     # Assign tools to the respective agents based on their roles
     return {"agent": agent, "tools": tools}
+
+
+def run_polaris(model: ChatOpenAI, user_prompt: str) -> str:
+    """Run Polaris as a standalone metaprompter for WALL-E."""
+    directive = model.invoke([
+        SystemMessage(content=POLARIS_SYSTEM_PROMPT),
+        HumanMessage(content=user_prompt),
+    ])
+    return directive.content
+
+
+def run_conversation_graph(graph, state: ConversationState) -> ConversationState:
+    """Invoke the compiled Polaris -> Dumbledore -> DREDD graph."""
+    return graph.invoke(state)
 

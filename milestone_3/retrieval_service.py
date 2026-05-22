@@ -4,8 +4,7 @@ import hashlib
 import os
 from dataclasses import dataclass
 
-from milestone_2.graph_rag import GraphRetriever
-from milestone_2.retrieval_types import (
+from milestone_3.retrieval_types import (
     PerChunkLabelSummary,
     PerChunkRetrievalResponse,
     RetrievalChunk,
@@ -13,7 +12,7 @@ from milestone_2.retrieval_types import (
     RetrievalQuery,
     RetrievalResult,
 )
-from milestone_2.vector_rag import VectorRetriever
+from milestone_3.vector_rag import VectorRetriever
 
 
 @dataclass
@@ -38,7 +37,7 @@ class RetrievalService:
         if self.mode == RetrievalMode.VECTOR:
             self._retriever = VectorRetriever(chunks, build_index=build_index)
         else:
-            self._retriever = GraphRetriever(chunks)
+            self._retriever = VectorRetriever(chunks, build_index=build_index)
 
     @staticmethod
     def from_raw_chunks(

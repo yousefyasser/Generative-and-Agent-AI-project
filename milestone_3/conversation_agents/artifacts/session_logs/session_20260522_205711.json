@@ -1,0 +1,49 @@
+{
+  "session_id": "session_20260522_205711",
+  "thread_id": "nda-agent-thread",
+  "started_at": "2026-05-22T20:57:11.618429+00:00",
+  "ended_at": "2026-05-22T20:57:27.397745+00:00",
+  "retrieval_mode": "graph",
+  "contract": null,
+  "turns": [
+    {
+      "turn_index": 0,
+      "thread_id": "nda-agent-thread",
+      "user_prompt": "i want to analyze this contract",
+      "structured_prompt": "",
+      "agent_response": {
+        "content": "[ERROR] RAG pipeline failed: {code: Neo.ClientError.Security.Unauthorized} {message: Unsupported authentication token, missing key `credentials`: { scheme='basic', principal='neo4j' }}",
+        "tool_used": "none",
+        "latency_ms": 4984.3,
+        "retry_count": 0
+      },
+      "history_snapshot": [],
+      "agents_audit": {
+        "agent_wall_e": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_polaris": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "rag_router": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_holmes": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dumbledore": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dredd": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        }
+      }
+    }
+  ]
+}

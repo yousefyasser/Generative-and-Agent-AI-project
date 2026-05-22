@@ -38,8 +38,9 @@ class ContractAnalysisResult:
 class ContractAnalysisPipeline:
     """Delegates contract-aware analysis to Agent Holmes."""
 
-    def __init__(self, config: RAGPipelineConfig):
+    def __init__(self, config: RAGPipelineConfig, driver=None):
         self.config = config
+        self.driver = driver
 
     def run(self, user_prompt: str) -> ContractAnalysisResult:
         if self.config.contract_file:
@@ -172,7 +173,7 @@ class ContractAnalysisPipeline:
             per_chunk_max_hits=self.config.per_chunk_max_hits,
         )
 
-        graph_rag_tool, vector_rag_tool = make_tools(runtime_args)
+        graph_rag_tool, vector_rag_tool = make_tools(runtime_args, driver=self.driver)
         selected_tool = {
             RetrievalMode.GRAPH: graph_rag_tool,
             RetrievalMode.VECTOR: vector_rag_tool,

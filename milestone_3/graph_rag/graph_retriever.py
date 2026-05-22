@@ -6,30 +6,19 @@ Test GraphRAG tools without LLM.
 """
 
 import json
+import os
 from neo4j import GraphDatabase
-import sys
 
 # -------------------------------------------------------------------
-# CONFIGURATION (update these)
+# CONFIGURATION (update these or set via environment variables)
 # -------------------------------------------------------------------
-NEO4J_URI = "bolt://localhost:7687"
-NEO4J_USER = "neo4j"
-NEO4J_PASSWORD = "pasword"        # <- your password
-EMBEDDING_MODE = "sentence-transformers"   # or "ollama"
+NEO4J_URI = os.getenv("NEO4J_URI", "neo4j://127.0.0.1:7687")
+NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "123456789")
+EMBEDDING_MODE = "sentence-transformers"
 ST_EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
 OLLAMA_BASE_URL = "http://localhost:11434"
 OLLAMA_EMBED_MODEL = "nomic-embed-text-v2-moe:latest"
-
-# -------------------------------------------------------------------
-# Connect
-# -------------------------------------------------------------------
-driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
-try:
-    driver.verify_connectivity()
-    print("✅ Connected to Neo4j.\n")
-except Exception as e:
-    print("❌ Connection failed:", e)
-    sys.exit(1)
 
 # -------------------------------------------------------------------
 # Lazy embedding function
@@ -76,8 +65,6 @@ def create_indexes():
             print("✔ Vector index 'span_embedding_index' ensured.")
         except Exception as e:
             print("⚠️ Could not create vector index (plugin not installed?):", e)
-
-create_indexes()
 
 # -------------------------------------------------------------------
 # Tool definitions (exactly as before)
@@ -189,7 +176,13 @@ def get_embedding_fn():
         model = SentenceTransformer('all-MiniLM-L6-v2')
         return lambda text: model.encode(text).tolist()
 
-embed_fn = get_embedding_fn()
+_embed_fn = None
+
+def _get_embed_fn():
+    global _embed_fn
+    if _embed_fn is None:
+        _embed_fn = get_embedding_fn()
+    return _embed_fn
 
 
 def find_similar_contracts_via_spans(
@@ -212,7 +205,7 @@ def find_similar_contracts_via_spans(
         List of dicts as before, each containing doc_id, similarity, and annotations.
     """
     # 1. Embed the new contract (we embed the whole text; you could also chunk it)
-    query_emb = embed_fn(contract_text)
+    query_emb = _get_embed_fn()(contract_text)
 
     # 2. Find the most similar spans across all documents
     with driver.session() as session:
@@ -295,50 +288,50 @@ def get_hypothesis_status(driver: Driver, doc_id: str, hyp_key: str) -> dict:
             return {"choice": record2["choice"], "spans": []}
         return {"choice": "Unknown", "spans": []}
 
-# -------------------------------------------------------------------
-# Test the tools
-# -------------------------------------------------------------------
-def main():
-    driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
-    try:
-        driver.verify_connectivity()
-        print("✅ Connected to Neo4j.\n")
-    except Exception as e:
-        print("❌ Connection failed:", e)
-        return
+# # -------------------------------------------------------------------
+# # Test the tools
+# # -------------------------------------------------------------------
+# def main():
+#     driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
+#     try:
+#         driver.verify_connectivity()
+#         print("✅ Connected to Neo4j.\n")
+#     except Exception as e:
+#         print("❌ Connection failed:", e)
+#         return
 
-    # Get the first document's text from the graph to use as query
-    with driver.session() as session:
-        first_doc = session.run(
-            "MATCH (d:Document)-[:CONTAINS]->(s:Span) WHERE d.document_type <> 'upload' "
-            "RETURN d.id AS doc_id, s.text AS text ORDER BY s.span_index"
-        ).data()
-        if not first_doc:
-            print("❌ No documents found in the graph.")
-            driver.close()
-            return
-        # Reconstruct full text
-        query_text = " ".join(r["text"] for r in first_doc)
-        query_doc_id = first_doc[0]["doc_id"]
-        print(f"🔍 Using document {query_doc_id} as query (first doc in graph).")
-        print(f"   Preview: {query_text[:200]}...\n")
+#     # Get the first document's text from the graph to use as query
+#     with driver.session() as session:
+#         first_doc = session.run(
+#             "MATCH (d:Document)-[:CONTAINS]->(s:Span) WHERE d.document_type <> 'upload' "
+#             "RETURN d.id AS doc_id, s.text AS text ORDER BY s.span_index"
+#         ).data()
+#         if not first_doc:
+#             print("❌ No documents found in the graph.")
+#             driver.close()
+#             return
+#         # Reconstruct full text
+#         query_text = " ".join(r["text"] for r in first_doc)
+#         query_doc_id = first_doc[0]["doc_id"]
+#         print(f"🔍 Using document {query_doc_id} as query (first doc in graph).")
+#         print(f"   Preview: {query_text[:200]}...\n")
 
-    print("🚀 Finding similar contracts...")
-    similar = find_similar_contracts_via_spans(driver, query_text, top_k=3)
+#     print("🚀 Finding similar contracts...")
+#     similar = find_similar_contracts_via_spans(driver, query_text, top_k=3)
 
-    if not similar:
-        print("No similar contracts found.")
-    else:
-        for i, doc in enumerate(similar, 1):
-            print(f"\n📄 Rank {i}: Document {doc['doc_id']} (similarity: {doc['similarity']})")
-            # Print a summary of annotations (Entailment/Contradiction only)
-            for ann in doc["annotations"]:
-                if ann["choice"] in ("Entailment", "Contradiction"):
-                    evidence_preview = (ann["evidence"][0][:80] + "...") if ann["evidence"] else ""
-                    print(f"  • {ann['key']}: {ann['choice']} – {evidence_preview}")
-            # For brevity, we skip NotMentioned; you can uncomment to see all.
+#     if not similar:
+#         print("No similar contracts found.")
+#     else:
+#         for i, doc in enumerate(similar, 1):
+#             print(f"\n📄 Rank {i}: Document {doc['doc_id']} (similarity: {doc['similarity']})")
+#             # Print a summary of annotations (Entailment/Contradiction only)
+#             for ann in doc["annotations"]:
+#                 if ann["choice"] in ("Entailment", "Contradiction"):
+#                     evidence_preview = (ann["evidence"][0][:80] + "...") if ann["evidence"] else ""
+#                     print(f"  • {ann['key']}: {ann['choice']} – {evidence_preview}")
+#             # For brevity, we skip NotMentioned; you can uncomment to see all.
 
-    driver.close()
+#     driver.close()
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()

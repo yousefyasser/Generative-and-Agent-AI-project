@@ -10,15 +10,19 @@ from data_loader import (
     build_retrieval_chunks,
     load_data,
 )
+from milestone_3.graph_rag.graph_retriever import (
+    find_similar_contracts_via_spans,
+)
 from milestone_3.prompt_builder import build_augmented_prompt
 from milestone_3.retrieval_service import RetrievalService
-from milestone_3.retrieval_types import RetrievalChunk
+from milestone_3.retrieval_types import RetrievalChunk, RetrievalMode
 from milestone_3.runtime import RuntimeArgs
 
 
 class NDAPipelineRunner:
-    def __init__(self, runtime: RuntimeArgs):
+    def __init__(self, runtime: RuntimeArgs, driver=None):
         self.runtime = runtime
+        self.driver = driver
 
     def _build_retrieval_service(self, dataset_documents) -> RetrievalService:
         raw_chunks = build_retrieval_chunks(dataset_documents, split_name=self.runtime.retrieval_split)
@@ -98,6 +102,16 @@ class NDAPipelineRunner:
             user_prompt=self.runtime.user_prompt,
             span_retrieval_context=span_retrieval_context,
         )
+
+        if self.runtime.retrieval_mode == RetrievalMode.GRAPH:
+            if self.driver is None:
+                raise RuntimeError("A Neo4j driver is required for GRAPH retrieval mode.")
+            similar = find_similar_contracts_via_spans(self.driver, text, top_k=1)
+            return {
+                "augmented_prompt": augmented_user_prompt,
+                "all_clauses": list(compiled_hypotheses.keys()),
+                "similar_contracts": similar,
+            }
 
         return {"augmented_prompt": augmented_user_prompt, "all_clauses": list(compiled_hypotheses.keys())}
 

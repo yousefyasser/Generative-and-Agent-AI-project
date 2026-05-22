@@ -260,42 +260,42 @@ def generate_embeddings(driver):
 
 # -------------------------------------------------------------------
 # 7. Main
-# -------------------------------------------------------------------
-def main():
-    # Load data
-    if not os.path.exists(DATASET_PATH):
-        print(f"❌ Dataset file '{DATASET_PATH}' not found. Please update the path.")
-        return
-    print(f"📂 Loading dataset from {DATASET_PATH}...")
-    data = load_dataset(DATASET_PATH)
+# # -------------------------------------------------------------------
+# def main():
+#     # Load data
+#     if not os.path.exists(DATASET_PATH):
+#         print(f"❌ Dataset file '{DATASET_PATH}' not found. Please update the path.")
+#         return
+#     print(f"📂 Loading dataset from {DATASET_PATH}...")
+#     data = load_dataset(DATASET_PATH)
 
-    # Connect
-    driver = connect_to_neo4j(NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD)
+#     # Connect
+#     driver = connect_to_neo4j(NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD)
 
-    try:
-        # Build graph
-        create_constraints(driver)
-        build_knowledge_graph(driver, data)
+#     try:
+#         # Build graph
+#         create_constraints(driver)
+#         build_knowledge_graph(driver, data)
 
-        # Optional embeddings
-        if ENABLE_EMBEDDINGS:
-            generate_embeddings(driver)
+#         # Optional embeddings
+#         if ENABLE_EMBEDDINGS:
+#             generate_embeddings(driver)
 
-        # Quick verification
-        with driver.session() as session:
-            doc_count = session.run("MATCH (d:Document) RETURN count(d) AS cnt").single()["cnt"]
-            span_count = session.run("MATCH (s:Span) RETURN count(s) AS cnt").single()["cnt"]
-            hyp_count = session.run("MATCH (h:Hypothesis) RETURN count(h) AS cnt").single()["cnt"]
-            ann_rels = session.run("MATCH ()-[r:ANNOTATED]->() RETURN count(r) AS cnt").single()["cnt"]
-            print(f"\n📊 Graph Statistics:")
-            print(f"   Documents: {doc_count}")
-            print(f"   Spans: {span_count}")
-            print(f"   Hypotheses: {hyp_count}")
-            print(f"   ANNOTATED relationships: {ann_rels}")
-    finally:
-        driver.close()
-        print("🔌 Neo4j connection closed.")
+#         # Quick verification
+#         with driver.session() as session:
+#             doc_count = session.run("MATCH (d:Document) RETURN count(d) AS cnt").single()["cnt"]
+#             span_count = session.run("MATCH (s:Span) RETURN count(s) AS cnt").single()["cnt"]
+#             hyp_count = session.run("MATCH (h:Hypothesis) RETURN count(h) AS cnt").single()["cnt"]
+#             ann_rels = session.run("MATCH ()-[r:ANNOTATED]->() RETURN count(r) AS cnt").single()["cnt"]
+#             print(f"\n📊 Graph Statistics:")
+#             print(f"   Documents: {doc_count}")
+#             print(f"   Spans: {span_count}")
+#             print(f"   Hypotheses: {hyp_count}")
+#             print(f"   ANNOTATED relationships: {ann_rels}")
+#     finally:
+#         driver.close()
+#         print("🔌 Neo4j connection closed.")
 
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()

@@ -11,7 +11,7 @@ from milestone_3.runtime import RuntimeArgs, build_parser, resolve_runtime_args
 
 load_dotenv()
 
-def make_tools(runtime_args: RuntimeArgs):
+def make_tools(runtime_args: RuntimeArgs, driver=None):
 
     @tool(description="Run the NDA hypothesis review pipeline using Graph RAG retrieval.")
     def graph_rag() -> str:
@@ -23,7 +23,7 @@ def make_tools(runtime_args: RuntimeArgs):
             retrieval_split=runtime_args.retrieval_split,
             top_k=runtime_args.top_k,
             user_prompt=runtime_args.user_prompt,
-        ))
+        ), driver=driver)
         result = runner.run()
         return json.dumps(result, indent=2) if isinstance(result, dict) else str(result)
 

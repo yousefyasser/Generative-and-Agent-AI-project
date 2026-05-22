@@ -167,6 +167,7 @@ def run_orchestrator_cli(
     wall_e_model,
     polaris_model,
     conversation_graph,
+    driver=None,
 ) -> None:
     """Run WALL-E as an interactive CLI agent."""
     session = OrchestratorSession()
@@ -179,7 +180,8 @@ def run_orchestrator_cli(
             eval_split=config.eval_split,
             retrieval_split=config.retrieval_split,
             top_k=config.top_k,
-        )
+        ),
+        driver=driver,
     )
 
     config.sqlite_path.parent.mkdir(parents=True, exist_ok=True)

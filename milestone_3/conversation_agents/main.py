@@ -1,6 +1,8 @@
 import sys
 from pathlib import Path
 
+from neo4j import GraphDatabase
+
 _repo_root = Path(__file__).resolve().parents[2]
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
@@ -44,6 +46,11 @@ if __name__ == "__main__":
 
     args = build_parser().parse_args()
 
+    driver = GraphDatabase.driver(
+        os.getenv("NEO4J_URL", "neo4j://127.0.0.1:7687"),
+        auth=(os.getenv("NEO4J_USER", "neo4j"), "123456789"),
+    )
+
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
         raise ValueError("Please set the OPENROUTER_API_KEY environment variable in your .env file.")
@@ -86,4 +93,5 @@ if __name__ == "__main__":
         wall_e_model=wall_e_model,
         polaris_model=models["Polaris"],
         conversation_graph=graph,
+        driver=driver,
     )

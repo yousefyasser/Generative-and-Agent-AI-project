@@ -1,0 +1,49 @@
+{
+  "session_id": "session_20260522_220508",
+  "thread_id": "nda-agent-thread",
+  "started_at": "2026-05-22T22:05:08.493026+00:00",
+  "ended_at": "2026-05-22T22:05:49.299108+00:00",
+  "retrieval_mode": "graph",
+  "contract": null,
+  "turns": [
+    {
+      "turn_index": 0,
+      "thread_id": "nda-agent-thread",
+      "user_prompt": "analyze",
+      "structured_prompt": "",
+      "agent_response": {
+        "content": "[ERROR] RAG pipeline failed: [WinError 10061] No connection could be made because the target machine actively refused it",
+        "tool_used": "none",
+        "latency_ms": 38508.15,
+        "retry_count": 0
+      },
+      "history_snapshot": [],
+      "agents_audit": {
+        "agent_wall_e": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_polaris": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "rag_router": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_holmes": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dumbledore": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dredd": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        }
+      }
+    }
+  ]
+}

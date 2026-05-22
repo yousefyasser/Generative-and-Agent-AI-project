@@ -30,6 +30,7 @@ class ContractAnalysisResult:
     contract_info: dict[str, Any]
     agents_audit: dict[str, dict[str, Any]]
     structured_prompt: str
+    holmes_response: str
 
 
 class ContractAnalysisPipeline:
@@ -86,6 +87,7 @@ class ContractAnalysisPipeline:
             contract_info=contract_info,
             agents_audit=agents_audit,
             structured_prompt=structured_prompt,
+            holmes_response=holmes_response,
         )
 
     def _get_agent_holmes(self, user_prompt: str) -> AgentHolmes:

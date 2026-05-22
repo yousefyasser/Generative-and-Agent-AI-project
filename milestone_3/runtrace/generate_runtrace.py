@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 
-from milestone_3.runtrace.runtrace_artifact_helpers import (
+from runtrace_artifact_helpers import (
     write_conversation_runtrace_from_session_log,
     write_ms3_contract_runtraces,
 )

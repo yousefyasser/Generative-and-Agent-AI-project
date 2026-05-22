@@ -11,18 +11,65 @@ import hashlib
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from milestone_3.runtrace.runtrace_artifact_helpers import (
+from runtrace_artifact_helpers import (
     CONTRACT_AGENT_IDS,
     AgentAudit,
     ToolCallRecord,
     merge_agents_audit,
 )
-from milestone_3.runtrace.runtrace_config import (
+from runtrace_config import (
     DEFAULT_RETRIEVAL_MODE,
     DEFAULT_RETRIEVAL_SPLIT,
     DEFAULT_TOP_K,
     SCHEMA_VERSION,
 )
+
+
+def _normalize_rag_chunks(raw_chunks: Any) -> list[dict[str, Any]]:
+    """Normalize contract-span chunks into a stable, runtrace-friendly shape.
+
+    Expected input: list[dict] where each dict may include:
+      - chunk_id (str)
+      - labels (dict[hypothesis_id -> label])
+
+    Output shape:
+      [{"chunk_id": str, "hypothesis_labels": [{"hypothesis_id": str, "label": str}, ...]}]
+    """
+    if not isinstance(raw_chunks, list):
+        return []
+
+    normalized: list[dict[str, Any]] = []
+    for item in raw_chunks:
+        if not isinstance(item, dict):
+            continue
+        chunk_id = item.get("chunk_id")
+        if not isinstance(chunk_id, str) or not chunk_id:
+            continue
+        labels = item.get("labels")
+        hyp_pairs: list[dict[str, str]] = []
+        if isinstance(labels, dict):
+            for hyp_id, label in labels.items():
+                if isinstance(hyp_id, str) and hyp_id and label is not None:
+                    hyp_pairs.append({"hypothesis_id": hyp_id, "label": str(label)})
+        hyp_pairs.sort(key=lambda p: (p["hypothesis_id"], p["label"]))
+        normalized.append({"chunk_id": chunk_id, "hypothesis_labels": hyp_pairs})
+    return normalized
+
+
+def _extract_contract_rag_chunks(execution_log: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Pull labeled contract chunks from execution logs if present.
+
+    Supported keys (all optional):
+      - execution_log["rag_chunks"]
+      - execution_log["contract_chunks"]
+      - execution_log["contract_span_chunks"]
+    """
+    if not execution_log:
+        return []
+    for key in ("rag_chunks", "contract_chunks", "contract_span_chunks"):
+        if key in execution_log:
+            return _normalize_rag_chunks(execution_log.get(key))
+    return []
 
 
 def _iso_now() -> str:
@@ -138,8 +185,10 @@ def _default_conversation_turn(
 def _upgrade_hypothesis_steps(
     source_steps: list[dict[str, Any]],
     hypothesis_id: str,
+    contract_id: str,
     retrieval_mode: str,
     agents_audit: dict[str, dict[str, Any]],
+    rag_chunks: list[dict[str, Any]] | None = None,
     retry_count: int = 0,
 ) -> list[dict[str, Any]]:
     if not source_steps:
@@ -184,8 +233,12 @@ def _upgrade_hypothesis_steps(
             "retrieve_context",
             "rag_router",
             1,
-            {"hypothesis_id": hypothesis_id, "mode": retrieval_mode},
-            {"retrieval_mode": retrieval_mode},
+            {"contract_id": contract_id, "hypothesis_id": hypothesis_id, "mode": retrieval_mode},
+            {
+                "retrieval_mode": retrieval_mode,
+                "chunks": list(rag_chunks or []),
+                "chunk_count": len(rag_chunks or []),
+            },
             agent_key="rag_router",
         ),
         _step(
@@ -282,6 +335,8 @@ def build_contract_runtrace(
     trace["agents_audit"] = agents_audit
 
     per_hypothesis = (execution_log or {}).get("per_hypothesis") or {}
+    contract_id = trace.get("contract", {}).get("contract_id", "unknown")
+    rag_chunks = _extract_contract_rag_chunks(execution_log)
     dredd_retry_total = 0
 
     for hyp_trace in trace.get("hypothesis_traces", []):
@@ -298,8 +353,10 @@ def build_contract_runtrace(
         hyp_trace["steps"] = _upgrade_hypothesis_steps(
             hyp_trace.get("steps", []),
             hid,
+            contract_id,
             mode,
             hyp_agents,
+            rag_chunks=rag_chunks,
             retry_count=retry_count,
         )
 

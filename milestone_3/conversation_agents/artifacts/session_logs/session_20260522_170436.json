@@ -1,0 +1,53 @@
+{
+  "session_id": "session_20260522_170436",
+  "thread_id": "nda-agent-thread",
+  "started_at": "2026-05-22T17:04:36.368079+00:00",
+  "ended_at": "2026-05-22T17:05:29.807934+00:00",
+  "retrieval_mode": "vector",
+  "contract": {
+    "contract_id": "contractnli_test_002",
+    "source_type": null,
+    "hash_sha256": null
+  },
+  "turns": [
+    {
+      "turn_index": 0,
+      "thread_id": "nda-agent-thread",
+      "user_prompt": "i want to analyze the contract 2",
+      "structured_prompt": "",
+      "agent_response": {
+        "content": "[ERROR] RAG pipeline failed: 'StructuredTool' object is not callable",
+        "tool_used": "none",
+        "latency_ms": 30206.33,
+        "retry_count": 0
+      },
+      "history_snapshot": [],
+      "agents_audit": {
+        "agent_wall_e": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_polaris": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "rag_router": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_holmes": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dumbledore": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dredd": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        }
+      }
+    }
+  ]
+}

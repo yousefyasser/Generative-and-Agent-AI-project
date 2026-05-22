@@ -1,0 +1,278 @@
+# Milestone 3 — Runtrace mapping and metrics
+
+This folder implements **your Milestone 3 deliverable only**: mapping pipeline execution into auditable runtraces (contract + conversation) and producing the final evaluation CSV that compares frozen Milestone 1 metrics with freshly aggregated Milestone 3 metrics.
+
+It does **not** implement agents, RAG, Holmes, the CLI conversation loop, or Milestone 1 fine-tuning. Those live elsewhere in the repo; this code **consumes** their outputs and writes standardized trace files.
+
+The layout mirrors Milestone 1 under `milestone_1/runtrace/`:
+
+| Milestone 1 | Milestone 3 (`milestone_3/runtrace/`) |
+|-------------|--------------------------------------|
+| `runtrace_config.py` | `runtrace_config.py` |
+| `runtrace_artifact_helpers.py` | `runtrace_artifact_helpers.py` |
+| `runtrace_builder_core.py` | `runtrace_builder_core.py` |
+| `runtrace_builder.py` | `runtrace_builder.py` |
+| `generate_runtrace.py` | `generate_runtrace.py` |
+| `runtrace_metrics.py` | `runtrace_metrics.py` |
+| — | `runtrace_builder_conversation.py` (session traces) |
+
+Schema basis: `milestone_2/playbook & runtrace/runtrace_ms2.schema.json`, plus an extra top-level **`agents_audit`** block (tool name, args, output, and count per agent) required by Milestone 3 section 3h.
+
+---
+
+## End-to-end workflow
+
+```text
+[Teammates: MAS pipeline run]
+        │
+        ├─► artifacts/execution_logs/contract_XXX.json   (optional, real tool calls)
+        │
+        ▼
+artifacts/runtraces/contract_XXX_runtrace.json          (MS1-format source, read-only input)
+        │
+        ▼  python -m milestone_3.runtrace.generate_runtrace contract ...
+        │
+artifacts/runtraces_ms3/contract_XXX_runtrace.json      (MS3 deliverable, one per contract)
+artifacts/runtraces_ms3/all_contracts_runtraces.json    (combined array for convenience)
+
+[Teammates: conversation session]
+        │
+        ▼
+artifacts/session_logs/<session_id>.json
+        │
+        ▼  python -m milestone_3.runtrace.generate_runtrace conversation ...
+        │
+artifacts/runtraces_conversation/<session_id>_runtrace.json
+
+[Evaluation]
+artifacts/runtraces_ms3/contract_*_runtrace.json
+        │
+        ▼  python -m milestone_3.runtrace.runtrace_metrics
+        │
+evaluation_metrics.csv   (row MS1 = frozen, row MS3 = computed)
+```
+
+---
+
+## File-by-file reference
+
+### `milestone_3/runtrace/runtrace_config.py`
+
+Constants and configuration:
+
+- `SCHEMA_VERSION` (`2.0-ms2`) for contract traces
+- `CONVERSATION_SCHEMA_VERSION` (`2.0-ms2-conversation`) for session traces
+- Default retrieval settings (`vector`, `train` split, `top_k=5`)
+- `HYPOTHESES_PER_CONTRACT = 17`
+- **`MS1_EVALUATION_BASELINE`**: frozen Milestone 1 metrics from the original `evaluation_metrics.csv` (commit `5862f4c`). These values are **never** recomputed from runtrace files during MS3 evaluation.
+
+### `milestone_3/runtrace/runtrace_artifact_helpers.py`
+
+Shared helpers (same role as MS1 `runtrace_artifact_helpers.py`):
+
+- **`ToolCallRecord` / `AgentAudit`**: dataclasses for per-agent tool call auditing
+- **`CONTRACT_AGENT_IDS` / `CONVERSATION_AGENT_IDS`**: `agent_wall_e`, `agent_polaris`, `rag_router`, `agent_holmes`, `agent_dumbledore`, `agent_dredd` (aligned with `milestone_2/playbook & runtrace/playbook_ms2.yml`)
+- **`empty_agents_audit` / `merge_agents_audit`**: build or merge `agents_audit` payloads
+- **`load_json` / `write_json`**: read/write trace JSON
+- **`write_ms3_contract_runtraces`**: batch loop over `contract_*_runtrace.json` in a source directory, call `build_contract_runtrace` for each, write to output directory, then write `all_contracts_runtraces.json`
+- **`write_conversation_runtrace_from_session_log`**: load session log → build conversation trace → write one file
+
+### `milestone_3/runtrace/runtrace_builder_core.py`
+
+Core contract runtrace mapping (same role as MS1 `runtrace_builder_core.py`):
+
+- Takes a **source trace** (typically MS1 `1.0-ms1` format from `artifacts/runtraces/`) plus an optional **execution log**
+- Produces one **MS3 contract runtrace** with:
+  - `schema_version: 2.0-ms2`
+  - `run.framework: multi_agent_pipeline`, `run.retrieval_mode`
+  - `retrieval_context` (vector/graph backend metadata)
+  - `conversation_turn` (batch-mode placeholder or from execution log)
+  - **`agents_audit`**: per-agent `tool_call_count` and `tool_calls[]` with `tool_name`, `args`, `output`
+  - Upgraded **`hypothesis_traces[].steps`**: MAS step types (`retrieve_context`, `agent_polaris_metaprompt`, `agent_holmes_relevance`, `agent_dumbledore_verdict`, `agent_dredd_evaluate`, etc.) with `tool_calls` on agent steps when audit data exists
+  - Extended **`metrics`**: `retrieval_latency_ms`, `conversation_turns`, `dredd_retry_total`
+- If no execution log is provided, synthesizes minimal placeholder `agents_audit` (WALL-E dispatches pipeline, RAG router retrieves) so traces are still schema-complete until teammates supply real logs
+
+### `milestone_3/runtrace/runtrace_builder_conversation.py`
+
+Builds **one runtrace per conversation session**:
+
+- Input: `session_log` JSON (see template below)
+- Output structure: `session`, `contract` (optional ref), `playbook`, `turns[]` (each with `conversation_turn` + per-turn `agents_audit`), session-level `agents_audit`, `run_validations`
+
+### `milestone_3/runtrace/runtrace_builder.py`
+
+Thin orchestrator module that re-exports the public API (`build_contract_runtrace`, `build_conversation_runtrace`, batch writers) for imports from other packages.
+
+### `milestone_3/runtrace/generate_runtrace.py`
+
+CLI entrypoint (same role as MS1 `generate_runtrace.py`):
+
+| Subcommand | Purpose |
+|------------|---------|
+| `contract` | Map all `contract_*_runtrace.json` from `--source-dir` into `--output-dir` |
+| `conversation` | Build one session runtrace from `--session-log` |
+
+### `milestone_3/runtrace/runtrace_metrics.py`
+
+Metrics aggregation (same role as MS1 `runtrace_metrics.py`, extended for comparison):
+
+- Loads **only** MS3 contract runtraces from `--ms3-source` (per-file `contract_*_runtrace.json`; ignores `all_contracts_runtraces.json` when loading from a directory)
+- Computes the same four Milestone 1 metrics: label accuracy, groundedness, quote-integrity pass rate, average latency
+- Writes **`evaluation_metrics.csv`** with two rows:
+  - **MS1**: frozen baseline from `runtrace_config.py`
+  - **MS3**: freshly aggregated from MS3 runtraces
+
+Root **`metrics.py`** is unchanged and still evaluates Milestone 1 only; use **`runtrace_metrics.py`** for the final MS1+MS3 deliverable CSV.
+
+### `milestone_3/runtrace/__init__.py`
+
+Package exports: `build_contract_runtrace`, `build_conversation_runtrace`.
+
+### Input templates (not Python; for teammates)
+
+| Path | Purpose |
+|------|---------|
+| `artifacts/execution_logs/contract_000.json.example` | Shape of per-contract execution log (`agents_audit`, `retrieval_context`, `per_hypothesis`) |
+| `artifacts/session_logs/example_session.json.example` | Shape of conversation session log for `conversation` subcommand |
+
+### Other folders under `milestone_3/` (not this deliverable)
+
+`milestone_3/conversation_agents/` is a separate teammate stub (WALL-E / Polaris / Dumbledore graph). Your runtrace code does not depend on it; conversation traces are built from **`artifacts/session_logs/*.json`** once the conversation team exports session logs.
+
+---
+
+## Commands and output locations
+
+Run all commands from the **repository root**:
+
+```powershell
+cd c:\Users\tefah\OneDrive\Desktop\Github\Generative-and-Agent-AI-project
+```
+
+### 1. Generate MS3 contract runtraces (one file per contract)
+
+Maps existing source traces into MS3 format. **Does not re-run or overwrite Milestone 1** `artifacts/runtraces/`; it only reads them.
+
+```powershell
+python -m milestone_3.runtrace.generate_runtrace contract `
+  --source-dir artifacts/runtraces `
+  --output-dir artifacts/runtraces_ms3 `
+  --execution-logs-dir artifacts/execution_logs `
+  --retrieval-mode vector
+```
+
+| Flag | Default | Meaning |
+|------|---------|---------|
+| `--source-dir` | `artifacts/runtraces` | Input MS1-format traces (read-only) |
+| `--output-dir` | `artifacts/runtraces_ms3` | MS3 contract traces (write here) |
+| `--execution-logs-dir` | `artifacts/execution_logs` | Optional real tool-call logs (`contract_XXX.json`); skipped if folder missing |
+| `--retrieval-mode` | `vector` | `vector` or `graph` when log omits mode |
+
+**Outputs:**
+
+| File | Description |
+|------|-------------|
+| `artifacts/runtraces_ms3/contract_000_runtrace.json` … `contract_103_runtrace.json` | One MS3 runtrace per test-split contract (104 files) |
+| `artifacts/runtraces_ms3/all_contracts_runtraces.json` | JSON array of all contract traces (for bundling/zip) |
+
+**Zip for submission (contract traces only):**
+
+```powershell
+Compress-Archive -Path artifacts\runtraces_ms3\contract_*_runtrace.json -DestinationPath runtraces_ms3_contracts.zip
+```
+
+### 2. Generate conversation session runtrace (one file per session)
+
+```powershell
+# Copy and edit the example, or use a log exported by the conversation pipeline
+Copy-Item artifacts\session_logs\example_session.json.example artifacts\session_logs\example_session.json
+
+python -m milestone_3.runtrace.generate_runtrace conversation `
+  --session-log artifacts/session_logs/example_session.json
+```
+
+Optional explicit output path:
+
+```powershell
+python -m milestone_3.runtrace.generate_runtrace conversation `
+  --session-log artifacts/session_logs/example_session.json `
+  --output artifacts/runtraces_conversation/my_session_runtrace.json
+```
+
+**Outputs:**
+
+| File | Description |
+|------|-------------|
+| `artifacts/runtraces_conversation/<session_id>_runtrace.json` | Default path (`session_id` from the log) |
+| Custom path | If `--output` is set |
+
+**Zip conversation traces:**
+
+```powershell
+Compress-Archive -Path artifacts\runtraces_conversation\*_runtrace.json -DestinationPath runtraces_conversation.zip
+```
+
+### 3. Evaluate metrics (final CSV)
+
+Aggregates **only** MS3 runtraces. MS1 numbers are the frozen baseline, not recomputed.
+
+```powershell
+python -m milestone_3.runtrace.runtrace_metrics `
+  --ms3-source artifacts/runtraces_ms3 `
+  --output-csv evaluation_metrics.csv
+```
+
+| Flag | Default | Meaning |
+|------|---------|---------|
+| `--ms3-source` | `artifacts/runtraces_ms3` | Directory of MS3 `contract_*_runtrace.json` or a single combined JSON file |
+| `--output-csv` | `evaluation_metrics.csv` | Final evaluation CSV at repo root |
+
+**Output:**
+
+| File | Description |
+|------|-------------|
+| `evaluation_metrics.csv` | Two rows: `MS1` (frozen) and `MS3` (computed from `artifacts/runtraces_ms3/`) |
+
+Example content:
+
+```csv
+milestone,label_accuracy,groundedness,quote_integrity_pass_rate,avg_latency_ms,evaluation_timestamp
+MS1,0.461502,0.894309,0.05165,1988.59,2026-04-10T20:14:03.852499Z
+MS3,<computed>,<computed>,<computed>,<computed>,<current UTC timestamp>
+```
+
+---
+
+## Recommended order for submission
+
+1. Teammates finish MS3 pipeline runs and (optionally) drop execution logs into `artifacts/execution_logs/`.
+2. Run **contract** `generate_runtrace` → `artifacts/runtraces_ms3/`.
+3. After conversation testing, export session logs → run **conversation** `generate_runtrace` → `artifacts/runtraces_conversation/`.
+4. Run **`runtrace_metrics.py`** → `evaluation_metrics.csv`.
+5. Zip `artifacts/runtraces_ms3/contract_*_runtrace.json` and `artifacts/runtraces_conversation/*_runtrace.json` for the runtrace deliverable.
+
+---
+
+## Integration notes for teammates
+
+**Contract pipeline** should emit `artifacts/execution_logs/contract_<index>.json` with:
+
+- `retrieval_mode`, `retrieval_context`, `retrieval_latency_ms`
+- `agents_audit`: each agent with `tool_calls: [{ tool_name, args, output }]` and implicit count
+- Optional `per_hypothesis`: `{ "H01": { "retry_count", "holmes_re_invoked", "agents_audit" } }`
+
+**Conversation pipeline** should emit `artifacts/session_logs/<session_id>.json` with:
+
+- `session_id`, `thread_id`, timestamps, `retrieval_mode`
+- `turns[]` with `user_prompt`, `structured_prompt`, `agent_response`, `agents_audit` per turn
+
+When those logs exist, re-run the **contract** or **conversation** `generate_runtrace` commands; tool calls in the written runtraces will reflect real execution instead of placeholders.
+
+---
+
+## What was intentionally not changed
+
+- `artifacts/runtraces/` (Milestone 1 traces) — read-only input for mapping
+- Root `metrics.py` — Milestone 1-only evaluation script
+- `milestone_1/runtrace/*` — unchanged
+- Agent / RAG / playbook implementation code — owned by other milestone owners

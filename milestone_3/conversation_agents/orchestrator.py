@@ -41,7 +41,7 @@ Your responsibilities:
 
 AVAILABLE TOOLS
 
-1. run_metaprompter_agent
+1. run_conversation_graph
 Purpose:
 - General conversation
 - Greetings
@@ -73,7 +73,7 @@ Routing rules:
 - NEVER call more than one tool in a single turn.
 - NEVER answer contract-analysis questions from your own knowledge.
 - If the answer depends on the contract contents, ALWAYS call run_rag_contract_analysis.
-- If the request is conversational or operational and does not require contract evidence, call run_metaprompter_agent.
+- If the request is conversational or operational and does not require contract evidence, call run_conversation_graph.
 - If uncertain whether contract evidence is needed, prefer run_rag_contract_analysis.
 
 DIRECT RESPONSE RULES
@@ -244,13 +244,13 @@ def run_orchestrator_cli(
                     assistant_reply = f"[ERROR] RAG pipeline failed: {exc}"
                 tool_used = "run_rag_contract_analysis"
             else:
-                print("[INFO] Conversational intent detected — invoking metaprompter agent.")
-                meta_tool = tool_by_name.get("run_metaprompter_agent")
+                print("[INFO] Conversational intent detected — invoking conversation graph.")
+                meta_tool = tool_by_name.get("run_conversation_graph")
                 try:
                     assistant_reply = meta_tool.invoke({"user_prompt": user_input})
                 except Exception as exc:
                     assistant_reply = f"[ERROR] Metaprompter failed: {exc}"
-                tool_used = "run_metaprompter_agent"
+                tool_used = "run_conversation_graph"
 
             latency_ms = round((time.perf_counter() - started) * 1000, 2)
 
@@ -291,10 +291,10 @@ def _build_tools(
     def run_conversation_graph(user_prompt: str) -> str:
         # directive = run_polaris(polaris_model, user_prompt)
         # session.last_structured_prompt = directive
-        # session.last_tool_used = "run_metaprompter_agent"
+        # session.last_tool_used = "run_conversation_graph"try
         # session.last_agents_audit = _combine_audits(
         #     _wall_e_tool_audit(
-        #         "run_metaprompter_agent",
+        #         "run_conversation_graph",
         #         {"user_prompt": user_prompt},
         #         {"directive": directive},
         #     )

@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0-ms2-conversation",
+  "session": {
+    "session_id": "session_20260522_001",
+    "thread_id": "nda-agent-thread",
+    "started_at": "2026-05-22T12:00:00+00:00",
+    "ended_at": "2026-05-22T12:05:00+00:00",
+    "retrieval_mode": "vector",
+    "turn_count": 1
+  },
+  "contract": {
+    "contract_id": "contractnli_test_001",
+    "source_type": "pdf",
+    "hash_sha256": "944f3cc63d215fdeb4182cbeb0d4b6ed3f3a5dcc51fe0680c879e709cabc0502"
+  },
+  "playbook": {
+    "playbook_id": "contractnli_nda_minimal",
+    "version": "1.1",
+    "ruleset_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "turns": [
+    {
+      "conversation_turn": {
+        "thread_id": "nda-agent-thread",
+        "turn_index": 0,
+        "user_prompt": "What are the confidentiality obligations in this NDA?",
+        "structured_prompt": "Explain confidentiality obligations with contract citations.",
+        "agent_response": {
+          "content": "The agreement restricts use and disclosure of Confidential Information...",
+          "tool_used": "vector",
+          "latency_ms": 3200.0,
+          "retry_count": 0
+        },
+        "history_snapshot": []
+      },
+      "agents_audit": {
+        "agent_wall_e": {
+          "tool_call_count": 1,
+          "tool_calls": [
+            {
+              "tool_name": "CONTRACT_ANALYSIS_PIPELINE",
+              "args": {
+                "user_prompt": "What are the confidentiality obligations in this NDA?"
+              },
+              "output": {
+                "status": "completed"
+              }
+            }
+          ]
+        },
+        "agent_polaris": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "rag_router": {
+          "tool_call_count": 1,
+          "tool_calls": [
+            {
+              "tool_name": "vector_retrieve",
+              "args": {
+                "query": "confidentiality obligations"
+              },
+              "output": {
+                "hit_count": 3
+              }
+            }
+          ]
+        },
+        "agent_holmes": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dumbledore": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dredd": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        }
+      }
+    }
+  ],
+  "agents_audit": {
+    "agent_wall_e": {
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "tool_name": "CONTRACT_ANALYSIS_PIPELINE",
+          "args": {
+            "user_prompt": "What are the confidentiality obligations in this NDA?"
+          },
+          "output": {
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "agent_polaris": {
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "rag_router": {
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "tool_name": "vector_retrieve",
+          "args": {
+            "query": "confidentiality obligations"
+          },
+          "output": {
+            "hit_count": 3
+          }
+        }
+      ]
+    },
+    "agent_holmes": {
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "agent_dumbledore": {
+      "tool_call_count": 0,
+      "tool_calls": []
+    },
+    "agent_dredd": {
+      "tool_call_count": 0,
+      "tool_calls": []
+    }
+  },
+  "run_validations": [
+    {
+      "validator_id": "conversation_turns_present",
+      "status": "PASS",
+      "message": "Recorded 1 conversation turn(s)."
+    },
+    {
+      "validator_id": "agents_audit_present",
+      "status": "PASS",
+      "message": "Per-agent tool call audit recorded for session."
+    }
+  ]
+}

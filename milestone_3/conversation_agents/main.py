@@ -1,61 +1,81 @@
-from agents import ConversationState, StateGraph, initialize_conversation_graph
-from langchain_openai import ChatOpenAI
+import sys
+from pathlib import Path
+
+_repo_root = Path(__file__).resolve().parents[2]
+if str(_repo_root) not in sys.path:
+    sys.path.insert(0, str(_repo_root))
+
+import milestone_3  # noqa: F401 — configure imports via milestone_3.__init__
+
+import argparse
 import os
+from pathlib import Path
+
 import dotenv
+# from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
+
+from milestone_3.conversation_agents.agents import initialize_conversation_graph
+from milestone_3.conversation_agents.orchestrator import (
+    OrchestratorConfig,
+    run_orchestrator_cli,
+)
+from milestone_3.retrieval_types import RetrievalMode
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Run Agent WALL-E conversation orchestrator.")
+    parser.add_argument("--contract-id", type=int, default=1, help="ContractNLI contract ID to analyze.")
+    parser.add_argument("--contract-file", default=None, help="Optional uploaded contract text file path.")
+    parser.add_argument("--retrieval-mode", choices=["vector", "graph"], default="vector")
+    parser.add_argument("--build-index", action="store_true", default=False)
+    parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--continue", dest="continue_thread", action="store_true", default=True)
+    parser.add_argument("--thread-id", default="nda-agent-thread")
+    parser.add_argument(
+        "--session-logs-dir",
+        default="artifacts/session_logs",
+        help="Directory where WALL-E writes MS3-compatible session logs.",
+    )
+    return parser
 
 
 if __name__ == "__main__":
-
-    # Load environment variables from .env file
     dotenv.load_dotenv()
 
-    # Get OpenRouter API key from environment variable
+    args = build_parser().parse_args()
+
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
         raise ValueError("Please set the OPENROUTER_API_KEY environment variable in your .env file.")
 
-    # Assign models to agents, these can be the same model or different ones
-    free_model = "google/gemma-4-31b-it:free"
     model_args = dict(
-        model=free_model,
-        openai_api_key=api_key,
-        openai_api_base="https://openrouter.ai/api/v1",
+        model="qwen2.5:3b",
+        # openai_api_key=api_key,
+        # openai_api_base="https://openrouter.ai/api/v1",
         temperature=0
     )
     models = {
-        "Polaris": ChatOpenAI(**model_args),
-        "Dumbledore": ChatOpenAI(**model_args),
-        "DREDD": ChatOpenAI(**model_args),
+        "Polaris": ChatOllama(**model_args),
+        "Dumbledore": ChatOllama(**model_args),
+        "DREDD": ChatOllama(**model_args),
     }
+    wall_e_model = ChatOllama(**model_args)
 
-    # Define the invokable conversation graph, currently has the agents, but none of them have tools, as per the graph submitted in MS2, subject to change
-    graph: StateGraph = initialize_conversation_graph(models)
+    graph = initialize_conversation_graph(models)
+    config = OrchestratorConfig(
+        contract_id=args.contract_id,
+        contract_file=args.contract_file,
+        retrieval_mode=RetrievalMode(args.retrieval_mode),
+        build_index=args.build_index,
+        top_k=args.top_k,
+        continue_thread=args.continue_thread,
+        thread_id=args.thread_id,
+        session_logs_dir=Path(args.session_logs_dir),
+    )
 
-    # conversation state going into the graph, everything is required to be set
-    ## Default values of:
-    ## - evaluator_retry_count is 0, as no evaluations have been done yet
-    ## - metaprompter_directive is empty, as Polaris has not provided any directive yet
-    ## - production_evaluation_loop is empty, as no production-evaluation iterations have happened yet
-    ## - exit is False, as we have not decided to exit yet
-    ## - last_produced_output is internal only, always set to ""
-
-    ## Values provided by orchestrator:
-    ## - conversation_history, complete conversation history currently maintained
-    ## - original_user_prompt, the original user prompt that caused this agent pipeline to trigger
-    ## - contract_info, stored contract info of the currently analyzed contract, which is provided by agent Holmes and stored by orchestrator
-    state = {
-        "conversation_history": [],
-        "original_user_prompt": "Summarize the obligations in this contract.",
-        "evaluator_retry_count": 0,
-        "metaprompter_directive": "",
-        "production_evaluation_loop": [],
-        "contract_info": {"section": "Obligations", "text": "The party must deliver goods within 30 days."},
-        "exit": False,
-        "last_produced_output": ""
-    }
-
-    # Run the graph with the initial state
-    final_state = graph.invoke(state)
-    print("Final conversation state:")
-    for k, v in final_state.items():
-        print(f"{k}: {v}\n")
+    run_orchestrator_cli(
+        config=config,
+        wall_e_model=wall_e_model,
+        polaris_model=models["Polaris"],
+        conversation_graph=graph,
+    )

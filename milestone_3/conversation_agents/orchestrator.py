@@ -141,6 +141,19 @@ class OrchestratorSession:
         self.last_agents_audit = empty_agents_audit(CONVERSATION_AGENT_IDS)
 
 
+def _is_contract_request(text: str) -> bool:
+    """Detect whether the user is asking for contract analysis."""
+    lowered = text.lower()
+    triggers = [
+        "analyze", "analysis", "review", "contract",
+        "pipeline", "clause", "nda", "classify",
+        "confidentiality", "liability", "risk",
+        "obligation", "term extraction", "summary",
+        "summarize", "examine", "inspect", "run",
+    ]
+    return any(trigger in lowered for trigger in triggers)
+
+
 def run_orchestrator_cli(
     *,
     config: OrchestratorConfig,
@@ -180,15 +193,19 @@ def run_orchestrator_cli(
         output_dir=config.session_logs_dir,
     )
 
+    tools = _build_tools(
+        session=session,
+        polaris_model=polaris_model,
+        conversation_graph=conversation_graph,
+        rag_pipeline=rag_pipeline,
+        logger=logger,
+    )
+    # Keep references to the raw tool callables for direct invocation.
+    tool_by_name = {t.name: t for t in tools}
+
     wall_e_agent = create_agent(
         model=wall_e_model,
-        tools=_build_tools(
-            session=session,
-            polaris_model=polaris_model,
-            conversation_graph=conversation_graph,
-            rag_pipeline=rag_pipeline,
-            logger=logger,
-        ),
+        tools=tools,
         system_prompt=WALL_E_SYSTEM_PROMPT,
         checkpointer=checkpointer,
     )
@@ -214,6 +231,46 @@ def run_orchestrator_cli(
             session.reset_turn_state()
             history_snapshot = list(session.conversation_history)
             started = time.perf_counter()
+
+            # ---- Intent-based routing ----
+            # If the user clearly wants contract analysis, call the RAG tool
+            # directly so we don't depend on the LLM making a tool call.
+            if _is_contract_request(user_input):
+                print("[INFO] Contract-analysis intent detected — invoking RAG pipeline directly.")
+                rag_tool = tool_by_name.get("run_rag_contract_analysis")
+                if rag_tool is not None:
+                    try:
+                        assistant_reply = rag_tool.invoke({"user_prompt": user_input})
+                    except Exception as exc:
+                        assistant_reply = f"[ERROR] RAG pipeline failed: {exc}"
+                else:
+                    assistant_reply = "[ERROR] run_rag_contract_analysis tool not found."
+                latency_ms = round((time.perf_counter() - started) * 1000, 2)
+
+                session.conversation_history.append({"role": "user", "content": user_input})
+                if assistant_reply:
+                    session.conversation_history.append({"role": "assistant", "content": assistant_reply})
+
+                logger.record_turn(
+                    user_prompt=user_input,
+                    structured_prompt=session.last_structured_prompt,
+                    agent_response={
+                        "content": assistant_reply,
+                        "tool_used": session.last_tool_used or "run_rag_contract_analysis",
+                        "latency_ms": latency_ms,
+                        "retry_count": session.last_retry_count,
+                    },
+                    history_snapshot=history_snapshot,
+                    agents_audit=session.last_agents_audit,
+                )
+                session.last_session_log_path = logger.write()
+
+                print(f"\n=== Agent WALL-E Response ===")
+                print(f"\n[USER]: {user_input}")
+                print(f"\n[AI]: {assistant_reply}")
+                continue
+
+            # ---- Default: let WALL-E LLM decide ----
             result = wall_e_agent.invoke(
                 {"messages": [{"role": "user", "content": user_input}]},
                 thread_config,
@@ -242,6 +299,7 @@ def run_orchestrator_cli(
             print_messages(result.get("messages", []), label="Agent WALL-E Response")
     finally:
         conn.close()
+
 
 
 def _build_tools(

@@ -1,5 +1,4 @@
 import json
-
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_core.tools import tool
@@ -81,29 +80,48 @@ def print_messages(messages: list, label: str = "") -> None:
 
 class AgentHolmes:
     def __init__(self, runtime_args, selected_tool):
-        self.model_name = "ollama:qwen2.5:3b"
-        self.tools = [selected_tool]
-        self.system_prompt = (
-            f"You are an NDA clause classification assistant working on contract ID {runtime_args.contract_id}. "
-            f"You have one tool: '{selected_tool.name}'. "
-            f"Call '{selected_tool.name}' ONLY when the user explicitly asks to review, analyze, classify, or run the NDA pipeline. "
-            "When you receive a tool result containing an 'augmented_prompt', classify every hypothesis listed "
-            "and output a JSON object with this exact structure:\n"
-            '{"nda-XX": {"choice": "<Entailment|Contradiction|Not Mentioned>", "spans": [<list of span indices>]}}\n'
-            "Base classification ONLY on the contract spans in the augmented_prompt. "
-            "For all other questions, answer conversationally."
+        self.runtime_args = runtime_args
+        self.selected_tool = selected_tool
+
+    def run_agent(self, user_input: str) -> dict:
+        """Directly invoke the RAG tool — no LLM routing needed.
+
+        By the time WALL-E delegates to Holmes the intent to analyze the
+        contract has already been established, so we skip the intermediate
+        LLM agent and call the pipeline tool immediately.
+        """
+        print(f"[Holmes] Running {self.selected_tool.name} for contract {self.runtime_args.contract_id} ...")
+        tool_output_raw = self.selected_tool.invoke({})
+        try:
+            tool_output = json.loads(tool_output_raw) if isinstance(tool_output_raw, str) else tool_output_raw
+        except (json.JSONDecodeError, TypeError):
+            tool_output = tool_output_raw
+
+        # Build a synthetic messages list so downstream code
+        # (_extract_tool_payloads / _latest_ai_content) still works.
+        from langchain_core.messages import AIMessage, ToolMessage
+
+        tool_call_id = "holmes_direct_call"
+        ai_msg = AIMessage(
+            content="",
+            tool_calls=[{
+                "id": tool_call_id,
+                "name": self.selected_tool.name,
+                "args": {},
+            }],
         )
-        self.agent = create_agent(
-            model=self.model_name,
-            tools=self.tools,
-            system_prompt=self.system_prompt)
-    
-    def run_agent(self, user_input: str) -> str:
-        result = self.agent.invoke({"messages": [{"role": "user", "content": user_input}]})
+        tool_msg = ToolMessage(
+            content=json.dumps(tool_output) if not isinstance(tool_output, str) else tool_output,
+            name=self.selected_tool.name,
+            tool_call_id=tool_call_id,
+        )
+        summary_msg = AIMessage(
+            content=f"Contract analysis complete for contract {self.runtime_args.contract_id}.",
+        )
 
-        print_messages(result["messages"], label="Agent Response")
-
-        return result
+        messages = [ai_msg, tool_msg, summary_msg]
+        print(f"[Holmes] Pipeline finished.")
+        return {"messages": messages}
     
 # def main():
 #     parser = build_parser()

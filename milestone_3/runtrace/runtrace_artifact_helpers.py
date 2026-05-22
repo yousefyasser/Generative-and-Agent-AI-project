@@ -67,7 +67,42 @@ CONTRACT_AGENT_IDS = (
     "agent_dredd",
 )
 
+# Contract analysis (run_rag_contract_analysis / rag_pipeline) uses only these agents.
+CONTRACT_ANALYSIS_AGENT_IDS = (
+    "agent_wall_e",
+    "rag_router",
+    "agent_holmes",
+)
+
+CONTRACT_ANALYSIS_WALL_E_TOOLS = frozenset(
+    {"run_rag_contract_analysis", "CONTRACT_ANALYSIS_PIPELINE"},
+)
+
 CONVERSATION_AGENT_IDS = CONTRACT_AGENT_IDS
+
+
+def filter_contract_analysis_agents_audit(
+    agents_audit: dict[str, dict[str, Any]] | None,
+) -> dict[str, dict[str, Any]]:
+    """Keep only RAG + Holmes audit entries (and WALL-E contract-analysis dispatches)."""
+    filtered = empty_agents_audit(CONTRACT_AGENT_IDS)
+    if not agents_audit:
+        return filtered
+
+    for agent_id in CONTRACT_ANALYSIS_AGENT_IDS:
+        incoming = AgentAudit.from_dict(agent_id, agents_audit.get(agent_id))
+        if agent_id == "agent_wall_e":
+            incoming = AgentAudit(
+                agent_id=agent_id,
+                tool_calls=[
+                    call
+                    for call in incoming.tool_calls
+                    if call.tool_name in CONTRACT_ANALYSIS_WALL_E_TOOLS
+                ],
+            )
+        if incoming.tool_call_count > 0:
+            filtered[agent_id] = incoming.to_dict()
+    return filtered
 
 
 def empty_agents_audit(agent_ids: tuple[str, ...] = CONTRACT_AGENT_IDS) -> dict[str, dict[str, Any]]:
@@ -108,8 +143,8 @@ def _merge_execution_logs(primary: dict[str, Any] | None, secondary: dict[str, A
         return primary
     merged = dict(primary)
     merged["agents_audit"] = merge_agents_audit(
-        secondary.get("agents_audit") or {},
-        primary.get("agents_audit"),
+        filter_contract_analysis_agents_audit(secondary.get("agents_audit")),
+        filter_contract_analysis_agents_audit(primary.get("agents_audit")),
         CONTRACT_AGENT_IDS,
     )
     if not merged.get("retrieval_context", {}).get("context_text"):
@@ -140,12 +175,6 @@ def write_ms3_contract_runtraces(  # noqa: C901
 
     for source_path in sorted(source_traces_dir.glob("contract_*_runtrace.json")):
         source_trace = load_json(source_path)
-        if source_trace.get("schema_version") == "2.0-ms2":
-            out_path = output_dir / source_path.name
-            write_json(out_path, source_trace)
-            written.append(str(out_path))
-            continue
-
         stem = source_path.stem.replace("_runtrace", "")
         execution_log = None
         if execution_logs_dir:

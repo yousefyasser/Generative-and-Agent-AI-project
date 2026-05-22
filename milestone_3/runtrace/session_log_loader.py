@@ -13,6 +13,7 @@ from typing import Any
 from milestone_3.runtrace.runtrace_artifact_helpers import (
     CONTRACT_AGENT_IDS,
     AgentAudit,
+    filter_contract_analysis_agents_audit,
     merge_agents_audit,
 )
 
@@ -75,7 +76,9 @@ def session_log_to_execution_log(session_log: dict[str, Any]) -> dict[str, Any]:
     contract = session_log.get("contract") or {}
     contract_id = contract.get("contract_id", "")
     retrieval_mode = session_log.get("retrieval_mode", "vector")
-    agents_audit = merge_session_turns_agents_audit(session_log)
+    agents_audit = filter_contract_analysis_agents_audit(
+        merge_session_turns_agents_audit(session_log),
+    )
 
     retrieval_context: dict[str, Any] = {
         "mode": retrieval_mode,

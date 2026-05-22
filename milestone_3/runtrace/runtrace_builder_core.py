@@ -13,8 +13,11 @@ from typing import Any
 
 from milestone_3.runtrace.runtrace_artifact_helpers import (
     CONTRACT_AGENT_IDS,
+    CONTRACT_ANALYSIS_AGENT_IDS,
     AgentAudit,
     ToolCallRecord,
+    empty_agents_audit,
+    filter_contract_analysis_agents_audit,
     merge_agents_audit,
 )
 from milestone_3.runtrace.runtrace_config import (
@@ -65,9 +68,9 @@ def _fill_missing_agent_tool_calls(
     agents_audit: dict[str, dict[str, Any]],
     synthesized_audit: dict[str, dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
-    """Keep real session/execution log calls; fill only agents that still have zero calls."""
+    """Keep real session/execution log calls; fill only RAG/Holmes (contract analysis path)."""
     filled = dict(agents_audit)
-    for agent_id in CONTRACT_AGENT_IDS:
+    for agent_id in CONTRACT_ANALYSIS_AGENT_IDS:
         current = filled.get(agent_id, {})
         if int(current.get("tool_call_count", 0)) == 0:
             filled[agent_id] = synthesized_audit.get(agent_id, current)
@@ -96,18 +99,10 @@ def _synthesize_agents_audit_from_source(
     """
     Build contract-level agents_audit when no execution log is supplied.
 
-    Each MAS agent gets at least one tool call aligned with playbook_ms2.yml roles.
-    Outputs are derived from the source trace (verdicts, label counts, metrics).
+    Contract analysis is RAG + Holmes only; Polaris/Dumbledore/DREDD stay empty.
     """
     contract_id = source_trace.get("contract", {}).get("contract_id", "unknown")
-    metrics = source_trace.get("metrics", {})
     verdict_summary = _summarize_verdicts_from_source(source_trace)
-    label_counts = metrics.get("label_counts", {})
-    dredd_retry_total = int(metrics.get("dredd_retry_total", 0))
-    structured_prompt = (
-        source_trace.get("conversation_turn", {}).get("structured_prompt")
-        or "Structured NLI review across 17 ContractNLI hypotheses."
-    )
     user_prompt = (
         source_trace.get("conversation_turn", {}).get("user_prompt")
         or "Perform NDA hypothesis review."
@@ -121,16 +116,6 @@ def _synthesize_agents_audit_from_source(
                     tool_name="CONTRACT_ANALYSIS_PIPELINE",
                     args={"contract_id": contract_id, "user_prompt": user_prompt},
                     output={"status": "delegated", "hypothesis_count": 17},
-                )
-            ],
-        ),
-        "agent_polaris": AgentAudit(
-            agent_id="agent_polaris",
-            tool_calls=[
-                ToolCallRecord(
-                    tool_name="refine_prompt",
-                    args={"contract_id": contract_id, "user_prompt": user_prompt},
-                    output={"structured_prompt": structured_prompt},
                 )
             ],
         ),
@@ -148,7 +133,7 @@ def _synthesize_agents_audit_from_source(
             agent_id="agent_holmes",
             tool_calls=[
                 ToolCallRecord(
-                    tool_name="identify_clause_relevance",
+                    tool_name="holmes_analyze_contract",
                     args={
                         "contract_id": contract_id,
                         "retrieval_mode": retrieval_mode,
@@ -161,43 +146,12 @@ def _synthesize_agents_audit_from_source(
                 )
             ],
         ),
-        "agent_dumbledore": AgentAudit(
-            agent_id="agent_dumbledore",
-            tool_calls=[
-                ToolCallRecord(
-                    tool_name="produce_hypothesis_verdicts",
-                    args={
-                        "contract_id": contract_id,
-                        "hypothesis_count": 17,
-                    },
-                    output={
-                        "label_counts": label_counts,
-                        "verdicts": verdict_summary,
-                    },
-                )
-            ],
-        ),
-        "agent_dredd": AgentAudit(
-            agent_id="agent_dredd",
-            tool_calls=[
-                ToolCallRecord(
-                    tool_name="evaluate_verdicts",
-                    args={"contract_id": contract_id, "hypothesis_count": 17},
-                    output={
-                        "action": "accept",
-                        "retry_count": dredd_retry_total,
-                        "validation_checks": [
-                            "evidence_grounded_in_contract",
-                            "quote_integrity",
-                            "schema_compliance",
-                            "playbook_alignment",
-                        ],
-                    },
-                )
-            ],
-        ),
     }
-    return {k: v.to_dict() for k, v in audit.items()}
+
+    result = empty_agents_audit(CONTRACT_AGENT_IDS)
+    for agent_id, payload in audit.items():
+        result[agent_id] = payload.to_dict()
+    return result
 
 
 def _default_retrieval_context(retrieval_mode: str, execution: dict[str, Any] | None) -> dict[str, Any]:
@@ -252,7 +206,7 @@ def _upgrade_hypothesis_steps(
 
     started_at = source_steps[0].get("started_at", _iso_now())
     ended_at = source_steps[-1].get("ended_at", started_at)
-    windows = _split_step_window(started_at, ended_at, 7)
+    windows = _split_step_window(started_at, ended_at, 5)
 
     nli_step = next((s for s in source_steps if s.get("step_type") == "nli_infer"), source_steps[0])
     playbook_step = next((s for s in source_steps if s.get("step_type") == "playbook_map"), source_steps[-1])
@@ -295,45 +249,26 @@ def _upgrade_hypothesis_steps(
         ),
         _step(
             "03",
-            "agent_polaris_metaprompt",
-            "agent_polaris",
-            2,
-            {"hypothesis_id": hypothesis_id},
-            {"structured": True},
-            agent_key="agent_polaris",
-        ),
-        _step(
-            "04",
             "agent_holmes_relevance",
             "agent_holmes",
-            3,
+            2,
             {"hypothesis_id": hypothesis_id},
             {"relevance_identified": True},
             agent_key="agent_holmes",
         ),
         _step(
-            "05",
-            "agent_dumbledore_verdict",
-            "agent_dumbledore",
-            4,
+            "04",
+            "nli_infer",
+            "integrated_model",
+            3,
             nli_step.get("inputs", {}),
             nli_step.get("outputs", {}),
-            agent_key="agent_dumbledore",
         ),
         _step(
-            "06",
-            "agent_dredd_evaluate",
-            "agent_dredd",
-            5,
-            {"hypothesis_id": hypothesis_id},
-            {"accepted": True, "retry_count": retry_count},
-            agent_key="agent_dredd",
-        ),
-        _step(
-            "07",
+            "05",
             "playbook_map",
             "playbook",
-            6,
+            4,
             playbook_step.get("inputs", {}),
             playbook_step.get("outputs", {}),
         ),
@@ -364,9 +299,12 @@ def build_contract_runtrace(
     mode = (execution_log or {}).get("retrieval_mode") or retrieval_mode
 
     synthesized_audit = _synthesize_agents_audit_from_source(trace, mode)
+    execution_audit = filter_contract_analysis_agents_audit(
+        (execution_log or {}).get("agents_audit"),
+    )
     agents_audit = merge_agents_audit(
         synthesized_audit,
-        (execution_log or {}).get("agents_audit"),
+        execution_audit,
         CONTRACT_AGENT_IDS,
     )
     agents_audit = _fill_missing_agent_tool_calls(agents_audit, synthesized_audit)

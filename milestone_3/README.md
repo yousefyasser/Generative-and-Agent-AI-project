@@ -89,7 +89,8 @@ Loads teammate session logs and maps them into execution-log shape for contract 
 - **`DEFAULT_SESSION_LOGS_DIR`**: `milestone_3/conversation_agents/artifacts/session_logs`
 - **`stem_to_contract_id` / `contract_id_to_stem`**: `contract_000` ↔ `contractnli_test_001`
 - **`execution_log_for_contract_stem`**: merge all sessions for one contract into one `agents_audit` payload
-- Real tool calls from logs (e.g. `run_metaprompter_agent`, `run_rag_contract_analysis`, `holmes_analyze_contract`) override synthesized placeholders; empty agents still get MS3 synthesis (`refine_prompt`, `identify_clause_relevance`, etc.)
+- Session logs are filtered to **contract analysis only**: `rag_router`, `agent_holmes`, and WALL-E `run_rag_contract_analysis` / `CONTRACT_ANALYSIS_PIPELINE` calls. Polaris/Dumbledore/DREDD conversation tools are not copied into contract `agents_audit`.
+- Synthesized placeholders (when no log) cover only RAG + Holmes; Polaris/Dumbledore/DREDD remain at `tool_call_count: 0`.
 
 ### `milestone_3/runtrace/runtrace_builder_core.py`
 
@@ -102,9 +103,9 @@ Core contract runtrace mapping (same role as MS1 `runtrace_builder_core.py`):
   - `retrieval_context` (vector/graph backend metadata)
   - `conversation_turn` (batch-mode placeholder or from execution log)
   - **`agents_audit`**: per-agent `tool_call_count` and `tool_calls[]` with `tool_name`, `args`, `output`
-  - Upgraded **`hypothesis_traces[].steps`**: MAS step types (`retrieve_context`, `agent_polaris_metaprompt`, `agent_holmes_relevance`, `agent_dumbledore_verdict`, `agent_dredd_evaluate`, etc.) with `tool_calls` on agent steps when audit data exists
+  - Upgraded **`hypothesis_traces[].steps`**: `retrieve_context` → `agent_holmes_relevance` → `nli_infer` → `playbook_map` (contract analysis = RAG + Holmes only)
   - Extended **`metrics`**: `retrieval_latency_ms`, `conversation_turns`, `dredd_retry_total`
-- If no execution log is provided, synthesizes minimal placeholder `agents_audit` (WALL-E dispatches pipeline, RAG router retrieves) so traces are still schema-complete until teammates supply real logs
+- If no execution log is provided, synthesizes RAG + Holmes placeholders only; Polaris/Dumbledore/DREDD stay at zero tool calls
 
 ### `milestone_3/runtrace/runtrace_builder_conversation.py`
 
@@ -186,7 +187,7 @@ python -m milestone_3.runtrace.generate_runtrace contract `
 | `--session-logs-dir` | `milestone_3/conversation_agents/artifacts/session_logs` | Teammate session logs; merged by `contract_id` into `agents_audit` |
 | `--retrieval-mode` | `vector` | `vector` or `graph` when log omits mode |
 
-Contracts with matching session logs (e.g. `contractnli_test_002` → `contract_001`) get real tool calls such as `run_metaprompter_agent` and `holmes_analyze_contract`. Contracts with no session still get synthesized `agents_audit` placeholders.
+Contracts with matching session logs (e.g. `contractnli_test_002` → `contract_001`) get real RAG/Holmes tool calls (`vector_rag` / `holmes_analyze_contract`, etc.). Polaris/Dumbledore/DREDD stay empty on the contract-analysis path. Contracts with no session still get synthesized RAG + Holmes placeholders only.
 
 **Outputs:**
 

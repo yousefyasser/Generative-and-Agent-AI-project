@@ -67,7 +67,42 @@ CONTRACT_AGENT_IDS = (
     "agent_dredd",
 )
 
+# Contract analysis (run_rag_contract_analysis / rag_pipeline) uses only these agents.
+CONTRACT_ANALYSIS_AGENT_IDS = (
+    "agent_wall_e",
+    "rag_router",
+    "agent_holmes",
+)
+
+CONTRACT_ANALYSIS_WALL_E_TOOLS = frozenset(
+    {"run_rag_contract_analysis", "CONTRACT_ANALYSIS_PIPELINE"},
+)
+
 CONVERSATION_AGENT_IDS = CONTRACT_AGENT_IDS
+
+
+def filter_contract_analysis_agents_audit(
+    agents_audit: dict[str, dict[str, Any]] | None,
+) -> dict[str, dict[str, Any]]:
+    """Keep only RAG + Holmes audit entries (and WALL-E contract-analysis dispatches)."""
+    filtered = empty_agents_audit(CONTRACT_AGENT_IDS)
+    if not agents_audit:
+        return filtered
+
+    for agent_id in CONTRACT_ANALYSIS_AGENT_IDS:
+        incoming = AgentAudit.from_dict(agent_id, agents_audit.get(agent_id))
+        if agent_id == "agent_wall_e":
+            incoming = AgentAudit(
+                agent_id=agent_id,
+                tool_calls=[
+                    call
+                    for call in incoming.tool_calls
+                    if call.tool_name in CONTRACT_ANALYSIS_WALL_E_TOOLS
+                ],
+            )
+        if incoming.tool_call_count > 0:
+            filtered[agent_id] = incoming.to_dict()
+    return filtered
 
 
 def empty_agents_audit(agent_ids: tuple[str, ...] = CONTRACT_AGENT_IDS) -> dict[str, dict[str, Any]]:
@@ -84,7 +119,10 @@ def merge_agents_audit(
         if agent_id in base:
             merged[agent_id] = AgentAudit.from_dict(agent_id, base[agent_id]).to_dict()
         if override and agent_id in override:
-            merged[agent_id] = AgentAudit.from_dict(agent_id, override[agent_id]).to_dict()
+            override_audit = AgentAudit.from_dict(agent_id, override[agent_id])
+            # Do not replace synthesized calls with an empty override from a partial log.
+            if override_audit.tool_call_count > 0:
+                merged[agent_id] = override_audit.to_dict()
     return merged
 
 
@@ -98,10 +136,27 @@ def write_json(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def _merge_execution_logs(primary: dict[str, Any] | None, secondary: dict[str, Any] | None) -> dict[str, Any] | None:
+    if primary is None:
+        return secondary
+    if secondary is None:
+        return primary
+    merged = dict(primary)
+    merged["agents_audit"] = merge_agents_audit(
+        filter_contract_analysis_agents_audit(secondary.get("agents_audit")),
+        filter_contract_analysis_agents_audit(primary.get("agents_audit")),
+        CONTRACT_AGENT_IDS,
+    )
+    if not merged.get("retrieval_context", {}).get("context_text"):
+        merged["retrieval_context"] = secondary.get("retrieval_context", merged.get("retrieval_context"))
+    return merged
+
+
 def write_ms3_contract_runtraces(  # noqa: C901
     source_traces_dir: Path,
     output_dir: Path,
     execution_logs_dir: Path | None = None,
+    session_logs_dir: Path | None = None,
     retrieval_mode: str = "vector",
 ) -> list[str]:
     """
@@ -109,24 +164,26 @@ def write_ms3_contract_runtraces(  # noqa: C901
     Does not regenerate Milestone 1 artifacts — reads source_traces_dir as input only.
     """
     from milestone_3.runtrace.runtrace_builder_core import build_contract_runtrace
+    from milestone_3.runtrace.session_log_loader import (
+        DEFAULT_SESSION_LOGS_DIR,
+        execution_log_for_contract_stem,
+    )
 
     output_dir.mkdir(parents=True, exist_ok=True)
     written: list[str] = []
+    session_dir = session_logs_dir or DEFAULT_SESSION_LOGS_DIR
 
     for source_path in sorted(source_traces_dir.glob("contract_*_runtrace.json")):
         source_trace = load_json(source_path)
-        if source_trace.get("schema_version") == "2.0-ms2":
-            out_path = output_dir / source_path.name
-            write_json(out_path, source_trace)
-            written.append(str(out_path))
-            continue
-
+        stem = source_path.stem.replace("_runtrace", "")
         execution_log = None
         if execution_logs_dir:
-            stem = source_path.stem.replace("_runtrace", "")
             exec_path = execution_logs_dir / f"{stem}.json"
             if exec_path.exists():
                 execution_log = load_json(exec_path)
+
+        session_execution = execution_log_for_contract_stem(stem, session_dir)
+        execution_log = _merge_execution_logs(session_execution, execution_log)
 
         ms3_trace = build_contract_runtrace(
             source_trace,
@@ -142,6 +199,22 @@ def write_ms3_contract_runtraces(  # noqa: C901
     traces = [load_json(Path(p)) for p in per_contract_paths]
     write_json(combined_path, traces)
     written.append(str(combined_path))
+    return written
+
+
+def write_all_conversation_runtraces_from_session_logs(
+    session_logs_dir: Path,
+    output_dir: Path,
+) -> list[str]:
+    """Convert every session_*.json under conversation_agents/artifacts/session_logs/."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    written: list[str] = []
+    for session_path in sorted(session_logs_dir.glob("session_*.json")):
+        payload = load_json(session_path)
+        session_id = payload.get("session_id", session_path.stem)
+        out_path = output_dir / f"{session_id}_runtrace.json"
+        write_conversation_runtrace_from_session_log(session_path, out_path)
+        written.append(str(out_path))
     return written
 
 

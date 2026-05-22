@@ -8,12 +8,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
+# Allow: python milestone_3/runtrace/generate_runtrace.py ...  (without -m)
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
 from milestone_3.runtrace.runtrace_artifact_helpers import (
+    write_all_conversation_runtraces_from_session_logs,
     write_conversation_runtrace_from_session_log,
     write_ms3_contract_runtraces,
 )
+from milestone_3.runtrace.session_log_loader import DEFAULT_SESSION_LOGS_DIR
 
 
 def _repo_root() -> Path:
@@ -46,6 +54,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Optional per-contract execution logs (agents_audit / tool_calls).",
     )
     contract_parser.add_argument(
+        "--session-logs-dir",
+        default=str(DEFAULT_SESSION_LOGS_DIR),
+        help="Conversation session logs from milestone_3/conversation_agents (used for agents_audit).",
+    )
+    contract_parser.add_argument(
         "--retrieval-mode",
         choices=["vector", "graph"],
         default="vector",
@@ -57,6 +70,19 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     conv_parser.add_argument("--session-log", required=True)
     conv_parser.add_argument("--output", default=None)
+
+    conv_all_parser = sub.add_parser(
+        "conversation-all",
+        help="Build conversation runtraces for every session log in a directory.",
+    )
+    conv_all_parser.add_argument(
+        "--session-logs-dir",
+        default=str(DEFAULT_SESSION_LOGS_DIR),
+    )
+    conv_all_parser.add_argument(
+        "--output-dir",
+        default="artifacts/runtraces_conversation",
+    )
 
     return parser
 
@@ -70,13 +96,21 @@ def main() -> None:
         output_dir = root / args.output_dir
         exec_dir = root / args.execution_logs_dir
         exec_path = exec_dir if exec_dir.exists() else None
+        session_dir = root / args.session_logs_dir
+        session_path = session_dir if session_dir.exists() else None
+
         written = write_ms3_contract_runtraces(
             source_traces_dir=source_dir,
             output_dir=output_dir,
             execution_logs_dir=exec_path,
+            session_logs_dir=session_path,
             retrieval_mode=args.retrieval_mode,
         )
         print(f"Wrote {len(written)} file(s) under {output_dir}")
+        if session_path:
+            print(f"Session logs used from: {session_path}")
+        else:
+            print(f"Warning: session logs dir not found: {session_dir}")
 
     elif args.command == "conversation":
         session_log_path = Path(args.session_log)
@@ -94,6 +128,12 @@ def main() -> None:
 
         out = write_conversation_runtrace_from_session_log(session_log_path, output_path)
         print(f"Conversation runtrace written to: {out}")
+
+    elif args.command == "conversation-all":
+        session_dir = root / args.session_logs_dir
+        output_dir = root / args.output_dir
+        written = write_all_conversation_runtraces_from_session_logs(session_dir, output_dir)
+        print(f"Wrote {len(written)} conversation runtrace(s) under {output_dir}")
 
 
 if __name__ == "__main__":

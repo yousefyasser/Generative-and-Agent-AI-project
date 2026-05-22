@@ -1,0 +1,150 @@
+{
+  "session_id": "session_20260522_151024",
+  "thread_id": "nda-agent-thread",
+  "started_at": "2026-05-22T15:10:24.845849+00:00",
+  "ended_at": "2026-05-22T15:11:19.770836+00:00",
+  "retrieval_mode": "vector",
+  "contract": {
+    "contract_id": "contractnli_test_002",
+    "source_type": null,
+    "hash_sha256": null
+  },
+  "turns": [
+    {
+      "turn_index": 0,
+      "thread_id": "nda-agent-thread",
+      "user_prompt": "what is the capital of egypt?",
+      "structured_prompt": "Dumbledore, please provide the answer to the question: What is the capital of Egypt?",
+      "agent_response": {
+        "content": "The capital of Egypt is Cairo.",
+        "tool_used": "run_metaprompter_agent",
+        "latency_ms": 4416.05,
+        "retry_count": 0
+      },
+      "history_snapshot": [
+        {
+          "role": "user",
+          "content": "what is the capital of egypt?"
+        },
+        {
+          "role": "user",
+          "content": "what is the capital of egypt?"
+        }
+      ],
+      "agents_audit": {
+        "agent_wall_e": {
+          "tool_call_count": 1,
+          "tool_calls": [
+            {
+              "tool_name": "run_metaprompter_agent",
+              "args": {
+                "user_prompt": "What is the capital of Egypt?"
+              },
+              "output": {
+                "directive": "Dumbledore, please provide the answer to the question: What is the capital of Egypt?"
+              }
+            }
+          ]
+        },
+        "agent_polaris": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "rag_router": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_holmes": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dumbledore": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dredd": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        }
+      }
+    },
+    {
+      "turn_index": 1,
+      "thread_id": "nda-agent-thread",
+      "user_prompt": "i want to analyze the contract given.",
+      "structured_prompt": "Dumbledore, please analyze the provided contract document, identifying key terms, potential risks, compliance issues, and any legal implications. Ensure to summarize your findings in a clear report.",
+      "agent_response": {
+        "content": "To proceed with analyzing the contract, please provide the actual text of the document or at least a relevant section for detailed examination. This will allow me to identify key terms, potential risks, compliance issues, and legal implications accurately. Once you have this information, I can prepare a comprehensive report summarizing my findings.",
+        "tool_used": "run_rag_contract_analysis",
+        "latency_ms": 20898.0,
+        "retry_count": 4
+      },
+      "history_snapshot": [
+        {
+          "role": "user",
+          "content": "what is the capital of egypt?"
+        },
+        {
+          "role": "user",
+          "content": "what is the capital of egypt?"
+        },
+        {
+          "role": "user",
+          "content": "what is the capital of egypt?"
+        },
+        {
+          "role": "assistant",
+          "content": "The capital of Egypt is Cairo."
+        }
+      ],
+      "agents_audit": {
+        "agent_wall_e": {
+          "tool_call_count": 1,
+          "tool_calls": [
+            {
+              "tool_name": "run_rag_contract_analysis",
+              "args": {
+                "user_prompt": "I want to analyze the contract given."
+              },
+              "output": {
+                "status": "completed",
+                "contract_id": "contractnli_test_002"
+              }
+            }
+          ]
+        },
+        "agent_polaris": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "rag_router": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_holmes": {
+          "tool_call_count": 1,
+          "tool_calls": [
+            {
+              "tool_name": "holmes_analyze_contract",
+              "args": {
+                "contract_id": "contractnli_test_002",
+                "user_prompt": "I want to analyze the contract given."
+              },
+              "output": {
+                "response": "Could you please provide me with the text of the contract or the specific section for analysis? With the actual document, I can proceed with analyzing it for NDA clauses."
+              }
+            }
+          ]
+        },
+        "agent_dumbledore": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dredd": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        }
+      }
+    }
+  ]
+}

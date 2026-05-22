@@ -348,12 +348,12 @@ def _build_tools(
             "exit": False,
             "last_produced_output": "",
         }
-        final_state = run_conversation_graph(conversation_graph, initial_state)
-        final_output = final_state.get("last_produced_output", "")
+        # final_state = run_conversation_graph(conversation_graph, initial_state)
+        # final_output = final_state.get("last_produced_output", "")
 
-        session.last_structured_prompt = final_state.get("metaprompter_directive") or analysis.structured_prompt
-        session.last_tool_used = "run_rag_contract_analysis"
-        session.last_retry_count = int(final_state.get("evaluator_retry_count", 0))
+        # session.last_structured_prompt = final_state.get("metaprompter_directive") or analysis.structured_prompt
+        # session.last_tool_used = "run_rag_contract_analysis"
+        # session.last_retry_count = int(final_state.get("evaluator_retry_count", 0))
         session.last_agents_audit = _combine_audits(
             _wall_e_tool_audit(
                 "run_rag_contract_analysis",
@@ -362,7 +362,8 @@ def _build_tools(
             ),
             analysis.agents_audit,
         )
-        return final_output
+
+        return analysis.holmes_response
 
     return [run_conversation_graph, run_rag_contract_analysis]
 

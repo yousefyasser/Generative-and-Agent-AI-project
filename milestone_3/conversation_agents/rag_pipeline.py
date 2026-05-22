@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from milestone_3.analysis_agent.agent_holmes import AgentHolmes, make_tools
 from milestone_3.retrieval_types import RetrievalMode
 from milestone_3.runtime import RuntimeArgs
+from milestone_3.runtrace.runtrace_builder import build_contract_runtrace, write_json
 
 
 @dataclass
@@ -82,6 +84,72 @@ class ContractAnalysisPipeline:
                 ],
             },
         }
+
+         # --- Runtrace generation ---
+        # Compose a structurally valid source_trace for build_contract_runtrace
+        # Fill in all required fields, including hypothesis_traces and run params
+        contract_id = contract_info["contract_id"]
+
+
+
+        # --- Playbook integration ---
+        # Import playbook logic
+        from milestone_3.runtrace import play_book
+
+        # Dummy predictions for demonstration (replace with real predictions from your pipeline)
+        # Here, we assume all hypotheses are ENTAILED with empty evidence for demo purposes
+        predictions = [
+            {"hypothesis_id": f"H{str(i+1).zfill(2)}", "predicted_label": "ENTAILED", "supporting_evidence": []}
+            for i in range(17)
+        ]
+
+        # Call playbook.apply for each hypothesis
+        playbook_outputs = [play_book.apply(pred) for pred in predictions]
+
+        # Compose static steps for each hypothesis, with playbook step populated
+        hypothesis_traces = []
+        for i in range(17):
+            hyp_id = f"H{str(i+1).zfill(2)}"
+            steps = [
+                {
+                    "step_id": f"{hyp_id}_01",
+                    "step_type": "playbook_map",
+                    "producer": {"component": "playbook"},
+                    "started_at": playbook_outputs[i]["start_time"],
+                    "ended_at": playbook_outputs[i]["end_time"],
+                    "inputs": {"hypothesis_id": hyp_id, "predicted_label": playbook_outputs[i]["label"]},
+                    "outputs": playbook_outputs[i],
+                }
+            ]
+            hypothesis_traces.append({"hypothesis_id": hyp_id, "steps": steps})
+
+        source_trace = {
+            "contract": contract_info,
+            "run": {
+                "user_prompt": user_prompt,
+                "structured_prompt": structured_prompt,
+                "holmes_response": holmes_response,
+            },
+            "agents_audit": agents_audit,
+            "hypothesis_traces": hypothesis_traces,
+        }
+
+        # Build the runtrace
+        runtrace = build_contract_runtrace(source_trace)
+
+        # Write the runtrace to file
+        output_dir = Path("artifacts/runtraces_ms3")
+        output_dir.mkdir(parents=True, exist_ok=True)
+        runtrace_path = output_dir / f"{contract_id}_runtrace.json"
+        write_json(runtrace_path, runtrace)
+        print(f"[INFO] Runtrace written to: {runtrace_path}")
+
+        return ContractAnalysisResult(
+            contract_info=contract_info,
+            agents_audit=agents_audit,
+            structured_prompt=structured_prompt,
+            holmes_response=holmes_response,
+        )
 
         return ContractAnalysisResult(
             contract_info=contract_info,

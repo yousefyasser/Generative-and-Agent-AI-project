@@ -1,0 +1,75 @@
+{
+  "session_id": "session_20260522_200932",
+  "thread_id": "nda-agent-thread",
+  "started_at": "2026-05-22T20:09:32.931164+00:00",
+  "ended_at": "2026-05-22T20:09:41.247825+00:00",
+  "retrieval_mode": "vector",
+  "contract": {
+    "contract_id": "contractnli_test_001",
+    "source_type": null,
+    "hash_sha256": null
+  },
+  "turns": [
+    {
+      "turn_index": 0,
+      "thread_id": "nda-agent-thread",
+      "user_prompt": "i want to analyze the contract.",
+      "structured_prompt": "",
+      "agent_response": {
+        "content": "Sure, I can help you analyze the contract. Could you please provide me with a snippet of the contract or direct me to where I can find it? This will allow me to begin my analysis and classification task.\n\nIf your contract is part of a larger document like a PDF, we could also consider using OCR (Optical Character Recognition) functionality if available, though I don't see any tools for that in our current list. Please inform me how you want to proceed or share the relevant portion of the text.",
+        "tool_used": "none",
+        "latency_ms": 5122.26,
+        "retry_count": 0
+      },
+      "history_snapshot": [],
+      "agents_audit": {
+        "agent_wall_e": {
+          "tool_call_count": 1,
+          "tool_calls": [
+            {
+              "tool_name": "run_rag_contract_analysis",
+              "args": {
+                "user_prompt": "i want to analyze the contract."
+              },
+              "output": {
+                "status": "completed",
+                "contract_id": "contractnli_test_001"
+              }
+            }
+          ]
+        },
+        "agent_polaris": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "rag_router": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_holmes": {
+          "tool_call_count": 1,
+          "tool_calls": [
+            {
+              "tool_name": "holmes_analyze_contract",
+              "args": {
+                "contract_id": "contractnli_test_001",
+                "user_prompt": "i want to analyze the contract."
+              },
+              "output": {
+                "response": "Sure, I can help you analyze the contract. Could you please provide me with a snippet of the contract or direct me to where I can find it? This will allow me to begin my analysis and classification task.\n\nIf your contract is part of a larger document like a PDF, we could also consider using OCR (Optical Character Recognition) functionality if available, though I don't see any tools for that in our current list. Please inform me how you want to proceed or share the relevant portion of the text."
+              }
+            }
+          ]
+        },
+        "agent_dumbledore": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        },
+        "agent_dredd": {
+          "tool_call_count": 0,
+          "tool_calls": []
+        }
+      }
+    }
+  ]
+}

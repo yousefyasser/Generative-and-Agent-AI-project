@@ -1,6 +1,8 @@
 import json
+import uuid
 from dotenv import load_dotenv
 from langchain.agents import create_agent
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import tool
 
 from milestone_3.pipeline_runner import NDAPipelineRunner
@@ -42,86 +44,57 @@ def make_tools(runtime_args: RuntimeArgs):
 
     return graph_rag, vector_rag
 
-
-def print_messages(messages: list, label: str = "") -> None:
-    if label:
-        print(f"\n=== {label} ===")
-    last_human_idx = None
-    for idx in range(len(messages) - 1, -1, -1):
-        if getattr(messages[idx], "type", None) == "human":
-            last_human_idx = idx
-            break
-
-    if last_human_idx is None:
-        return
-
-    last_human = messages[last_human_idx]
-    print(f"\n[USER]: {last_human.content}")
-
-    for m in messages[last_human_idx + 1:]:
-        m_type = getattr(m, "type", None)
-
-        if m_type == "ai":
-            tool_calls = getattr(m, "tool_calls", None) or []
-            for tc in tool_calls:
-                tool_name = tc.get("name", "unknown_tool")
-                tool_args = tc.get("args", {})
-                print(f"\n[TOOL CALL]: {tool_name}")
-                print(f"[TOOL ARGS]: {json.dumps(tool_args, ensure_ascii=False)}")
-
-            if getattr(m, "content", None):
-                print(f"\n[AI]: {m.content}")
-
-        elif m_type == "tool":
-            tool_name = getattr(m, "name", None) or "tool"
-            print(f"\n[TOOL OUTPUT - {tool_name}]:")
-            print(str(getattr(m, "content", "")))
-
-
 class AgentHolmes:
-    def __init__(self, runtime_args, selected_tool):
+    def __init__(self, runtime_args: RuntimeArgs, selected_tool):
         self.runtime_args = runtime_args
         self.selected_tool = selected_tool
+        self.agent = create_agent(
+            model="ollama:qwen2.5:3b",
+            tools=[self.selected_tool],
+            system_prompt=(
+                f"You are an NDA clause classification assistant working on contract ID {self.runtime_args.contract_id}. "
+                f"You have one tool: '{self.selected_tool.name}'. "
+                f"Call '{self.selected_tool.name}' ONLY when the user explicitly asks to review, analyze, classify, or run the NDA pipeline. "
+                "When you receive a tool result containing an 'augmented_prompt', classify every hypothesis listed "
+                "and output a JSON object with this exact structure:\n"
+                '{"nda-XX": {"choice": "<Entailment|Contradiction|Not Mentioned>", "spans": [<list of span indices>]}}\n'
+                "Base classification ONLY on the contract spans in the augmented_prompt. "
+                "For all other questions, answer conversationally."
+            ),
+        )
 
     def run_agent(self, user_input: str) -> dict:
-        """Directly invoke the RAG tool — no LLM routing needed.
-
-        By the time WALL-E delegates to Holmes the intent to analyze the
-        contract has already been established, so we skip the intermediate
-        LLM agent and call the pipeline tool immediately.
-        """
         print(f"[Holmes] Running {self.selected_tool.name} for contract {self.runtime_args.contract_id} ...")
-        tool_output_raw = self.selected_tool.invoke({})
-        try:
-            tool_output = json.loads(tool_output_raw) if isinstance(tool_output_raw, str) else tool_output_raw
-        except (json.JSONDecodeError, TypeError):
-            tool_output = tool_output_raw
 
-        # Build a synthetic messages list so downstream code
-        # (_extract_tool_payloads / _latest_ai_content) still works.
-        from langchain_core.messages import AIMessage, ToolMessage
+        # Directly invoke the RAG tool so the contract data is always retrieved,
+        # bypassing the small model's unreliable tool-calling decision.
+        tool_result = self.selected_tool.invoke({})
+        tool_call_id = str(uuid.uuid4())
 
-        tool_call_id = "holmes_direct_call"
-        ai_msg = AIMessage(
-            content="",
-            tool_calls=[{
-                "id": tool_call_id,
-                "name": self.selected_tool.name,
-                "args": {},
-            }],
-        )
-        tool_msg = ToolMessage(
-            content=json.dumps(tool_output) if not isinstance(tool_output, str) else tool_output,
-            name=self.selected_tool.name,
-            tool_call_id=tool_call_id,
-        )
-        summary_msg = AIMessage(
-            content=f"Contract analysis complete for contract {self.runtime_args.contract_id}.",
-        )
+        # Construct messages that mirror a completed tool call so the LLM
+        # receives the contract data and generates the analysis response.
+        messages = [
+            HumanMessage(content=user_input),
+            AIMessage(
+                content="",
+                tool_calls=[{
+                    "id": tool_call_id,
+                    "name": self.selected_tool.name,
+                    "args": {},
+                    "type": "tool_call",
+                }],
+            ),
+            ToolMessage(
+                content=tool_result,
+                tool_call_id=tool_call_id,
+                name=self.selected_tool.name,
+            ),
+        ]
 
-        messages = [ai_msg, tool_msg, summary_msg]
+        result = self.agent.invoke({"messages": messages})
+
         print(f"[Holmes] Pipeline finished.")
-        return {"messages": messages}
+        return result
     
 # def main():
 #     parser = build_parser()

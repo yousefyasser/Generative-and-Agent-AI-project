@@ -288,18 +288,44 @@ def _build_tools(
     logger: ConversationSessionLogger,
 ):
     @tool(description="Run Agent Polaris for non-contract conversation, prompt clarification, or prompt refinement.")
-    def run_metaprompter_agent(user_prompt: str) -> str:
-        directive = run_polaris(polaris_model, user_prompt)
-        session.last_structured_prompt = directive
-        session.last_tool_used = "run_metaprompter_agent"
+    def run_conversation_graph(user_prompt: str) -> str:
+        # directive = run_polaris(polaris_model, user_prompt)
+        # session.last_structured_prompt = directive
+        # session.last_tool_used = "run_metaprompter_agent"
+        # session.last_agents_audit = _combine_audits(
+        #     _wall_e_tool_audit(
+        #         "run_metaprompter_agent",
+        #         {"user_prompt": user_prompt},
+        #         {"directive": directive},
+        #     )
+        # )
+        # return directive
+
+        result = conversation_graph.invoke({
+            "conversation_history": session.conversation_history,
+            "original_user_prompt": user_prompt,
+            "evaluator_retry_count": 0,
+            "metaprompter_directive": "",
+            "production_evaluation_loop": [],
+            "contract_info": session.contract_info,
+            "exit": False,
+            "last_produced_output": "",
+        })
+        response = result["last_produced_output"]
+        session.last_structured_prompt = response
+        session.last_tool_used = "run_conversation_graph"
+        # DOUBLE CHECK
         session.last_agents_audit = _combine_audits(
             _wall_e_tool_audit(
-                "run_metaprompter_agent",
+                "run_conversation_graph",
                 {"user_prompt": user_prompt},
-                {"directive": directive},
-            )
+                {"response": response},
+            ),
+            {agent_id: {"tool_call_count": len(result.get("production_evaluation_loop", [])), "tool_calls": result.get("production_evaluation_loop", [])} for agent_id in CONVERSATION_AGENT_IDS},
         )
-        return directive
+
+        return response
+
 
     @tool(description="Analyze the contract using the RAG pipeline and return the analysis result.")
     def run_rag_contract_analysis(user_prompt: str) -> str:
@@ -338,7 +364,7 @@ def _build_tools(
         )
         return final_output
 
-    return [run_metaprompter_agent, run_rag_contract_analysis]
+    return [run_conversation_graph, run_rag_contract_analysis]
 
 
 def print_messages(messages: list, label: str = "") -> None:

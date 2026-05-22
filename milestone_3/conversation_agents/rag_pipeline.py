@@ -44,6 +44,7 @@ class ContractAnalysisPipeline:
 
         agent_holmes = self._get_agent_holmes(user_prompt)
         holmes_result = agent_holmes.run_agent(user_prompt)
+        print("[DEBUG] Agent Holmes raw result:", holmes_result)
         messages = holmes_result.get("messages", []) if isinstance(holmes_result, dict) else []
 
         holmes_response = _latest_ai_content(messages)

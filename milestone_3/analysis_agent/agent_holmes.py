@@ -78,6 +78,7 @@ def print_messages(messages: list, label: str = "") -> None:
             print(f"\n[TOOL OUTPUT - {tool_name}]:")
             print(str(getattr(m, "content", "")))
 
+
 class AgentHolmes:
     def __init__(self, runtime_args, selected_tool):
         self.model_name = "ollama:qwen2.5:3b"

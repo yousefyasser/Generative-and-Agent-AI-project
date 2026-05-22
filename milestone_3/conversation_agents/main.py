@@ -13,6 +13,7 @@ from pathlib import Path
 
 import dotenv
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
 from milestone_3.conversation_agents.agents import initialize_conversation_graph
 from milestone_3.conversation_agents.orchestrator import (
@@ -48,17 +49,17 @@ if __name__ == "__main__":
         raise ValueError("Please set the OPENROUTER_API_KEY environment variable in your .env file.")
 
     model_args = dict(
-        model="ollama:qwen2.5:3b",
-        openai_api_key=api_key,
-        openai_api_base="https://openrouter.ai/api/v1",
+        model="qwen2.5:3b",
+        # openai_api_key=api_key,
+        # openai_api_base="https://openrouter.ai/api/v1",
         temperature=0
     )
     models = {
-        "Polaris": ChatOpenAI(**model_args),
-        "Dumbledore": ChatOpenAI(**model_args),
-        "DREDD": ChatOpenAI(**model_args),
+        "Polaris": ChatOllama(**model_args),
+        "Dumbledore": ChatOllama(**model_args),
+        "DREDD": ChatOllama(**model_args),
     }
-    wall_e_model = ChatOpenAI(**model_args)
+    wall_e_model = ChatOllama(**model_args)
 
     graph = initialize_conversation_graph(models)
     config = OrchestratorConfig(

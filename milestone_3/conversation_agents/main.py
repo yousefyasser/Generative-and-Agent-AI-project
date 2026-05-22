@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 
 import dotenv
-# from langchain_openai import ChatOpenAI
+from langchain_openai import ChatOpenAI
 from langchain_ollama import ChatOllama
 
 from milestone_3.conversation_agents.agents import initialize_conversation_graph
@@ -54,12 +54,20 @@ if __name__ == "__main__":
         # openai_api_base="https://openrouter.ai/api/v1",
         temperature=0
     )
+    
+    wall_e_model = ChatOllama(**model_args)
+
+    model_args_conversation = dict(
+        model="google/gemma-4-31b-it:free",
+        openai_api_key=api_key,
+        openai_api_base="https://openrouter.ai/api/v1",
+        temperature=0
+    )
     models = {
         "Polaris": ChatOllama(**model_args),
         "Dumbledore": ChatOllama(**model_args),
         "DREDD": ChatOllama(**model_args),
     }
-    wall_e_model = ChatOllama(**model_args)
 
     graph = initialize_conversation_graph(models)
     config = OrchestratorConfig(

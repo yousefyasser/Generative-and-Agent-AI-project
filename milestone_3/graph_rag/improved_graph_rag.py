@@ -37,8 +37,7 @@ OLLAMA_EMBED_MODEL = "nomic-embed-text-v2-moe:latest"   # or any model you have 
 ST_EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
 
 # Path to your dataset JSON file
-DATASET_PATH = "../../../contract-nli/train.json"  # <-- replace with your actual file path
-
+DATASET_PATH = "milestone_3/conversation_agents/contract-nli/train.json"
 
 # -------------------------------------------------------------------
 # 2. Neo4j Connection

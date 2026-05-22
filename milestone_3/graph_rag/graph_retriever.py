@@ -12,9 +12,9 @@ import sys
 # -------------------------------------------------------------------
 # CONFIGURATION (update these)
 # -------------------------------------------------------------------
-NEO4J_URI = "bolt://localhost:7687"
+NEO4J_URI = "neo4j://127.0.0.1:7687"       # Change if needed
 NEO4J_USER = "neo4j"
-NEO4J_PASSWORD = "pasword"        # <- your password
+NEO4J_PASSWORD = "123456789"
 EMBEDDING_MODE = "sentence-transformers"   # or "ollama"
 ST_EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
 OLLAMA_BASE_URL = "http://localhost:11434"

@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from datetime import datetime
 
+from neo4j import GraphDatabase
+
 from data_loader import (
     build_compiled_hypothesis,
     build_nda_annotation_prompt,
@@ -10,6 +12,7 @@ from data_loader import (
     build_retrieval_chunks,
     load_data,
 )
+from milestone_3.graph_rag.graph_retriever import find_similar_contracts_via_spans
 from milestone_3.prompt_builder import build_augmented_prompt
 from milestone_3.retrieval_service import RetrievalService
 from milestone_3.retrieval_types import RetrievalChunk
@@ -98,8 +101,19 @@ class NDAPipelineRunner:
             user_prompt=self.runtime.user_prompt,
             span_retrieval_context=span_retrieval_context,
         )
+        NEO4J_URI = "neo4j://127.0.0.1:7687"  # Change if needed
+        NEO4J_USER = "neo4j"
+        NEO4J_PASSWORD = "123456789"
 
-        return {"augmented_prompt": augmented_user_prompt, "all_clauses": list(compiled_hypotheses.keys())}
+        driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
+        similar = find_similar_contracts_via_spans(driver, text, top_k=1)
+        driver.close()
+
+        return {
+            "augmented_prompt": augmented_user_prompt,
+            "all_clauses": list(compiled_hypotheses.keys()),
+            "similar_contracts": similar,
+        }
 
 #             start_time = datetime.now()
 #             result = run_inference(model, tokenizer, prompts["system"], augmented_user_prompt)

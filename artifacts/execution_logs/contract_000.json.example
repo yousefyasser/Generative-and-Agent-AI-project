@@ -1,0 +1,58 @@
+{
+  "retrieval_mode": "vector",
+  "retrieval_latency_ms": 120.5,
+  "conversation_turns": 1,
+  "dredd_retry_total": 0,
+  "retrieval_context": {
+    "mode": "vector",
+    "backend": {
+      "index_name": "contractnli-rag",
+      "namespace": "contractnli-train"
+    },
+    "retrieval_split": "train",
+    "top_k": 5,
+    "span_summaries": [],
+    "context_text": "External retrieval guidance by contract span (vector):",
+    "diagnostics": {
+      "query_count": 42,
+      "avg_latency_ms": 2.8
+    }
+  },
+  "agents_audit": {
+    "agent_wall_e": {
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "tool_name": "CONTRACT_ANALYSIS_PIPELINE",
+          "args": {
+            "user_prompt": "Perform NDA hypothesis review.",
+            "contract_id": "contractnli_test_001"
+          },
+          "output": {
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "rag_router": {
+      "tool_call_count": 1,
+      "tool_calls": [
+        {
+          "tool_name": "vector_retrieve",
+          "args": {
+            "top_k": 5
+          },
+          "output": {
+            "hit_count": 5
+          }
+        }
+      ]
+    }
+  },
+  "per_hypothesis": {
+    "H01": {
+      "retry_count": 0,
+      "holmes_re_invoked": false
+    }
+  }
+}

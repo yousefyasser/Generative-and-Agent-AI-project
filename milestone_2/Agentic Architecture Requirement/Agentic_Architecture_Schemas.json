@@ -1,0 +1,218 @@
+{
+    "AGENT_WALL-E": {
+        "role": "User Agent ",
+        "description": "Responsible for the communication with the user, accessing conversation history and related tasks, as well as tasks that do not require the use of a contract document. Additionally takes the decision of whether to use underlying tools or, similar to an orchestrator in some ways but doesn't hold the responsibility of overseeing the entire process",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "user_prompt": {"type": "string"},
+                "contract_text": {"type": "string"}
+            },  
+            "required": ["user_prompt"]
+        },
+        "output_schema": {
+            "type": "object",
+            "properties": {
+                "response": {"type": "string"}
+            },
+            "required": ["response"],
+            "additionalProperties": false
+        },
+        "tool_calls": {
+            "CONTRACT_ANALYSIS_PIPELINE": {
+                "input": {
+                    "user_prompt": {"type": "string"},
+                    "contract_text": {"type": "string"}
+                }
+            }
+        }
+    },
+
+    "CONTRACT_ANALYSIS_PIPELINE": {
+        "description": "Analyzed contract and fulfills user request based on the analysis and user prompt",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "user_prompt": {"type": "string"},
+                "contract_text": {"type": "string"}
+            },
+            "required": ["user_prompt", "contract_text"],
+            "additionalProperties": false
+        },
+        "components": ["AGENT_POLARIS", "RAG_ROUTER", "AGENT_HOLMES", "AGENT_DUMBLEDORE", "AGENT_DREDD"],
+        "output_schema": {
+            "type": "object",
+            "properties": {
+                "response": {"type": "string"}
+            },
+            "required": ["response"],
+            "additionalProperties": false
+        }
+    },
+
+    "RAG_ROUTER": {
+        "description": "Responsible for retrieving relevant information from the contract text based on the user prompt and routing it to the appropriate agents for analysis.",
+        "role": "Information Retrieval Agent",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "contract_text": {"type": "string"}
+            },
+            "required": ["contract_text"],
+            "additionalProperties": false
+        },
+        "output_schema": {
+            "type": "object",
+            "properties": {
+                "relevant_contract_spans": {
+                    "type": "array", 
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "rule_id": {"type": "string"},
+                            "entailment_score": {"type": "number"},
+                            "contradiction_score": {"type": "number"},
+                            "not_mentioned_score": {"type": "number"}
+                        }
+                    }
+                }
+            },
+            "required": ["relevant_contract_spans"],
+            "additionalProperties": false
+        }
+    },
+
+    "AGENT_POLARIS": {
+        "description": "Metaprompting agent responsible for optimizing the user prompt and making it more usable for the verdict model with the contract analysis data.",
+        "role": "Metaprompting Agent",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "user_prompt": {"type": "string"},
+                "system_prompt": {"type": "string"},
+                "analyzer_instructions": {"type": "string"}
+            },
+            "required": ["user_prompt", "system_prompt", "analyzer_instructions"],
+            "additionalProperties": false
+        },
+        "output_schema": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "contract_span": {"type": "string"},
+                    "entailed_score": {"type": "number"},
+                    "contradicted_score": {"type": "number"}
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+
+    "AGENT_HOLMES": {
+        "description": "Responsible for extracting the Entailment and contradiction of clauses in the system's rulebook.",
+        "role": "Contract Analysis Agent",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "contract_object": {
+                    "type": "object",
+                    "properties": {
+                        "contract_spans": {"type": "array", "items": {"type": "string"}},
+                        "system_prompt": {"type": "string"},
+                        "relevant_clause-span_relations": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "contract_span": {"type": "string"},
+                                    "entailed_score": {"type": "number"},
+                                    "contradicted_score": {"type": "number"},
+                                    "not_mentioned_score": {"type": "number"}
+
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    },
+                    "required": ["contract_spans", "system_prompt"],
+                    "additionalProperties": false
+                },
+                "instructions": {"type": "string"}
+            },
+            "required": ["contract_object", "instructions"],
+            "additionalProperties": false
+        },
+        "output_schema": {
+            "type": "object",
+            "properties": {
+                "annotations": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                            "choice": {"type": "string", "enum": ["ENTAILED", "CONTRADICTED", "NOT_MENTIONED"]},
+                            "spans": {"type": "array", "items": {"type": "integer"}},
+                            "start_time": {"type": "string", "format": "date-time"},
+                            "end_time": {"type": "string", "format": "date-time"},
+                            "relevance_score": {"type": "number", "minimum": 0, "maximum": 1}
+                        },
+                        "required": ["choice", "spans", "start_time", "end_time", "relevance_score"],
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "required": ["annotations"],
+            "additionalProperties": false
+        }
+    },
+
+    "AGENT_DUMBLEDORE": {
+        "description": "Uses optimized prompt from Polaris and the analysis from Holmes to generate a response to the user query.",
+        "role": "Response Generation Agent",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "optimized_prompt": {"type": "string"},
+                "holmes_analysis": {"type": "string"}
+            },
+            "required": ["optimized_prompt", "holmes_analysis"],
+            "additionalProperties": false
+        },
+        "output_schema": {
+            "type": "object",
+            "properties": {
+                "response": {"type": "string"}
+            },
+            "required": ["response"],
+            "additionalProperties": false
+        }
+    },
+
+    "AGENT_DREDD": {
+        "description": "Responsible for the final evaluation of the response generated by Dumbledore, ensuring that it is accurate and complete based on the user query and contract analysis.",
+        "role": "Evaluation Agent",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "candidate_response": {"type": "string"},
+                "user_prompt": {"type": "string"}
+            },
+            "required": ["candidate_response", "user_prompt"],
+            "additionalProperties": false
+        },
+        "output_schema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": ["accept", "reject", "revise_analysis"]
+                },
+                "reasons": {"type": "array", "items": {"type": "string"}},
+                "feedback": {"type": "string"}
+            },
+            "required": ["action", "reasons", "feedback"],
+            "additionalProperties": false
+        }
+    }
+}

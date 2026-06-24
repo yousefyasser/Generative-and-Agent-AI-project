@@ -31,6 +31,57 @@ def load_data(data_dir=DATA_DIR):
     return dataset_documents, train_json
 
 
+def _build_doc_chunks(doc, split_name: str, skip_unlabeled: bool) -> list[dict]:
+    contract_id = f"{split_name}_{doc['id']}"
+    text = doc["text"]
+    labels = doc.get("annotation_sets", {})
+    chunks = []
+
+    for idx, span in enumerate(doc["spans"]):
+        char_start, char_end = span
+        chunk_text = text[char_start:char_end].strip()
+        if not chunk_text:
+            continue
+
+        # Only include labels where this specific span is evidence.
+        relevant_labels = {}
+        for hyp_id, annotation in labels.items():
+            if idx in annotation.get("spans", []):
+                relevant_labels[hyp_id] = annotation["choice"]
+
+        if skip_unlabeled and not relevant_labels:
+            continue
+
+        chunks.append(
+            {
+                "contract_id": contract_id,
+                "chunk_id": f"{contract_id}_chunk_{idx:03d}",
+                "text": chunk_text,
+                "char_start": int(char_start),
+                "char_end": int(char_end),
+                "labels": relevant_labels,
+                "span_index": idx,
+            }
+        )
+    return chunks
+
+
+def build_retrieval_chunks(dataset_documents, split_name: str = "train", skip_unlabeled: bool = True):
+    split_docs = dataset_documents[split_name]
+    chunks = []
+    for doc in split_docs:
+        chunks.extend(_build_doc_chunks(doc, split_name, skip_unlabeled=skip_unlabeled))
+    return chunks
+
+
+def build_contract_chunks(dataset_documents, split_name: str, contract_id: int) -> list[dict]:
+    split_docs = dataset_documents[split_name]
+    for doc in split_docs:
+        if doc["id"] == contract_id:
+            return _build_doc_chunks(doc, split_name, skip_unlabeled=False)
+    return []
+
+
 def build_compiled_hypothesis(train_json):
     compiled_hypothesis = {
         clause_id: {
@@ -65,10 +116,15 @@ def build_nda_annotation_prompt(text, spans, hypotheses):
 
     system_prompt = """You are a legal NDA analysis assistant. Your task is to analyze NDA (Non-Disclosure Agreement) documents and classify each predefined clause hypothesis as either "ENTAILED", "CONTRADICTED", or "NOT_MENTIONED", while identifying the specific paragraph/sentence spans that support each classification.
 
+Label Abbreviations:
+- E = Entailment
+- C = Contradiction
+- NM = Not Mentioned
+
 Definitions:
-- "ENTAILED": The NDA text contains a provision that entails or satisfies the clause hypothesis.
-- "NOT_MENTIONED": The NDA text does not contain any provision related to the clause hypothesis.
-- "CONTRADICTED": The NDA text contains a provision that directly contradicts or negates the clause hypothesis.
+- "Entailment" (E): The NDA text contains a provision that entails or satisfies the clause hypothesis.
+- "Not Mentioned" (NM): The NDA text does not contain any provision related to the clause hypothesis.
+- "Contradiction" (C): The NDA text contains a provision that directly contradicts or negates the clause hypothesis.
 
 Rules:
 - COMPLETENESS IS MANDATORY: Your output JSON must contain an entry for EVERY clause ID listed. Missing even one clause ID is a critical error.
